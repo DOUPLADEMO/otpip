@@ -158,7 +158,77 @@ footer p{font-size:14px;color:var(--soft);max-width:none}
 @media(max-width:760px){.mapgrid,.gbox,.dream{grid-template-columns:1fr}.nav{display:none}.count{margin-left:0;width:100%}}
 @media(max-width:600px){.brand img{height:26px}.hide-s{display:none}.hang.last{left:52%!important}.row{grid-template-columns:6.2em minmax(0,1fr) 3.4em}.search{flex-direction:column;border-radius:20px}.search .btn{width:100%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hang,.tram{animation:none}.tram{transform:translateX(30px)}.ad,.names span,.track div,.mapbox .d,.det{transition:none}.plist button,.listing .plate b.flap,.qcard.shake{animation:none}}
+/* ===== v2: Utcaútlevél, Utcanévrokon, Utcavadász ===== */
+.newtag{display:inline-block;background:var(--blue);color:#fff;font-weight:800;font-size:13px;border-radius:12px;padding:3px 10px;margin-left:8px;vertical-align:middle}
+.pass{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:24px}
+.stamp{border:3px dashed var(--g);border-radius:18px;padding:16px;background:var(--card);display:flex;flex-direction:column;gap:6px;min-height:150px;position:relative}
+.stamp b{font:800 30px "Barlow Condensed",sans-serif;color:var(--gtext);line-height:1}
+.stamp h3{font-size:18px}.stamp p{font-size:14px;color:var(--soft);margin:0}
+.stamp.on{border-style:solid;background:var(--mint)}
+.stamp.on::after{content:"✓";position:absolute;top:10px;right:12px;width:30px;height:30px;border-radius:15px;background:var(--g);color:#fff;font-weight:900;display:grid;place-items:center}
+.stamp.lock{opacity:.6}
+.stamp a{font-size:14px;font-weight:800}
+.passbar{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:18px}
+.passbar .prog{font-weight:800}
+.passbar button{background:none;border:0;color:var(--soft);text-decoration:underline;cursor:pointer;font:600 14px Mulish,sans-serif}
+.rokgrid,.vgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,3vw,44px);align-items:start;margin-top:24px}
+.rform{display:flex;gap:8px;max-width:520px;margin-top:18px}
+.rform input{flex:1;font:700 18px Mulish,sans-serif;min-height:52px;border-radius:26px;border:2px solid var(--line);padding:0 20px;background:var(--card);color:var(--ink)}
+.rres{background:var(--mint);border-radius:18px;padding:22px;min-height:260px}
+.rres .plate b{font-size:clamp(30px,4vw,46px)}
+.rres .dash{border:3px dashed var(--blue);background:transparent;box-shadow:none}
+.towns{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+.towns span{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:3px 10px;font-size:14px;font-weight:700}
+.smap{height:260px;border-radius:14px;margin-top:12px;z-index:0}
+.vmap .leaflet-tile-pane{filter:saturate(.55) brightness(1.03)}
+.vmap{height:560px;border-radius:18px;z-index:0;border:1px solid var(--line)}
+.vpanel{background:var(--mint);border-radius:18px;padding:22px;min-height:560px}
+.vpanel h3{font-size:28px}
+.vpanel .sub{color:var(--soft);margin:4px 0 12px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.tile{background:var(--card);border-radius:14px;padding:12px 14px;border:1px solid var(--line)}
+.tile small{display:block;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--gtext)}
+.tile b{display:block;font-size:20px;line-height:1.2;margin-top:2px}
+.tile p{font-size:13px;color:var(--soft);margin:4px 0 0}
+.tile.wide{grid-column:1/-1}
+.vbtns{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.vbtns .btn{min-height:44px;padding:0 18px;font-size:15px}
+.demo{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--soft);margin-top:12px}
+.msg{margin-top:12px;font-weight:700;min-height:24px}
+.msg.ok{color:var(--gtext)}.msg.no{color:#c0392b}
+.pinmsgs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.sgn{background:#fff;color:var(--blue);border:3px solid var(--blue);border-radius:5px;font:800 15px "Barlow Condensed",sans-serif;padding:1px 6px;white-space:nowrap;box-shadow:0 3px 8px #0004}
+.sgn.me{background:var(--g);border-color:#fff;color:#fff}
+.leaflet-div-icon{background:none;border:0}
+.howto{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.howto div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.howto b{font:800 26px "Barlow Condensed",sans-serif;color:var(--gtext)}
+.howto p{font-size:15px;margin:4px 0 0}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(140%);background:var(--gd);color:#fff;font-weight:800;padding:14px 22px;border-radius:30px;box-shadow:0 10px 30px #0005;z-index:50;transition:transform .35s;max-width:92vw;text-align:center}
+.toast.show{transform:translateX(-50%) translateY(0)}
+@media(max-width:900px){.rokgrid,.vgrid{grid-template-columns:1fr}.vpanel{min-height:0}.vmap{height:420px}.howto{grid-template-columns:1fr}}
+@media(max-width:520px){.tiles{grid-template-columns:1fr}.rform{flex-direction:column}}
+.rjopts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.rjnames{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:8px}
+.rjnames .plate b{font-size:24px}
+.themes,.pool{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.pool button,.seq button{font:800 18px "Barlow Condensed",sans-serif;background:#fff;color:var(--blue);border:3px solid var(--blue);border-radius:6px;padding:3px 10px;cursor:pointer}
+.pool button[disabled]{opacity:.35;cursor:default}
+.seq{display:flex;flex-direction:column;align-items:flex-start;gap:4px;margin-top:16px;min-height:60px}
+.seq span{color:var(--soft);font-weight:800;padding-left:12px}
+.stbox{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:clamp(20px,3vw,44px);align-items:start;margin-top:20px}
+.stbox canvas,.rres canvas{width:100%;max-width:360px;border-radius:14px;box-shadow:0 10px 30px #0003;display:block}
+.sits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+.sit{background:var(--card);border-radius:18px;padding:18px;border:1px solid var(--line)}
+.sit h3{font-size:18px;background:var(--gd);color:#fff;border-radius:12px;padding:14px;margin-bottom:12px}
+.sit .o{display:flex;align-items:center;gap:10px;width:100%;margin-top:8px;background:none;border:2px solid var(--line);border-radius:12px;padding:8px 10px;cursor:pointer;color:var(--ink);font:700 15px Mulish,sans-serif;text-align:left}
+.sit .o .bar{height:10px;border-radius:5px;background:var(--g);width:0;transition:width .6s}
+.sit .o em{font-style:normal;font-weight:900;color:var(--gtext);margin-left:auto}
+.sit .o.pick{border-color:var(--g);background:var(--mint)}
+.sit .o .nm{white-space:nowrap}
+@media(max-width:900px){.stbox,.sits{grid-template-columns:1fr}}
 </style>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 </head>
 <body>
 
@@ -166,7 +236,7 @@ footer p{font-size:14px;color:var(--soft);max-width:none}
   <div class="wrap">
     <a class="brand" href="#start"><img src="data:image/png;base64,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" alt="OTP Ingatlanpont" width="186" height="30"><small class="hide-s">× Budapest utcanevei</small></a>
     <nav class="nav" aria-label="Fő navigáció">
-      <a href="#terkep">Térkép</a><a href="#utcak">Utcák</a><a href="#jatek">Játék</a><a href="#alomcim">Álomcím</a><a href="#bokrok">Mintázatok</a><a href="#toplista">Toplista</a>
+      <a href="#utlevel">Útlevél</a><a href="#terkep">Térkép</a><a href="#utcak">Utcák</a><a href="#jatek">Játék</a><a href="#rokon">Utcanévrokon</a><a href="#vadasz">Utcavadász</a><a href="#alomcim">Álomcím</a>
     </nav>
   </div>
 </header>
@@ -190,6 +260,18 @@ footer p{font-size:14px;color:var(--soft);max-width:none}
         <g fill="#2a2a2a"><circle cx="60" cy="106" r="9"/><circle cx="90" cy="106" r="9"/><circle cx="210" cy="106" r="9"/><circle cx="240" cy="106" r="9"/></g>
       </svg>
     </div>
+  </div>
+</section>
+
+
+<section class="band" id="utlevel" style="background:var(--mint)">
+  <div class="wrap">
+    <span class="kicker">Nyereményjáték · demó</span>
+    <h2>Utcaútlevél: gyűjtsd össze a pecséteket</h2>
+    <p class="lead">Négy forduló, egy bemelegítő és két utcai bónusz. Minden hónap első hétfőjén 10:00-kor nyílik az utalványkeret: aki teljesíti a hónap fordulóját, érkezési sorrendben kapja a kódot, amíg a keret tart.</p>
+    <div class="passbar"><span class="prog" id="pprog"></span><span>Következő keretnyitás: <b id="cdown">…</b></span><button type="button" id="preset">Útlevél törlése</button></div>
+    <div class="pass" id="pass"></div>
+    <p class="src" style="margin-top:14px">Demó: a pecsétek csak ebben a böngészőben tárolódnak, és utalványkódot sem osztunk ki. Az élesben egy fő egy utalványt kaphat, a teljes útlevél a főnyeremény-szavazásba visz.</p>
   </div>
 </section>
 
@@ -236,11 +318,83 @@ footer p{font-size:14px;color:var(--soft);max-width:none}
   </div>
 </section>
 
+
+<section class="band" id="rokon">
+  <div class="wrap">
+    <h2>Neked már utcád is van? <span class="newtag">0. forduló</span></h2>
+    <p class="lead">Írd be a keresztneved, és megkeressük az ország azonos nevű utcáit. Az eredményből letölthető utcatábla lesz, akkor is, ha a te utcád még várat magára.</p>
+    <div class="rokgrid">
+      <div>
+        <form class="rform" id="rform">
+          <input id="rname" maxlength="20" placeholder="Keresztnév, pl. Anna" aria-label="Keresztnév" autocomplete="given-name">
+          <button class="btn" type="submit">Mutasd az utcáimat</button>
+        </form>
+        <p class="hint" style="color:var(--soft)" id="nameday">Mai névnap betöltése…</p>
+        <p class="src">Demó: a keresés élőben az OpenStreetMap Nominatim szolgáltatásán fut, az első 50 találatig. Az éles verzió saját, országos utcanév-adatbázisból dolgozik, a név nem megy ki harmadik félhez. A névnap: abalin.net névnap-API.</p>
+      </div>
+      <div class="rres" id="rres" aria-live="polite"><p class="sub" style="color:var(--soft)">Itt jelenik meg az utcatáblád.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band game" id="rejtveny">
+  <div class="wrap gbox">
+    <div>
+      <h2>Címbe rejtve <span class="newtag">1. forduló</span></h2>
+      <p class="lead">Valódi utcanevek, amelyek egy filmre, eseményre vagy témára utalnak. Háromból legalább két jó válasz kell a pecséthez. Élesben havonta négy új rejtvény jön.</p>
+      <p class="src">A második és harmadik rejtvény utcái valódi budapesti utcanévbokrok. Az első minta, a végleges listát tényellenőrzés után rögzítjük.</p>
+    </div>
+    <div class="qcard" id="rj"></div>
+  </div>
+</section>
+
+<section class="band" id="sztori">
+  <div class="wrap">
+    <h2>Utca-sztori: meséld el öt utcával <span class="newtag">2. forduló</span></h2>
+    <p class="lead">Válassz témát, és kattints sorban öt utcára. Szabad szöveg nincs, csak valódi utcanevek, így moderálni sem kell. A kész sztori megosztható kép.</p>
+    <div class="themes" id="themes" role="group" aria-label="Téma"></div>
+    <div class="stbox">
+      <div><div class="pool" id="pool"></div><div class="seq" id="seq"></div><div class="vbtns" style="margin-top:14px"><button class="btn ghost" type="button" id="stclear">Újrakezdem</button></div></div>
+      <div id="stout"><p class="src">A kész kép itt jelenik meg.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="lelek" style="background:var(--mint)">
+  <div class="wrap">
+    <h2>Te lélekben hol vagy ilyenkor? <span class="newtag">3. forduló</span></h2>
+    <p class="lead">Hétköznapi helyzetek, mindegyikhez négy valódi utcanév. Nincs jó vagy rossz válasz. Válasz után látod, mit választottak a többiek.</p>
+    <div class="sits" id="sits"></div>
+    <p class="src" style="margin-top:14px">Demó: az arányok kitaláltak, élesben a játékosok válaszaiból számolódnak.</p>
+  </div>
+</section>
+
+<section class="band" id="vadasz">
+  <div class="wrap">
+    <h2>Utcavadász: menj oda, és költözz be <span class="newtag">bónusz</span></h2>
+    <p class="lead">A vicces utcák a térképen vannak. Ha ott állsz, a telefonod helymeghatározása igazolja, és megkapod a beköltözés-pecsétet. Minden utcához élő adatlap tartozik: levegő, időjárás, napfény, megállók, parkok.</p>
+    <div class="howto">
+      <div><b>1. Válassz utcát</b><p>Koppints egy pöttyre, vagy kérd a hozzád legközelebbit.</p></div>
+      <div><b>2. Menj oda</b><p>150 méteren belül kell lenned. Vezetés közben ne játssz!</p></div>
+      <div><b>3. Költözz be</b><p>Pecsét, saját tábla a térképen. QR-kód az OTP Ingatlanpont irodákban is ad pecsétet.</p></div>
+    </div>
+    <div class="vgrid">
+      <div>
+        <div class="vmap" id="vmap" role="region" aria-label="A vicces utcák térképe"></div>
+        <div class="vbtns" style="margin-top:12px"><button class="btn ghost" type="button" id="nearme">Melyik van hozzám legközelebb?</button></div>
+        <p class="src">Térkép és utcavonalak: © OpenStreetMap-közreműködők (ODbL). Utcavonalak lekérése: OpenStreetMap (Nominatim). Demó: a beköltözések csak ebben a böngészőben tárolódnak.</p>
+      </div>
+      <div class="vpanel" id="vpanel" aria-live="polite"><h3>Válassz egy utcát</h3><p class="sub">A térképen 33 kiemelt budapesti utca van.</p></div>
+    </div>
+  </div>
+</section>
+<div class="toast" id="toast" role="status"></div>
+
 <section class="band" id="alomcim">
   <div class="wrap dream">
     <div>
       <h2>Mi lenne az álomcímed?</h2>
-      <p class="lead">Sorsolj magadnak egy lakcímet a listából, és képzeld el, ahogy bediktálod a bankban vagy a futárnak.</p>
+      <p class="lead">Kérj magadnak egy lakcímet a listából, és képzeld el, ahogy bediktálod a bankban vagy a futárnak.</p>
       <div class="btns">
         <button class="btn" id="roll">Új címet kérek</button>
         <button class="btn ghost" id="copy">Cím másolása</button>
@@ -423,7 +577,7 @@ const FAKE=["Kávészünet utca","Pizzafutár sétány","Társasjáték tér","W
 const qc=$('qcard');let round=[],qi=0,score=0;
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const newGame=()=>{const real=shuffle(S.map((s,i)=>i)).slice(0,6).map(i=>({n:S[i][0],k:S[i][1],real:true,t:S[i][3]}));const fake=shuffle(FAKE.slice()).slice(0,4).map(n=>({n,k:G.f[Math.floor(Math.random()*23)].k,real:false}));round=shuffle(real.concat(fake));qi=0;score=0;ask()};
-const ask=()=>{if(qi>=round.length){qc.innerHTML=`<p class="score">${score}/10</p><p style="font-weight:700;margin:10px auto">${score>=9?'Ilyen helyismerettel ingatlanosnak is jó lennél.':score>=6?'Szép eredmény, a város nagy részét ismered.':'Budapest még tud meglepetést okozni.'}</p>${score>=9?'<p class="src" style="margin:0 auto 6px">Az OTP Ingatlanpont csapata bővül: <a href="https://www.otpip.hu/fooldal">Légy részese a sikernek!</a></p>':''}<div class="opts"><button class="opt" id="again">Új kör</button></div>`;$('again').addEventListener('click',newGame);return}
+const ask=()=>{if(qi>=round.length){dispatchEvent(new CustomEvent('quizdone',{detail:score}));qc.innerHTML=`<p class="score">${score}/10</p><p style="font-weight:700;margin:10px auto">${score>=9?'Ilyen helyismerettel ingatlanosnak is jó lennél.':score>=6?'Szép eredmény, a város nagy részét ismered.':'Budapest még tud meglepetést okozni.'}</p>${score>=9?'<p class="src" style="margin:0 auto 6px">Az OTP Ingatlanpont csapata bővül: <a href="https://www.otpip.hu/fooldal">Légy részese a sikernek!</a></p>':''}<div class="opts"><button class="opt" id="again">Új kör</button></div>`;$('again').addEventListener('click',newGame);return}
   const r=round[qi];qc.innerHTML=`<p class="src" style="margin:0 auto 12px">${qi+1}. tábla a 10-ből · pontszám: ${score}</p><div class="plate"><i>${r.k}. ker.</i><b>${r.n}</b></div><div class="opts"><button class="opt" data-a="1">Létezik</button><button class="opt" data-a="0">Kitalált</button></div><div class="verdict" id="verd" aria-live="polite"></div>`};
 qc.addEventListener('click',e=>{const a=e.target.dataset&&e.target.dataset.a;if(a===undefined)return;const r=round[qi];const ok=(a==="1")===r.real;if(ok)score++;
   qc.querySelectorAll('[data-a]').forEach(b=>b.disabled=true);
@@ -450,10 +604,197 @@ bars('c1',[["Petőfi",2788],["Kossuth",2666]]);
 bars('c2',[["Kossuth",18],["Petőfi",18],["Vörösmarty",16],["Baross",14],["Arany",13]]);
 
 // indulás
+window.__S=S;
 applyF();sel("XIII",false);
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 [...ads,...document.querySelectorAll('.bush'),$('charts'),mb].forEach(x=>io.observe(x));
 }
+</script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="https://cdn.jsdelivr.net/npm/suncalc@1.9.0/suncalc.js"></script>
+<script>window.__GEO={"Micimackó utca":{"lat":47.415496,"lon":19.137834,"len":101,"brg":50,"line":[[47.415202,19.137322],[47.41579,19.138347]]},"Légszesz utca":{"lat":47.498304,"lon":19.080125,"len":131,"brg":69,"line":[[47.498094,19.079313],[47.498455,19.080708],[47.498492,19.080852],[47.498514,19.080937]]},"Ó utca":{"lat":47.504881,"lon":19.059185,"len":339,"brg":45,"line":[[47.50598,19.060764],[47.504609,19.058795],[47.504564,19.058729],[47.503816,19.057584]]},"Pici utca":{"lat":47.588768,"lon":19.087515,"len":97,"brg":12,"line":[[47.588339,19.08738],[47.589196,19.08765]]},"Szépecske utca":{"lat":47.524294,"lon":19.028994,"len":80,"brg":161,"line":[[47.523971,19.029193],[47.524068,19.029098],[47.524123,19.029063],[47.524651,19.02885]]},"Jegesmedve lejtő":{"lat":47.56808,"lon":18.957141,"len":215,"brg":32,"line":[[47.567381,18.95628],[47.567492,18.956526],[47.567552,18.956609],[47.567692,18.956754],[47.567901,18.95697],[47.567922,18.956991],[47.568194,18.957248],[47.568238,18.957285],[47.568285,18.957311],[47.568673,18.957524],[47.568741,18.957572],[47.568983,18.957793]]},"Medve utca":{"lat":47.510208,"lon":19.035633,"len":192,"brg":173,"line":[[47.51105,19.035418],[47.510777,19.035443],[47.510628,19.035506],[47.509901,19.035726],[47.509347,19.035736]]},"Tündérlaki mélyút":{"lat":47.487101,"lon":19.038166,"len":104,"brg":60,"line":[[47.48693,19.037551],[47.486951,19.037623],[47.487026,19.037889],[47.487153,19.038361],[47.487181,19.038458],[47.487221,19.038537],[47.487297,19.038633],[47.487381,19.038727]]},"Zerge lépcső":{"lat":47.498474,"lon":19.033618,"len":54,"brg":53,"line":[[47.498337,19.033323],[47.498485,19.033642],[47.498628,19.033905]]},"Kéményseprő utca":{"lat":47.491379,"lon":19.053242,"len":53,"brg":155,"line":[[47.491165,19.053388],[47.491594,19.053096]]},"Ötpacsirta utca":{"lat":47.490043,"lon":19.064319,"len":53,"brg":167,"line":[[47.490274,19.06424],[47.49009,19.064304],[47.48981,19.064393]]},"Ászok utca":{"lat":47.484526,"lon":19.134038,"len":168,"brg":56,"line":[[47.484099,19.133116],[47.484151,19.133228],[47.484278,19.133503],[47.48453,19.134047],[47.484946,19.134944],[47.484953,19.13496]]},"Pók utca":{"lat":47.565588,"lon":19.054817,"len":703,"brg":100,"line":[[47.566113,19.0502],[47.565916,19.051897],[47.565636,19.054417],[47.565572,19.054949],[47.565293,19.057286],[47.565142,19.058516],[47.565031,19.05943]]},"Szélvész utca":{"lat":47.530523,"lon":19.020826,"len":142,"brg":174,"line":[[47.531159,19.020724],[47.530521,19.020826],[47.529888,19.02093]]},"Iszap utca":{"lat":47.585922,"lon":19.06353,"len":290,"brg":6,"line":[[47.584623,19.063334],[47.585066,19.063399],[47.586299,19.063588],[47.587221,19.063724]]},"Ámor utca":{"lat":47.485397,"lon":18.989581,"len":142,"brg":40,"line":[[47.485929,18.990074],[47.485872,18.990097],[47.485803,18.990078],[47.485755,18.990062],[47.485675,18.989982],[47.485407,18.989596],[47.485312,18.98945],[47.485031,18.989003],[47.484979,18.988915]]},"Tücsök lépcső":{"lat":47.485623,"lon":18.970088,"len":59,"brg":27,"line":[[47.485387,18.96991],[47.485858,18.970267]]},"Mézeskalács tér":{"lat":47.542744,"lon":19.123361,"len":459,"brg":150,"line":[[47.543232,19.123498],[47.54319,19.1239],[47.543739,19.124033],[47.543784,19.123628],[47.543232,19.123498],[47.542936,19.123415],[47.542724,19.123356],[47.542473,19.123305],[47.54242,19.123316],[47.542265,19.123576],[47.542169,19.123736],[47.542022,19.123963],[47.541842,19.124266],[47.541798,19.124376],[47.541693,19.124588],[47.541593,19.124742],[47.541335,19.125135]]},"Anyácska utca":{"lat":47.570434,"lon":19.122083,"len":195,"brg":120,"line":[[47.570984,19.12101],[47.570351,19.122246],[47.570233,19.122655],[47.570129,19.123242]]},"Borotvás utca":{"lat":47.507494,"lon":19.189309,"len":692,"brg":162,"line":[[47.51045,19.18787],[47.510365,19.187915],[47.510268,19.187966],[47.509764,19.188202],[47.508591,19.188775],[47.508292,19.188922],[47.508126,19.189005],[47.507255,19.189424],[47.506869,19.18961],[47.504534,19.190742]]},"Hófehérke utca":{"lat":47.509897,"lon":19.188754,"len":88,"brg":70,"line":[[47.509764,19.188202],[47.510029,19.189305]]},"Ritka utca":{"lat":47.426775,"lon":19.130266,"len":145,"brg":137,"line":[[47.427245,19.129603],[47.427191,19.129688],[47.426825,19.130199],[47.426514,19.13061],[47.42631,19.130892],[47.426291,19.130918]]},"Nyuszi sétány":{"lat":47.408195,"lon":19.070271,"len":352,"brg":24,"line":[[47.409419,19.071431],[47.409374,19.071377],[47.408732,19.070511],[47.408605,19.070332],[47.408571,19.070295],[47.40853,19.07027],[47.408473,19.070256],[47.407368,19.070317],[47.407302,19.070304],[47.407251,19.070264],[47.407234,19.070251],[47.407218,19.070238],[47.407186,19.070204],[47.407167,19.07018],[47.407161,19.070173],[47.407043,19.070024],[47.406926,19.069875],[47.406776,19.069684],[47.406719,19.069612]]},"Tejút utca":{"lat":47.409405,"lon":19.057844,"len":274,"brg":117,"line":[[47.408971,19.059491],[47.409008,19.059351],[47.409082,19.059022],[47.409205,19.058605],[47.40938,19.05793],[47.409459,19.057656],[47.409602,19.05716],[47.409662,19.05701],[47.409709,19.056929],[47.409939,19.056543],[47.410087,19.056295]]},"Cirmos utca":{"lat":47.46309,"lon":19.016733,"len":137,"brg":177,"line":[[47.462475,19.016763],[47.462623,19.016768],[47.463508,19.016703],[47.463531,19.0167],[47.463658,19.016688],[47.463705,19.016679]]},"Gurgolya utca":{"lat":47.47786,"lon":18.99155,"len":91,"brg":153,"line":[[47.477531,18.991864],[47.477787,18.991596],[47.477849,18.991556],[47.478145,18.991394],[47.478174,18.991378],[47.478214,18.991352],[47.478257,18.991325]]},"Csalma utca":{"lat":47.577024,"lon":19.054587,"len":248,"brg":5,"line":[[47.578138,19.054708],[47.578027,19.054711],[47.577863,19.054692],[47.577066,19.054592],[47.57649,19.054527],[47.575997,19.05446],[47.575965,19.054455],[47.575912,19.054446]]},"Derce köz":{"lat":47.398955,"lon":19.120389,"len":71,"brg":49,"line":[[47.398746,19.12003],[47.399165,19.120747]]},"Reznek utca":{"lat":47.491838,"lon":19.198242,"len":442,"brg":95,"line":[[47.49197,19.195307],[47.49188,19.197517],[47.491793,19.19904],[47.491749,19.199829],[47.491734,19.200242],[47.491659,19.201048],[47.491642,19.201172]]},"Futrinka utca":{"lat":47.478751,"lon":18.984956,"len":116,"brg":52,"line":[[47.478409,18.984358],[47.478748,18.984951],[47.478908,18.985281],[47.479059,18.985571]]},"Paduc utca":{"lat":47.552963,"lon":19.074355,"len":69,"brg":103,"line":[[47.5529,19.074805],[47.55293,19.074562],[47.552944,19.074473],[47.553011,19.074062],[47.553035,19.073906]]},"Handzsár utca":{"lat":47.510484,"lon":19.111402,"len":168,"brg":54,"line":[[47.510041,19.110498],[47.51007,19.110555],[47.510445,19.111324],[47.510457,19.111348],[47.510683,19.111806],[47.510778,19.111992],[47.510928,19.112305]]},"Kacor utca":{"lat":47.420594,"lon":19.003821,"len":77,"brg":129,"line":[[47.420341,19.004198],[47.420431,19.004086],[47.4205,19.003987],[47.420558,19.003884],[47.420614,19.003788],[47.420674,19.003663],[47.420706,19.003588],[47.420741,19.003501],[47.42077,19.003403]]}};</script>
+<script>
+(()=>{
+const S=window.__S||[];
+const q=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='otpip_v2';
+let st={stamps:{},pins:[]};
+try{st=Object.assign(st,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const toast=t=>{const el=q('toast');el.textContent=t;el.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>el.classList.remove('show'),3200)};
+const PASS=[
+ ['rokon','0','Utcanévrokon','A neved az ország utcái között.','#rokon'],
+ ['kviz','B','Valódi vagy kitalált?','Bemelegítő: 10-ből legalább 8.','#jatek'],
+ ['rejtveny','1','Címbe rejtve','Háromból legalább két rejtvény.','#rejtveny'],
+ ['sztori','2','Utca-sztori','Öt utcából a te történeted.','#sztori'],
+ ['lelek','3','Te lélekben hol vagy?','Három helyzet, három utca.','#lelek'],
+ ['vadasz','+','Beköltözés','Állj egy vicces utcában.','#vadasz'],
+ ['qr','QR','QR-pecsét','Kód az OTP Ingatlanpont irodában.','#vadasz']];
+const stamp=(k,label)=>{if(st.stamps[k])return;st.stamps[k]=Date.now();save();drawPass();toast('Új pecsét: '+label+'. Élesben itt jönne az utalványkód, ha van még a havi keretből.');try{navigator.vibrate&&navigator.vibrate(80)}catch(e){}};
+const drawPass=()=>{q('pass').innerHTML=PASS.map(p=>`<div class="stamp${st.stamps[p[0]]?' on':''}"><b>${p[1]}</b><h3>${p[2]}</h3><p>${p[3]}</p><a href="${p[4]}">${st.stamps[p[0]]?'Megvan':'Irány'}</a></div>`).join('');
+ const n=Object.keys(st.stamps).filter(k=>PASS.some(p=>p[0]===k)).length;q('pprog').textContent=`${n}/${PASS.length} pecsét`};
+q('preset').addEventListener('click',()=>{st={stamps:{},pins:[]};save();drawPass();drawPins();toast('Az útlevél kiürítve.')});
+// visszaszámláló a következő hónap első hétfőjéig, 10:00
+const nextOpen=()=>{const n=new Date();for(let m=0;m<3;m++){const d=new Date(n.getFullYear(),n.getMonth()+m,1,10,0,0);while(d.getDay()!==1)d.setDate(d.getDate()+1);if(d>n)return d}};
+const tick=()=>{const t=nextOpen(),ms=t-new Date();const d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,mi=Math.floor(ms/6e4)%60;
+ q('cdown').textContent=`${t.toLocaleDateString('hu-HU',{month:'long',day:'numeric'})}, 10:00 (még ${d} nap ${h} óra ${mi} perc)`};
+tick();setInterval(tick,30000);
+addEventListener('quizdone',e=>{if(e.detail>=8)stamp('kviz','Valódi vagy kitalált?')});
+
+// QR- és NFC-pecsét: a kód egy linket nyit meg, pl. ?qr=iroda
+const QR={iroda:'OTP Ingatlanpont iroda',plakat:'utcai plakát',demo:'bemutató QR-kód'};
+const up=new URLSearchParams(location.search);const qv=up.get('qr')||up.get('nfc');
+if(qv&&QR[qv]){setTimeout(()=>stamp('qr','QR-pecsét ('+QR[qv]+')'),600);history.replaceState(null,'',location.pathname+location.hash)}
+
+// ---------- canvas tábla ----------
+const logo=document.querySelector('.brand img');
+const fontReady=()=>document.fonts?Promise.all([document.fonts.load('800 120px "Barlow Condensed"'),document.fonts.load('900 40px Mulish')]).catch(()=>{}):Promise.resolve();
+const rr=(c,x,y,w,h,r)=>{c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()};
+const fitText=(c,t,max,size,font)=>{let s=size;do{c.font=`800 ${s}px ${font}`;s-=4}while(c.measureText(t).width>max&&s>30);return s+4};
+const plate=(c,cx,y,name,sub,dashed)=>{c.font='800 120px "Barlow Condensed"';const s=fitText(c,name,820,120,'"Barlow Condensed"');const w=Math.min(900,c.measureText(name).width+90),h=s+70,x=cx-w/2;
+ c.save();c.shadowColor='#0005';c.shadowBlur=30;c.shadowOffsetY=12;c.fillStyle=dashed?'#ffffff22':'#fff';rr(c,x,y,w,h+(sub?60:0),18);c.fill();c.restore();
+ c.lineWidth=10;c.strokeStyle=dashed?'#ffffff':'#17357a';c.setLineDash(dashed?[26,18]:[]);rr(c,x+22,y+22,w-44,h-30,10);c.stroke();c.setLineDash([]);
+ c.fillStyle=dashed?'#fff':'#17357a';c.textAlign='center';c.textBaseline='middle';c.font=`800 ${s}px "Barlow Condensed"`;c.fillText(name,cx,y+22+(h-30)/2+4);
+ if(sub){c.font='600 34px "Barlow Condensed"';c.fillStyle=dashed?'#fff':'#17357a';c.fillText(sub,cx,y+h+22)}};
+const frame=(c,W,H)=>{const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#52ae30');g.addColorStop(1,'#1f5f2a');c.fillStyle=g;c.fillRect(0,0,W,H);
+ c.fillStyle='#fff';c.textAlign='center';c.font='900 46px Mulish';c.fillText('Az otthon komoly dolog.',W/2,H-170);c.fillStyle='#d9f2cc';c.fillText('A címe nem mindig.',W/2,H-112);
+ if(logo&&logo.complete){const lw=300,lh=lw*logo.naturalHeight/logo.naturalWidth;c.fillStyle='#fff';rr(c,W/2-lw/2-24,60,lw+48,lh+32,16);c.fill();c.drawImage(logo,W/2-lw/2,76,lw,lh)}};
+const shareCanvas=async(cv,fname,text)=>{const blob=await new Promise(r=>cv.toBlob(r,'image/png'));const file=new File([blob],fname,{type:'image/png'});
+ if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],text});return}catch(e){if(e.name==='AbortError')return}}
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fname;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)};
+
+// ---------- 0. Utcanévrokon ----------
+let smap=null,slayer=null;
+const towns=h=>{const a=h.address||{};const t=a.city||a.town||a.village||a.municipality||a.county||'';return t+(a.borough?' '+a.borough:'')};
+const rokon=async raw=>{const n=raw.trim();if(!/^[A-Za-zÁÉÍÓÖŐÚÜŰáéíóöőúüű-]{2,20}$/.test(n)){q('rres').innerHTML='<p class="msg no">Csak betűket írj, 2–20 karakterben.</p>';return}
+ const name=n.charAt(0).toUpperCase()+n.slice(1).toLowerCase();const street=name+' utca';
+ q('rres').innerHTML=`<p class="sub">Keressük a(z) ${esc(street)} címeket az országban…</p>`;
+ let hits=[];try{const u='https://nominatim.openstreetmap.org/search?'+new URLSearchParams({q:street,countrycodes:'hu',format:'jsonv2',addressdetails:1,limit:50,layer:'address'});
+  const r=await fetch(u,{headers:{'Accept-Language':'hu'}});const d=await r.json();
+  hits=d.filter(h=>h.category==='highway'&&(h.name||'').toLowerCase().startsWith(name.toLowerCase()+' '))}catch(e){q('rres').innerHTML='<p class="msg no">A keresés most nem érhető el. Próbáld újra egy perc múlva.</p>';return}
+ const by={};hits.forEach(h=>{const t=towns(h);if(t&&!by[t])by[t]=h});const list=Object.keys(by);
+ const found=list.length>0;
+ q('rres').innerHTML=found
+  ?`<p class="mockq" style="font-weight:900;font-size:22px;margin:0 0 12px">${esc(name)}, neked már saját utcád is van!</p><div class="plate"><i>${list.length} településen</i><b>${esc(street)}</b></div><div class="towns">${list.slice(0,24).map(t=>`<span>${esc(t)}</span>`).join('')}${list.length>24?`<span>+${list.length-24}</span>`:''}</div><div class="smap" id="smap"></div><div class="vbtns" style="margin-top:14px"><button class="btn" type="button" id="rdl">Letöltöm a táblám</button><a class="btn ghost" href="https://www.otpip.hu/fooldal">Beköltöznék a saját utcámba</a></div>`
+  :`<p class="mockq" style="font-weight:900;font-size:22px;margin:0 0 12px">${esc(name)}, a te utcád még várat magára.</p><div class="plate dash"><i>egyelőre csak képzeletben</i><b>${esc(street)}</b></div><p style="margin:14px 0">Az álmaid otthonát attól még megtalálhatod.</p><div class="vbtns"><button class="btn" type="button" id="rdl">Letöltöm a táblám</button><a class="btn ghost" href="https://www.otpip.hu/fooldal">Keresd meg álmaid utcáját!</a></div>`;
+ stamp('rokon','Utcanévrokon');
+ q('rdl').addEventListener('click',async()=>{await fontReady();const cv=document.createElement('canvas');cv.width=1080;cv.height=1350;const c=cv.getContext('2d');frame(c,1080,1350);
+  c.fillStyle='#fff';c.textAlign='center';c.font='800 54px Mulish';c.fillText(found?`${name}, neked már utcád is van!`:`${name}, a te utcád még várat magára.`,540,330);
+  plate(c,540,430,street,found?`${list.length} településen az országban`:'egyelőre csak képzeletben',!found);
+  c.font='700 34px Mulish';c.fillStyle='#eaf7e3';c.fillText(found?list.slice(0,4).join(' · ').slice(0,60):'Az álmaid otthonát attól még megtalálhatod.',540,820);
+  shareCanvas(cv,`${name}-utca.png`,`Nekem már utcám is van: ${street}!`)});
+ if(found&&window.L){if(smap){smap.remove()}smap=L.map('smap',{scrollWheelZoom:false,attributionControl:true});L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>-közreműködők',maxZoom:18}).addTo(smap);
+  const pts=list.map(t=>[+by[t].lat,+by[t].lon]);pts.forEach((p,i)=>L.circleMarker(p,{radius:7,color:'#fff',weight:2,fillColor:'#52ae30',fillOpacity:1}).bindTooltip(list[i]).addTo(smap));smap.fitBounds(pts,{padding:[24,24],maxZoom:12})}};
+q('rform').addEventListener('submit',e=>{e.preventDefault();rokon(q('rname').value)});
+fetch('https://nameday.abalin.net/api/V2/today?country=hu').then(r=>r.json()).then(d=>{const names=String(d.data&&d.data.hu||'').split(',').map(s=>s.trim()).filter(Boolean).slice(0,3);
+ if(!names.length)throw 0;q('nameday').innerHTML='Ma '+names.map(n=>`<button type="button" data-n="${esc(n)}" style="background:none;border:0;color:var(--gtext);font:800 14px Mulish,sans-serif;text-decoration:underline;cursor:pointer;padding:2px">${esc(n)}</button>`).join(', ')+' napja van. Nézd meg az ő utcáikat!';
+ q('nameday').querySelectorAll('[data-n]').forEach(b=>b.addEventListener('click',()=>{q('rname').value=b.dataset.n;rokon(b.dataset.n)}))}).catch(()=>{q('nameday').textContent='Próbáld: Anna, Péter, Noel.'});
+
+// ---------- 1. Címbe rejtve ----------
+const RJ=[
+ {q:'Melyik magyar filmre utalnak az utcanevek?',n:['Pelikán utca','Duna utca','Gát utca','Citrom utca'],o:['Indul a bakterház','A tanú','A tizedes meg a többiek','Üvegtigris'],a:1,t:'Pelikán József gátőr és a magyar narancs, ami inkább citrom. Minta-rejtvény.'},
+ {q:'Milyen eseményre utalnak ezek a XIII. kerületi utcák?',n:['Esküvő','Vőlegény','Menyasszony','Násznagy','Sógor'],o:['Ballagás','Lakodalom','Disznóvágás','Szüreti bál'],a:1,t:'Valódi utcanévbokor Angyalföldön: egész násznép lakik egymás mellett.'},
+ {q:'Mi köti össze ezeket a II. kerületi utcákat?',n:['Forint','Fillér','Pengő','Garas'],o:['Halfajták','Pénznemek','Szerszámok','Táncok'],a:1,t:'Az Országúton a cím maga a fizetőeszköz.'}];
+let ri=0,rs=0;
+const rjAsk=()=>{const el=q('rj');if(ri>=RJ.length){const ok=rs>=2;el.innerHTML=`<p class="score">${rs}/3</p><p style="font-weight:700;margin:10px auto">${ok?'Megvan az 1. forduló pecsétje!':'Kettő kell a pecséthez. Próbáld újra!'}</p><div class="opts"><button class="opt" id="rjagain">Új kör</button></div>`;if(ok)stamp('rejtveny','Címbe rejtve');q('rjagain').addEventListener('click',()=>{ri=0;rs=0;rjAsk()});return}
+ const r=RJ[ri];el.innerHTML=`<p class="src" style="margin:0 auto 10px">${ri+1}. rejtvény a 3-ból</p><p style="font-weight:800;margin:0 auto 8px">${r.q}</p><div class="rjnames">${r.n.map(n=>`<div class="plate"><b>${esc(n)}</b></div>`).join('')}</div><div class="rjopts">${r.o.map((o,i)=>`<button class="opt" data-r="${i}">${esc(o)}</button>`).join('')}</div><div class="verdict" id="rjv" aria-live="polite"></div>`};
+q('rj').addEventListener('click',e=>{const a=e.target.dataset&&e.target.dataset.r;if(a===undefined)return;const r=RJ[ri],ok=+a===r.a;if(ok)rs++;
+ q('rj').querySelectorAll('[data-r]').forEach(b=>b.disabled=true);const v=q('rjv');v.className='verdict '+(ok?'ok':'no');v.textContent=(ok?'Talált! ':'Nem talált. A megfejtés: '+r.o[r.a]+'. ')+r.t;setTimeout(()=>{ri++;rjAsk()},2600)});
+rjAsk();
+
+// ---------- 2. Utca-sztori ----------
+const TH={'Így jöttünk össze':['Ámor utca','Tündérlaki mélyút','Szépecske utca','Mézeskalács tér','Tejút utca','Anyácska utca','Ritka utca','Nyuszi sétány','Kéményseprő utca','Hófehérke utca','Micimackó utca','Ó utca'],
+ 'Hétfő reggel':['Szélvész utca','Iszap utca','Jegesmedve lejtő','Zerge lépcső','Medve utca','Pók utca','Borotvás utca','Légszesz utca','Pici utca','Ó utca','Tücsök lépcső','Ritka utca'],
+ 'Út az első saját otthonomig':['Pici utca','Anyácska utca','Ritka utca','Zerge lépcső','Szélvész utca','Kéményseprő utca','Mézeskalács tér','Tejút utca','Ó utca','Szépecske utca','Micimackó utca','Tündérlaki mélyút'],
+ 'Egy tökéletes hétvége':['Micimackó utca','Mézeskalács tér','Ászok utca','Tücsök lépcső','Nyuszi sétány','Tejút utca','Ötpacsirta utca','Cirmos utca','Iszap utca','Szélvész utca','Ó utca','Ámor utca']};
+let th=Object.keys(TH)[0],seq=[];
+const drawStory=()=>{q('themes').innerHTML=Object.keys(TH).map(t=>`<button class="chip" type="button" data-t="${esc(t)}" aria-pressed="${t===th}">${esc(t)}</button>`).join('');
+ q('pool').innerHTML=TH[th].map(n=>`<button type="button" data-p="${esc(n)}" ${seq.includes(n)||seq.length>=5?'disabled':''}>${esc(n)}</button>`).join('');
+ q('seq').innerHTML=seq.length?seq.map((n,i)=>`${i?'<span>↓</span>':''}<button type="button" data-s="${i}" title="Kivesz">${esc(n)}</button>`).join(''):'<span style="padding:0">Kattints sorban öt utcára.</span>';
+ if(seq.length===5)renderStory()};
+const renderStory=async()=>{await fontReady();const cv=document.createElement('canvas');cv.width=1080;cv.height=1350;const c=cv.getContext('2d');frame(c,1080,1350);
+ c.fillStyle='#fff';c.textAlign='center';c.font='900 52px Mulish';c.fillText(th,540,250);
+ seq.forEach((n,i)=>{const y=300+i*150;c.font='800 64px "Barlow Condensed"';const w=c.measureText(n).width+70;c.fillStyle='#fff';rr(c,540-w/2,y,w,100,12);c.fill();c.lineWidth=6;c.strokeStyle='#17357a';rr(c,540-w/2+12,y+12,w-24,76,8);c.stroke();c.fillStyle='#17357a';c.textBaseline='middle';c.fillText(n,540,y+52);c.textBaseline='alphabetic';if(i<4){c.fillStyle='#d9f2cc';c.beginPath();c.moveTo(522,y+112);c.lineTo(558,y+112);c.lineTo(540,y+138);c.closePath();c.fill()}});
+ q('stout').innerHTML='';cv.setAttribute('aria-label',th+': '+seq.join(', '));q('stout').appendChild(cv);const b=document.createElement('button');b.className='btn';b.style.marginTop='14px';b.textContent='Letöltöm, megosztom';b.addEventListener('click',()=>shareCanvas(cv,'utca-sztori.png',th+': '+seq.join(' → ')));q('stout').appendChild(b);
+ stamp('sztori','Utca-sztori')};
+q('themes').addEventListener('click',e=>{const t=e.target.dataset&&e.target.dataset.t;if(!t)return;th=t;seq=[];q('stout').innerHTML='<p class="src">A kész kép itt jelenik meg.</p>';drawStory()});
+q('pool').addEventListener('click',e=>{const p=e.target.dataset&&e.target.dataset.p;if(!p||seq.length>=5)return;seq.push(p);drawStory()});
+q('seq').addEventListener('click',e=>{const s=e.target.dataset&&e.target.dataset.s;if(s===undefined)return;seq.splice(+s,1);q('stout').innerHTML='<p class="src">A kész kép itt jelenik meg.</p>';drawStory()});
+q('stclear').addEventListener('click',()=>{seq=[];q('stout').innerHTML='<p class="src">A kész kép itt jelenik meg.</p>';drawStory()});
+drawStory();
+
+// ---------- 3. Te lélekben hol vagy? ----------
+const SIT=[['Amikor a főnököd pénteken 17:10-kor közli, hogy lenne még egy kis feladat…',['Szélvész utca','Ó utca','Iszap utca','Jegesmedve lejtő'],[34,29,22,15]],
+ ['Amikor az első randin felhozza a közös lakás témáját…',['Ámor utca','Tündérlaki mélyút','Ritka utca','Zerge lépcső'],[31,18,23,28]],
+ ['Hétfő reggel 7:58, és még nem ittál kávét…',['Medve utca','Pók utca','Borotvás utca','Tücsök lépcső'],[46,12,27,15]]];
+const ans={};
+const drawSits=()=>{q('sits').innerHTML=SIT.map((s,i)=>`<div class="sit"><h3>${esc(s[0])}</h3>${s[1].map((n,j)=>`<button class="o${ans[i]===j?' pick':''}" type="button" data-i="${i}" data-j="${j}" ${ans[i]!==undefined?'disabled':''}><span class="nm">${esc(n)}</span><span class="bar" style="width:${ans[i]!==undefined?s[2][j]*1.6:0}px"></span><em>${ans[i]!==undefined?s[2][j]+'%':''}</em></button>`).join('')}</div>`).join('')};
+q('sits').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;ans[b.dataset.i]=+b.dataset.j;drawSits();if(Object.keys(ans).length===SIT.length)stamp('lelek','Te lélekben hol vagy?')});
+drawSits();
+
+// ---------- Utcavadász: térkép, adatlap, beköltözés ----------
+const GEO=window.__GEO||{};
+let vmap=null,vline=null,pinLayer=null,cur=null;const cache={};
+const R=6371000,rad=x=>x*Math.PI/180;
+const dist=(a,b)=>{const x=rad(b[1]-a[1])*Math.cos(rad((a[0]+b[0])/2)),y=rad(b[0]-a[0]);return Math.sqrt(x*x+y*y)*R};
+const distLine=(p,line)=>{let best=1e12;const k=Math.cos(rad(p[0]));const P=[p[1]*k,p[0]];for(let i=0;i<line.length-1;i++){const A=[line[i][1]*k,line[i][0]],B=[line[i+1][1]*k,line[i+1][0]];const dx=B[0]-A[0],dy=B[1]-A[1];let t=((P[0]-A[0])*dx+(P[1]-A[1])*dy)/((dx*dx+dy*dy)||1);t=Math.max(0,Math.min(1,t));const Q=[A[0]+t*dx,A[1]+t*dy];best=Math.min(best,Math.hypot(P[0]-Q[0],P[1]-Q[1])*rad(1)*R)}if(line.length===1)best=dist(p,line[0]);return best};
+const km=m=>m<1000?Math.round(m)+' m':(m/1000).toLocaleString('hu-HU',{maximumFractionDigits:1})+' km';
+const orient=b=>{if(b==null)return'';if(b>=60&&b<=120)return'Kelet–nyugati utca: az északi oldal házai néznek délre, ott süt be a legtöbb nap.';if(b<=30||b>=150)return'Észak–déli utca: a házak keletre és nyugatra néznek, délelőtt az egyik, délután a másik oldalon süt a nap.';if(b<60)return'Átlós utca: a délkeleti homlokzatok reggel és délben kapják a napot.';return'Átlós utca: a délnyugati homlokzatok délután és este kapják a napot.'};
+const sunTile=g=>{if(!window.SunCalc)return'<div class="tile"><small>Napfény</small><b>–</b></div>';const now=new Date(),t=SunCalc.getTimes(now,g.lat,g.lon);const hm=d=>d.toLocaleTimeString('hu-HU',{hour:'2-digit',minute:'2-digit'});
+ const len=(t.sunset-t.sunrise)/36e5;const noon=SunCalc.getPosition(t.solarNoon,g.lat,g.lon).altitude*180/Math.PI;const jun=new Date(now.getFullYear(),5,21);const nj=SunCalc.getPosition(SunCalc.getTimes(jun,g.lat,g.lon).solarNoon,g.lat,g.lon).altitude*180/Math.PI;
+ return`<div class="tile"><small>Napfény ma</small><b>${hm(t.sunrise)}–${hm(t.sunset)}</b><p>${Math.floor(len)} óra ${Math.round(len%1*60)} perc nappal. Déli napmagasság ma ${Math.round(noon)}°, június 21-én ${Math.round(nj)}°.</p></div>`};
+const WC=c=>c===0?'derült':c<=2?'részben felhős':c===3?'borult':c<=48?'ködös':c<=57?'szitál':c<=67?'esik':c<=77?'havazik':c<=82?'zápor':c<=86?'hózápor':'zivatar';
+const AQ=v=>v<=20?'jó':v<=40?'elfogadható':v<=60?'közepes':v<=80?'rossz':v<=100?'nagyon rossz':'rendkívül rossz';
+const live=async(name,g)=>{if(cache[name])return cache[name];const out={};
+ const jobs=[
+  fetch(`https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${g.lat}&longitude=${g.lon}&current=european_aqi,pm2_5`).then(r=>r.json()).then(d=>{out.aq=d.current}).catch(()=>{}),
+  fetch(`https://api.open-meteo.com/v1/forecast?latitude=${g.lat}&longitude=${g.lon}&current=temperature_2m,weather_code,is_day&timezone=Europe%2FBudapest`).then(r=>r.json()).then(d=>{out.wx=d.current}).catch(()=>{}),
+  fetch('https://overpass-api.de/api/interpreter',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'data='+encodeURIComponent(`[out:json][timeout:20];(nwr(around:400,${g.lat},${g.lon})[highway=bus_stop];nwr(around:400,${g.lat},${g.lon})[railway~"^(tram_stop|station|halt)$"];nwr(around:400,${g.lat},${g.lon})[station=subway];nwr(around:500,${g.lat},${g.lon})[leisure=park];nwr(around:500,${g.lat},${g.lon})[leisure=playground];nwr(around:500,${g.lat},${g.lon})[shop~"^(supermarket|convenience|bakery)$"];);out center tags;`)}).then(r=>r.json()).then(d=>{out.osm=d.elements}).catch(()=>{})];
+ const w=name.split(' ')[0];if((S.find(s=>s[0]===name)||[])[2]==='fact')jobs.push(fetch('https://hu.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(w)).then(r=>r.ok?r.json():null).then(d=>{if(d&&d.type==='standard')out.wiki=d}).catch(()=>{}));
+ await Promise.all(jobs);cache[name]=out;return out};
+const osmTile=(els,g)=>{if(!els)return'<div class="tile"><small>Környék</small><b>nem érhető el</b><p>Az OpenStreetMap-lekérdezés most nem válaszolt.</p></div>';
+ const stops={},c={park:0,play:0,shop:0};let near=null;els.forEach(e=>{const t=e.tags||{},p=[e.lat||(e.center||{}).lat,e.lon||(e.center||{}).lon];
+  if(t.highway==='bus_stop'||t.railway||t.station==='subway'){const nm=t.name||'megálló';const d=dist([g.lat,g.lon],p);if(!stops[nm]||stops[nm]>d)stops[nm]=d;if(!near||d<near[1])near=[nm,d]}
+  else if(t.leisure==='park')c.park++;else if(t.leisure==='playground')c.play++;else if(t.shop)c.shop++});
+ const ns=Object.keys(stops).length;
+ return`<div class="tile"><small>Tömegközlekedés</small><b>${ns} megálló</b><p>${near?`400 méteren belül. Legközelebb: ${esc(near[0])}, ${km(near[1])}.`:'400 méteren belül nincs megálló.'}</p></div><div class="tile"><small>Zöld és mindennapok</small><b>${c.park} park, ${c.play} játszótér</b><p>500 méteren belül, és ${c.shop} élelmiszerbolt vagy pékség.</p></div>`};
+const panel=async name=>{const g=GEO[name],s=S.find(x=>x[0]===name)||[name,'','',''];cur=name;
+ if(vline)vline.remove();vline=L.polyline(g.line,{color:'#52ae30',weight:9,opacity:.9}).addTo(vmap);vmap.setView([g.lat,g.lon],16);
+ const sv=`https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${g.lat},${g.lon}`;
+ q('vpanel').innerHTML=`<div class="plate"><i>${esc(s[1])}. ker.</i><b>${esc(name)}</b></div><p class="sub" style="margin-top:12px">${esc(s[3])}</p>
+ <div class="tiles"><div class="tile"><small>Levegő most</small><b id="t-aq">…</b><p id="t-aqp">Copernicus (CAMS)</p></div><div class="tile"><small>Időjárás most</small><b id="t-wx">…</b><p id="t-wxp">Open-Meteo</p></div>${sunTile(g)}<div class="tile"><small>Tájolás</small><b>${g.brg!=null?g.brg+'°':'–'}</b><p>${orient(g.brg)}</p></div><span id="t-osm" style="display:contents"><div class="tile wide"><small>Környék</small><b>…</b></div></span><span id="t-wiki" style="display:contents"></span></div>
+ <div class="vbtns"><button class="btn" type="button" id="checkin">Beköltözöm ide</button><a class="btn ghost" href="${sv}" target="_blank" rel="noopener">Street View</a><a class="btn ghost" href="https://www.otpip.hu/fooldal" target="_blank" rel="noopener">Ingatlanok a környéken</a></div>
+ <label class="demo"><input type="checkbox" id="demomode"> Bemutató mód: tegyünk úgy, mintha ott állnál</label><div class="msg" id="vmsg" aria-live="polite"></div><div id="pinpick"></div>
+ <p class="src">Élő adatok: Open-Meteo (CAMS, ~11 km-es rács), OpenStreetMap Overpass, Wikipédia. Az éles verzióban Google Air Quality (500 m), BKK FUTÁR és saját, éjszakánként frissülő adatbázis.</p>`;
+ q('checkin').addEventListener('click',()=>checkin(name));
+ const d=await live(name,g);if(cur!==name)return;
+ if(d.aq&&d.aq.european_aqi!=null){q('t-aq').textContent=AQ(d.aq.european_aqi);q('t-aqp').textContent=`Európai AQI ${Math.round(d.aq.european_aqi)}, PM2,5: ${Math.round(d.aq.pm2_5)} µg/m³ (CAMS)`}else q('t-aq').textContent='nem érhető el';
+ if(d.wx){q('t-wx').textContent=`${Math.round(d.wx.temperature_2m)} °C, ${WC(d.wx.weather_code)}`;q('t-wxp').textContent=d.wx.is_day?'Most világos van az utcában.':'Most sötét van az utcában.'}else q('t-wx').textContent='nem érhető el';
+ q('t-osm').innerHTML=osmTile(d.osm,g);
+ if(d.wiki)q('t-wiki').innerHTML=`<div class="tile wide"><small>Mit mond a Wikipédia?</small><b>${esc(d.wiki.title)}</b><p>${esc((d.wiki.extract||'').slice(0,180))}${(d.wiki.extract||'').length>180?'…':''} <a href="${esc(d.wiki.content_urls.desktop.page)}" target="_blank" rel="noopener">Wikipédia, CC BY-SA</a></p></div>`};
+const MSGS=['Itt lakom','Jártam itt','Ide költöznék','Erre járok dolgozni'];
+const checkin=name=>{const g=GEO[name],m=q('vmsg');
+ const done=p=>{const d=distLine(p,g.line);if(d<=150){m.className='msg ok';m.textContent=`Beköltöztél! ${name}: a pecsét megvan. Élesben itt látszana, hányan jártak itt előtted, és ki volt az első.`;stamp('vadasz','Beköltözés: '+name);
+   q('pinpick').innerHTML='<p style="font-weight:800;margin:10px 0 0">Mit írjunk a tábládra?</p><div class="pinmsgs">'+MSGS.map(t=>`<button class="chip" type="button" data-m="${t}">${t}</button>`).join('')+'</div>';
+   q('pinpick').querySelectorAll('[data-m]').forEach(b=>b.addEventListener('click',()=>{st.pins.push({n:name,m:b.dataset.m,p:[g.lat,g.lon],t:Date.now()});save();drawPins();q('pinpick').innerHTML='';toast('Kitűztük a tábládat a térképre.')}))}
+  else{m.className='msg no';m.textContent=`Még ${km(d)} választ el tőle. Menj közelebb, 150 méteren belül kell lenned.`}};
+ if(q('demomode').checked){done(g.line[Math.floor(g.line.length/2)]);return}
+ if(!navigator.geolocation){m.className='msg no';m.textContent='Ez a böngésző nem tudja megadni a helyzetedet.';return}
+ m.className='msg';m.textContent='Helymeghatározás…';
+ navigator.geolocation.getCurrentPosition(pos=>{if(pos.coords.accuracy>250){m.className='msg no';m.textContent='Pontatlan a helymeghatározás. Lépj ki a szabadba, és próbáld újra.';return}done([pos.coords.latitude,pos.coords.longitude])},
+  ()=>{m.className='msg no';m.textContent='Nem kaptunk engedélyt a helymeghatározásra. Bemutatóhoz kapcsold be a bemutató módot.'},{enableHighAccuracy:true,timeout:15000,maximumAge:30000})};
+const drawPins=()=>{if(!pinLayer)return;pinLayer.clearLayers();st.pins.forEach(p=>L.marker(p.p,{icon:L.divIcon({className:'',html:`<span class="sgn me">${esc(p.m)}</span>`,iconSize:null,iconAnchor:[10,28]})}).addTo(pinLayer))};
+const initMap=()=>{if(!window.L||vmap)return;vmap=L.map('vmap',{scrollWheelZoom:false}).setView([47.4979,19.0802],11);
+ L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>-közreműködők',maxZoom:19}).addTo(vmap);
+ Object.entries(GEO).forEach(([n,g])=>L.circleMarker([g.lat,g.lon],{radius:8,color:'#fff',weight:2,fillColor:'#1f5f2a',fillOpacity:1}).bindTooltip(n).on('click',()=>panel(n)).addTo(vmap));
+ pinLayer=L.layerGroup().addTo(vmap);drawPins()};
+q('nearme').addEventListener('click',()=>{if(!navigator.geolocation){toast('Ez a böngésző nem tudja megadni a helyzetedet.');return}
+ navigator.geolocation.getCurrentPosition(pos=>{const p=[pos.coords.latitude,pos.coords.longitude];let best=null;Object.entries(GEO).forEach(([n,g])=>{const d=distLine(p,g.line);if(!best||d<best[1])best=[n,d]});
+  panel(best[0]);toast(`A hozzád legközelebbi vicces utca: ${best[0]}, ${km(best[1])}.`)},()=>toast('Nem kaptunk engedélyt a helymeghatározásra.'),{timeout:15000})});
+const io2=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){initMap();io2.disconnect()}},{rootMargin:'300px'});io2.observe(q('vmap'));
+drawPass();
+})();
 </script>
 </body>
 </html>
