@@ -4,52 +4,48 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Írható banner | Utcajárat</title>
+<title>Írható HTML5-bannerek | Utcajárat</title>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{--g:#52ae30;--gd:#1f5f2a;--mint:#eef7ea;--ink:#1d2a20;--soft:#5d6b60;--y:#ffd100}
-*{box-sizing:border-box}
-body{margin:0;color:var(--ink);font:16px/1.5 Mulish,system-ui,sans-serif}
-.w{max-width:1120px;margin:0 auto;padding:0 max(3vw,16px)}
-header{background:var(--gd);color:#fff;padding:26px 0 30px}header a{color:#cfe8c4;font-weight:700}
-h1{font-weight:900;font-size:clamp(32px,4.6vw,54px);line-height:1.08;margin:8px 0}header p{margin:0;max-width:66ch;color:#d9efcf;font-size:17px}
-section{padding:30px 0}h2{font-weight:900;font-size:24px;margin:0 0 12px;color:var(--gd)}
-.s{color:var(--soft);font-size:15px;max-width:76ch}
-.two{display:flex;flex-wrap:wrap;gap:48px}
-.bn{position:relative;overflow:hidden;background:#14401d;color:#fff;border-radius:6px;display:flex;flex-direction:column;gap:12px;padding:20px;width:300px;height:250px}
-.bn b.q{font-weight:900;font-size:25px;line-height:1.1}
-.bn form{display:flex;gap:8px;flex-wrap:wrap;position:relative;z-index:1}
-.bn input{font:700 16px Mulish,sans-serif;height:44px;border:0;border-radius:22px;padding:0 16px;flex:1 1 150px;min-width:0;color:var(--ink);background:#fff}
-.bn button{font:800 15px Mulish,sans-serif;height:44px;border:0;border-radius:22px;padding:0 18px;background:var(--g);color:#fff;cursor:pointer}
-.bn small{font-size:12px;color:#d9efcf;margin-top:auto}
-:focus-visible{outline:3px solid var(--y);outline-offset:2px}
-.tr{width:100%;max-width:430px;display:block}.tr text{font:800 12px Mulish,sans-serif;fill:var(--y);letter-spacing:.5px}
-.wide{width:100%;max-width:970px;height:250px;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:24px 36px}
-.wide b.q{font-size:38px;display:block;margin-bottom:14px}.wide small{display:block;margin-top:12px}
-.post{width:320px;height:400px;justify-content:flex-start;padding:26px}.post b.q{font-size:34px}
-.fake{background:#fff;color:var(--ink);font-weight:700;border-radius:22px;height:44px;line-height:44px;padding:0 16px;white-space:nowrap;overflow:hidden}.fake::after{content:"|";animation:b 1s steps(2) infinite}@keyframes b{50%{opacity:0}}
-@media(max-width:760px){.wide{grid-template-columns:1fr;height:auto}}
-@media(prefers-reduced-motion:reduce){.fake::after{animation:none}}
+:root{--g:#52ae30;--gd:#1f5f2a;--mint:#eef7ea;--ink:#1d2a20;--soft:#5d6b60;--gt:#2f7d17;--line:#dfe9da}
+*{box-sizing:border-box;min-width:0}body{margin:0;color:var(--ink);background:#fff;font:16px/1.5 Mulish,system-ui,sans-serif}
+.w{max-width:1080px;margin:0 auto;padding:0 16px}
+header{background:var(--gd);color:#fff;padding:24px 0 28px}header a{color:#cfe8c4;font-weight:700}h1{font-weight:900;font-size:clamp(30px,4.4vw,50px);line-height:1.08;margin:8px 0}header p{margin:0;max-width:66ch;color:#d9efcf;font-size:17px}
+section{padding:30px 0}h2{font-weight:900;font-size:26px;margin:0 0 6px;color:var(--gd)}h3{font-weight:800;font-size:17px;margin:0 0 8px}.s{color:var(--soft);margin:0 0 16px;max-width:76ch}
+.how{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:16px}.how div{border-top:4px solid var(--g);padding-top:10px}.how b{display:block;font-weight:800;font-size:17px}
+.tabs{display:flex;gap:8px;margin:0 0 18px}button{font:800 16px Mulish,sans-serif;min-height:46px;border-radius:23px;border:2px solid var(--line);background:#fff;color:var(--ink);padding:0 20px;cursor:pointer}button[aria-selected=true]{background:var(--gt);border-color:var(--gt);color:#fff}
+:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+.mint{background:var(--mint)}.scr{overflow-x:auto}
+.page{width:1010px;background:#fff;padding:20px;border-radius:12px;box-shadow:0 4px 24px #0001}.ph{display:flex;align-items:center;gap:20px;padding-bottom:14px;color:#8b958e;font-weight:800}.ph i{height:10px;width:70px;background:#e3e8e4;border-radius:5px}
+iframe{border:0;display:block;background:#1f5f2a}.cols{display:grid;grid-template-columns:640px 300px;gap:30px;margin-top:22px}.ln{height:12px;background:#e8ece9;border-radius:6px;margin:12px 0}.ln.h{height:26px;width:80%;background:#d5dcd7}.lab{font-size:13px;font-weight:700;color:var(--soft);margin:6px 0 14px}
+.go{display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start}
+table{border-collapse:collapse;width:100%;margin-top:8px}th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:14px;color:var(--soft)}a{color:var(--gt);font-weight:700}
+.zip{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}.zip a{border:2px solid var(--line);border-radius:20px;padding:7px 14px;text-decoration:none;background:#fff;font-size:15px}
+[hidden]{display:none!important}@media(max-width:760px){.how{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
-<header><div class="w"><a href="./">← Vissza az Utcajárathoz</a><h1>Írható banner</h1><p>A hirdetés megkérdezi az utcádat, és az oldal már azzal nyílik. Írj be egyet, és nyomd meg a gombot!</p></div></header>
-<section><div class="w"><h2>970 × 250</h2>
-<div class="bn wide"><div><b class="q">Melyik utcában laksz?</b><form action="./" target="_blank"><input name="utca" maxlength="80" required placeholder="Utca, település" aria-label="Utca, település" autocomplete="off"><button>Felszállok</button></form><small>OTP Ingatlanpont · Otthon vagyunk az utcádban.</small></div><div data-tram></div></div>
-</div></section>
-<section style="background:var(--mint)"><div class="w two">
-<div><h2>300 × 250</h2><div class="bn"><b class="q">Melyik utcában laksz?</b><form action="./" target="_blank"><input name="utca" maxlength="80" required placeholder="Utca, település" aria-label="Utca, település" autocomplete="off" style="flex-basis:100%"><button style="flex:1">Felszállok</button></form><small>OTP Ingatlanpont · Otthon vagyunk az utcádban.</small></div><p class="s" style="max-width:300px">Csak ott futhat, ahol a kiadó engedi a beviteli mezőt.</p></div>
-<div><h2>Meta, 4:5 videó</h2><div class="bn post"><b class="q">Melyik utcában laksz?</b><div class="fake" id="type"></div><div data-tram id="pt" style="margin-top:26px"></div><small>OTP Ingatlanpont · Otthon vagyunk az utcádban.</small></div><p class="s" style="max-width:320px">A Meta felületein nem lehet gépelni a hirdetésbe, ezért videó játssza el.</p></div>
-</div></section>
+<header><div class="w"><a href="./">← Vissza az Utcajárathoz</a><h1>Írható HTML5-bannerek</h1><p>Működő bannerek, szabványos méretekben. Írj be egy utcát bármelyikbe, és nyomd meg a „Felszállok” gombot!</p></div></header>
+<section><div class="w"><h2>Így működik</h2><div class="how"><div><b>1. Megszólít</b>Magától gépel néhány utcanevet, legfeljebb 24 másodpercig.</div><div><b>2. Beírod</b>A villamos kijelzője betűnként veled együtt változik.</div><div><b>3. Megjön</b>Begurul a villamos, és leereszkedik a saját táblád.</div><div><b>4. Átvisz</b>Kattintásra nyílik az oldal, és ahol lehet, már a te utcáddal.</div></div></div></section>
+<section class="mint"><div class="w"><h2>Próbáld ki</h2><div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-t="inda">Indamedia-méretek</button><button role="tab" aria-selected="false" data-t="goog">Google-méretek</button></div>
+<div id="inda" role="tabpanel"><p class="s">Így állnának egy hírportálon. Az oldal csak minta.</p><div class="scr"><div class="page"><div class="ph">HÍRPORTÁL<i></i><i></i><i></i><i></i></div>
+<iframe src="bannerek/indamedia/970x250/" width="970" height="250" title="Billboard, 970 × 250"></iframe><div class="lab">Billboard, 970 × 250</div>
+<div class="cols"><div><div class="ln h"></div><div class="ln"></div><div class="ln"></div><div class="ln" style="width:70%"></div><iframe src="bannerek/indamedia/640x360/" width="640" height="360" title="Roadblock, 640 × 360"></iframe><div class="lab">Roadblock a cikkben, 640 × 360</div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln" style="width:60%"></div><div class="ln"></div><div class="ln"></div><div class="ln" style="width:75%"></div></div>
+<div><iframe src="bannerek/indamedia/300x250/" width="300" height="250" title="Medium rectangle, 300 × 250"></iframe><div class="lab">Medium rectangle és mobil, 300 × 250</div><iframe src="bannerek/indamedia/300x600/" width="300" height="600" title="Half page, 300 × 600"></iframe><div class="lab">Half page, 300 × 600</div></div></div></div></div></div>
+<div id="goog" role="tabpanel" hidden><p class="s">A Google-változat ugyanúgy írható, de a kattintás mindig a hirdetésben megadott oldalt nyitja, a beírt utca nélkül.</p><div class="scr"><div class="go" id="gl"></div></div></div></div></section>
+<section><div class="w"><h2>Leadás és korlátok</h2>
+<div class="scr"><table style="min-width:640px"><tr><th style="width:24%"></th><th>Indamedia</th><th>Google Ads</th></tr>
+<tr><td><b>Méretkorlát</b></td><td>300 KB. A mieink 26 KB-osak.</td><td>600 KB ZIP-ben, legfeljebb 40 fájl. A mieink 26 KB-osak.</td></tr>
+<tr><td><b>Átviszi a beírt utcát?</b></td><td>A banner tudja. Az adszerver kattintásmérésével leadás előtt tesztelni kell.</td><td>Nem. A céloldalt a Google Ads felületén kell megadni.</td></tr>
+<tr><td><b>Mi kell hozzá?</b></td><td>Anyagleadás három munkanappal előbb</td><td>HTML5-jogosultság a hirdetési fiókban. A beviteli mezőt a Google ellenőrzése dönti el.</td></tr>
+<tr><td><b>Ha nem fér bele</b></td><td colspan="2">Ugyanez állóképben vagy videóban, a <a href="hirdetes.html">hirdetésszerkesztőből</a></td></tr></table></div>
+<p class="s" style="margin-top:14px">A banner nem tárol semmit. A beírt utca csak kattintáskor kerül a linkbe. Források: <a href="https://indamedia.hu/techspec/">Indamedia technikai specifikáció</a>, <a href="https://support.google.com/google-ads/answer/1722096?hl=en">Google Ads hirdetésméretek</a>.</p>
+<h3>Letölthető ZIP-ek</h3><p class="s" style="margin-bottom:8px">Demólinkkel. Élesítés előtt a céloldalt át kell írni.</p><div class="zip" id="z1"></div><div class="zip" id="z2"></div></div></section>
 <script>
-const svg=`<svg class="tr" viewBox="0 0 300 120" aria-hidden="true"><path d="M125 22 150 6l25 16" fill="none" stroke="#fff" stroke-width="2"/><rect x="8" y="24" width="284" height="80" rx="16" fill="#ffd100"/><rect x="8" y="84" width="284" height="8" fill="#52ae30"/><rect x="50" y="27" width="200" height="17" rx="4" fill="#14180f"/><text x="150" y="40" text-anchor="middle">MÉZESKALÁCS TÉR</text><g fill="#cfe6f5"><rect x="20" y="49" width="42" height="30" rx="5"/><rect x="70" y="49" width="42" height="30" rx="5"/><rect x="186" y="49" width="42" height="30" rx="5"/><rect x="238" y="49" width="42" height="30" rx="5"/></g><g fill="#1b2a3a"><rect x="126" y="49" width="23" height="44" rx="3"/><rect x="151" y="49" width="23" height="44" rx="3"/></g><g fill="#2a2a2a"><circle cx="60" cy="106" r="9"/><circle cx="90" cy="106" r="9"/><circle cx="210" cy="106" r="9"/><circle cx="240" cy="106" r="9"/></g></svg>`;
-document.querySelectorAll('[data-tram]').forEach(d=>d.innerHTML=svg);
-const board=(r,t)=>{const x=r.querySelector('text');if(x)x.textContent=(t.split(',')[0].trim().toUpperCase()||'MÉZESKALÁCS TÉR').slice(0,22)};
-document.querySelectorAll('input[name=utca]').forEach(i=>i.addEventListener('input',()=>board(i.closest('.bn'),i.value)));
-const W=['Nyuszi sétány','Micimackó utca','Ó utca','Tejút utca'],ty=document.getElementById('type'),pt=document.getElementById('pt');
-if(matchMedia('(prefers-reduced-motion: reduce)').matches){ty.textContent=W[0];board(pt,W[0])}
-else{let w=0,n=0;setInterval(()=>{const s=W[w];n++;if(n<=s.length)ty.textContent=s.slice(0,n);else if(n===s.length+2)board(pt,s);else if(n>s.length+16){n=0;w=(w+1)%W.length;ty.textContent=''}},130)}
+const G=['970x250','728x90','300x250','336x280','320x100','300x600'],I=['970x250','640x360','300x250','300x600'],q=i=>document.getElementById(i);
+document.querySelectorAll('[data-t]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-t]').forEach(x=>{x.setAttribute('aria-selected',x===b);q(x.dataset.t).hidden=x!==b});if(b.dataset.t==='goog'&&!q('gl').innerHTML)q('gl').innerHTML=G.map(s=>{const[w,h]=s.split('x');return`<div><iframe src="bannerek/google/${s}/" width="${w}" height="${h}" title="${w} × ${h}"></iframe><div class="lab">${w} × ${h}</div></div>`}).join('')}));
+[['z1','indamedia','Indamedia',I],['z2','google','Google',G]].forEach(([id,k,n,L])=>q(id).innerHTML=L.map(s=>`<a href="bannerek/zip/utcajarat_${k}_${s}.zip" download>${n} ${s.replace('x',' × ')}</a>`).join(''));
 </script>
 </body>
 </html>

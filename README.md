@@ -11,20 +11,18 @@ Az Utcajárat egy tízmegállós utcanévjáték terve. Ez a demó végigmutatja
 
 1. **[Írd be az utcádat](https://otpip.douplademo.com/)** A nyitóképernyőn, házszám nélkül. Jön a villamos, kiírja az utcádat, és megmutatja a legközelebbi irodát.
 2. **[Gyűjts pecsétet](https://otpip.douplademo.com/?nap=2027-04-20#utlevel)** Görgess az útlevélhez. Játszd végig valamelyik megállót, vagy nyomd meg a „Pecsét szimulálása” gombot.
-3. **[Pörgesd végig a kampányt](https://otpip.douplademo.com/?nap=2026-12-14&szimulator)** Lent nyisd ki az „Idővonal, üzenetek” sávot, és indítsd el a lejátszást. Változik a dátum, az oldal, az évszak és a telefon.
-4. **[Ülj be más helyére](https://otpip.douplademo.com/?nap=2027-04-14&jatekos=bela&szimulator)** A „Te játszol” listában válaszd Annát, Bélát vagy Cilit. Az ő pecsétjeiket és üzeneteiket látod.
+3. **[Pörgesd végig a kampányt](https://otpip.douplademo.com/?nap=2026-12-14&szimulator)** Kattints végig a lenti vonal állomásain, vagy indítsd el a lejátszást. Változik a dátum, az oldal, az évszak és a telefon.
+4. **[Ülj be más helyére](https://otpip.douplademo.com/?nap=2027-04-14&jatekos=bela&szimulator)** A „Kinek a szemével?” listában válaszd Annát, Bélát vagy Cilit. Az ő pecsétjeiket és üzeneteiket látod.
 5. **[Rakd össze a nyereményeket](https://otpip.douplademo.com/kalkulator.html)** A kalkulátorban kattints a javaslatunkra, és írd át a számokat.
 
 ## A szimulátor gombjai
 
 | Gomb | Mit csinál |
 |---|---|
+| A hét állomás | Egy kattintással a teaserre, a rajtra, a rádióhétre vagy a döntőre ugrik. A kis villamos mutatja, hol tartunk. |
 | Lejátszás | Naponta lépteti a kampányt, újabb kattintásra megáll. |
-| Következő esemény | A következő megálló, poszt vagy levél napjára ugrik. |
-| Csúszka | Bármelyik nap kiválasztható 2026. december 14. és 2027. május 7. között. |
-| Te játszol | Itt választható a három mintajátékos. |
-| Hang ki | Elnémítja a villamoscsengőt. |
-| Idővonal, üzenetek | Kinyitja a kampány sávjait és a telefont. |
+| Kinek a szemével? | Te játszol, vagy a három mintajátékos egyikét követed. |
+| Idővonal, üzenetek | Kinyitja a kampány sávjait, a telefont és a napi csúszkát. |
 
 ## Mi valódi benne?
 
@@ -88,7 +86,8 @@ Mindegyik közvetlenül megnyitva, április 20-i állapotban.
 |---|---|
 | [Irodatérkép](https://otpip.douplademo.com/?nap=2027-04-20&tiszta#irodak) | 87 iroda, a legközelebbi kiemelve. |
 | [Jokerpecsét az irodában](https://otpip.douplademo.com/?nap=2027-03-10&qr=iroda#utlevel) | Ezt látja, aki az irodai QR-kódot olvassa be. |
-| [Írható banner](https://otpip.douplademo.com/banner.html) | Három méretben, kipróbálható. |
+| [Hirdetésszerkesztő](https://otpip.douplademo.com/hirdetes.html) | Tizenöt sablon, hat méret, PNG-letöltés és mérőlink. |
+| [Írható HTML5-bannerek](https://otpip.douplademo.com/banner.html) | Indamedia- és Google-méretekben, letölthetően. |
 | [Érkezés a bannerről](https://otpip.douplademo.com/?utca=Nyuszi+s%C3%A9t%C3%A1ny) | Az oldal a beírt utcával nyílik. |
 | [Nyereménykalkulátor](https://otpip.douplademo.com/kalkulator.html) | Hat piramis, átírható számokkal. |
 
@@ -111,6 +110,8 @@ Mindegyik közvetlenül megnyitva, április 20-i állapotban.
 | `irodak.js` | Az irodák listája az otpip.hu irodakeresőjéből |
 | `jarat.js`, `jarat.css` | Villamos, pecsétek, irodatérkép, szimulátor |
 | `index.html` | A főoldal és a megállók |
-| `banner.html`, `kalkulator.html`, `nezetek.html` | Külön oldalak |
+| `hirdetes.html` | Hirdetésszerkesztő |
+| `bannerek/` | HTML5-bannerek: `sablon.html`, `epit.py`, kész mappák és ZIP-ek |
+| `banner.html`, `kalkulator.html`, `nezetek.html` | Bannerdemó, nyereménykalkulátor, útmutató |
 
 A dátumok, darabszámok és nyeremények javaslatok.

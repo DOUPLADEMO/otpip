@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Hirdetésszerkesztő | Utcajárat</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;600;700;800;900&family=Barlow+Condensed:wght@800&display=swap" rel="stylesheet">
+<style>
+:root{--g:#52ae30;--gd:#1f5f2a;--mint:#eef7ea;--ink:#1d2a20;--soft:#5d6b60;--line:#dfe9da;--gt:#2f7d17}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:#fff;color:var(--ink);font:16px/1.5 Mulish,system-ui,sans-serif}
+.w{max-width:1380px;margin:0 auto;padding:0 max(2.5vw,16px)}
+header{background:var(--gd);color:#fff;padding:22px 0 24px}header a{color:#cfe8c4;font-weight:700}header p{margin:0;color:#d9efcf;font-size:17px;max-width:72ch}
+h1{font-weight:900;font-size:clamp(30px,4vw,48px);line-height:1.08;margin:6px 0}
+h2{font-weight:900;font-size:21px;margin:0 0 10px;color:var(--gd)}
+.ed{display:grid;grid-template-columns:380px 1fr;gap:34px;padding:26px 0 50px;align-items:start}
+.side{display:grid;gap:22px}
+label{display:grid;gap:4px;font-size:14px;font-weight:700;margin-bottom:12px}label span{display:flex;justify-content:space-between}label i{font-style:normal;color:var(--soft);font-weight:600}label i.over{color:#b3202c;font-weight:800}
+input,select,textarea{font:600 16px Mulish,sans-serif;width:100%;min-height:44px;border:2px solid var(--line);border-radius:10px;padding:8px 12px;background:#fff;color:var(--ink)}textarea{resize:vertical;min-height:72px;line-height:1.4}
+:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+.sw{display:flex;gap:8px;flex-wrap:wrap}.sw button{width:auto}
+button{font:800 15px Mulish,sans-serif;min-height:44px;border-radius:22px;border:2px solid var(--line);background:#fff;color:var(--ink);padding:0 16px;cursor:pointer}
+button[aria-pressed=true],button.p{background:var(--gt);border-color:var(--gt);color:#fff}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:20px}
+.pv{display:grid;grid-template-columns:repeat(12,1fr);gap:22px;align-items:end}
+figure{margin:0}figure canvas{display:block;width:100%;height:auto;border-radius:8px;box-shadow:0 3px 16px #0002}
+figcaption{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;font-weight:700;margin-top:8px}figcaption button{min-height:36px;font-size:14px;padding:0 12px}
+.f45{grid-column:span 4}.f11{grid-column:span 4}.f916{grid-column:span 3}.f191{grid-column:span 7}.f300{grid-column:span 4}.f970{grid-column:span 12}
+.g{background:var(--mint);border-radius:16px;padding:20px 22px;margin-top:28px}
+.ser{background:#fff;border-radius:12px;padding:16px 18px;max-width:640px;font-family:Arial,sans-serif;color:#202124}.ser small{font-size:13px}.ser b{display:block;color:#1a0dab;font-weight:400;font-size:20px;line-height:1.3;margin:4px 0}.ser p{margin:0;font-size:14px;color:#4d5156}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}.lk{word-break:break-all;background:#fff;border-radius:10px;padding:10px 14px;font-size:14px;margin:0 0 10px}
+.warn{margin:0 0 18px;padding:10px 14px;border-left:4px solid #e07b00;background:#fff7ea;border-radius:0 10px 10px 0}.warn:empty{display:none}
+@media(max-width:980px){.ed{grid-template-columns:1fr}.f45,.f11,.f916,.f300{grid-column:span 6}.f191{grid-column:span 12}.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="w"><a href="./">← Vissza az Utcajárathoz</a><h1>Hirdetésszerkesztő</h1><p>Válassz egy hirdetést, írd át, és minden méretben rögtön látod. A képek PNG-ben letölthetők. Az <a href="banner.html">írható HTML5-bannerek</a> külön oldalon vannak.</p></div></header>
+<main class="w ed">
+<form class="side" onsubmit="return false">
+<div><h2>1. Melyik hirdetés?</h2><label><span>Sablon</span><select id="pre"></select></label></div>
+<div><h2>2. Szöveg a képen</h2>
+<label><span>Főcím <i data-n="fej"></i></span><textarea id="fej" maxlength="80"></textarea></label>
+<label><span>Utcatábla</span><input id="tabla" maxlength="28" placeholder="Üresen hagyható"></label>
+<label><span>Villamoskijelző</span><input id="kij" maxlength="22"></label>
+<label style="margin:0"><span>Gomb</span><input id="cta" maxlength="26"></label></div>
+<div><h2>3. Szín</h2><div class="sw" id="szin" role="group" aria-label="Szín"></div></div>
+<div><h2>4. Szöveg a poszt mellett</h2>
+<label style="margin:0"><span>Meta-szöveg <i data-n="szov"></i></span><textarea id="szov" maxlength="300"></textarea></label></div>
+</form>
+<div>
+<p class="warn" id="warn" role="status"></p>
+<div class="bar"><button class="p" type="button" id="all">Mind a hat méret letöltése</button><button type="button" id="txt">Szövegek másolása</button><button type="button" id="share">Link ehhez a változathoz</button><button type="button" id="reset">Sablon visszaállítása</button></div>
+<div class="pv" id="pv"></div>
+<div class="g"><h2>Hová visz, és hogyan mérjük?</h2><div class="two"><label><span>Kampány</span><select id="kamp"></select></label><label><span>Csatorna</span><select id="csat"></select></label></div><p class="lk" id="lk"></p><button type="button" id="cl">Link másolása</button></div>
+<div class="g"><h2>Google Keresés</h2><div class="two" id="gs"></div><div class="ser"><small><strong>Szponzorált</strong> · otpip.hu</small><b id="gt"></b><p id="gd"></p></div></div>
+</div>
+</main>
+<script>
+const q=i=>document.getElementById(i);
+// kulcs: [név, főcím, tábla, kijelző, gomb, Meta-szöveg, szín, cél, kampány]
+const P={
+teaser:['Teaser: Hol laksz?','Hol laksz?\nNe a várost.\nAz utcát.','','HAMAROSAN','Írd meg kommentben','Hol laksz? Ne a várost. Az utcát. Házszámot ne írj!','zold','#start','teaser'],
+prereg:['Előregisztráció','Foglalj helyet az Utcajáraton!','Mézeskalács tér','UTCAJÁRAT','Kérem a helyem','Február 2-án indulunk. Tíz megálló, tíz pecsét. Foglald le a helyed!','sarga','#start','eloregisztracio'],
+kviz:['1. Valódi vagy kitalált?','Valódi vagy kitalált?','Borotvás utca','VALÓDI?','Tippelek','Borotvás utca. Szerinted létezik? Tíz tábla, tíz tipp.','zold','#jatek','indulas'],
+rokon:['2. Utcanévrokon','Anna, van egy utcád!','Anna utca','ANNA UTCA','Keresem az enyémet','Írd be a neved, és megmutatjuk, hol van belőle utca.','vilagos','#rokon','indulas'],
+hol:['3. Hol laksz?','Melyik utcában laksz?','','A TE UTCÁD','Felszállok','Írd be az utcádat, és érted megy a villamos.','zold','#start','indulas'],
+rejtveny:['4. Címbe rejtve','Esküvő, Vőlegény, Sógor. Mi történik itt?','Vőlegény utca','CÍMBE REJTVE','Megfejtem','Három utca, egy történet. Megfejted?','sarga','#rejtveny','visszahivas'],
+sztori:['5. Utca-sztori','Meséld el a hetedet öt utcával!','Ámor utca','UTCA-SZTORI','Kezdem','Öt valódi utcanév, egy saját történet. Neked mi jön ki?','vilagos','#sztori','visszahivas'],
+lelek:['6. Te lélekben hol vagy?','Hétfő, 7:58. Lélekben itt vagyok.','Iszap utca','HÉTFŐ 7:58','És te hol vagy?','Van az a hétfő, amikor az ember lélekben az Iszap utcában lakik. És te?','zold','#lelek','vevok'],
+vadasz:['7. Utcavadász','Állj be a Medve utcába!','Medve utca','MEDVE UTCA','Mutasd a térképet','Keresd meg a hozzád legközelebbi furcsa utcát, és gyűjtsd be a pecsétet!','sarga','#vadasz','visszahivas'],
+alom:['8. Álomcím','Új cím kéne? Húzz egyet!','Tejút utca','TEJÚT UTCA','Új címet kérek','Húzz egy álomcímet, aztán nézd meg a valódiakat is.','vilagos','#alomcim','vevok'],
+forditott:['9. Fordított kvíz','Elhinnéd?','Wifijelszó köz','KITALÁLT','Kitalálok egyet','Most te jössz: találj ki egy utcanevet, amit mindenki elhisz.','zold','#forditott','visszahivas'],
+donto:['10. Utcadöntő','Ma 19:00.\nTíz tábla,\negy próbálkozás.','','UTCADÖNTŐ','Indulok','Kilenc pecsét megvan? Akkor ma este 19:00-kor találkozunk.','sarga','#donto','utcadonto'],
+elado:['Eladóknak','Mit tud a te utcád?','','MENNYIT ÉR?','Értékbecslést kérek','Nézd meg online, mennyit érhet az otthonod.','zold','#start','eladok'],
+vevo:['Vevőknek','Hol laknál szívesen?','Nyuszi sétány','NYUSZI SÉTÁNY','Megnézem az ajánlatokat','Van, aki a Nyuszi sétányon lakik. Te hol laknál szívesen?','vilagos','#lelek','vevok'],
+helyi:['Helyi közösségnek','Melyik a város legfurcsább címe?','','SZAVAZZ!','Mutatom','Minden városnak van egy furcsa utcája. Nálatok melyik az?','sarga','#utcak','indulas']};
+const C={zold:['Sötétzöld','#1f5f2a','#fff','#52ae30','#fff'],vilagos:['Zöld','#2f7d17','#fff','#fff','#1f5f2a'],sarga:['Sárga','#ffd100','#1d2a20','#1f5f2a','#fff'],feher:['Fehér','#fff','#1f5f2a','#2f7d17','#fff']};
+const F=[['f45','Meta hírfolyam',1080,1350],['f11','Négyzet',1080,1080],['f916','Story, Reels, TikTok',1080,1920],['f191','Link, display',1200,628],['f300','Banner',600,500,'300 × 250'],['f970','Nagy banner',1940,500,'970 × 250']];
+const KA={teaser:'Teaser',eloregisztracio:'Előregisztráció',indulas:'Indulás',visszahivas:'Visszahívás',eladok:'Eladók',vevok:'Vevők',kereses:'Keresés',utcadonto:'Utcadöntő'},CS={facebook:'Facebook',instagram:'Instagram',tiktok:'TikTok',youtube:'YouTube',display:'Display',google:'Google Keresés'};
+const G=[['g1','Címsor 1',30,'Mennyit ér az utcád?'],['g2','Címsor 2',30,'Online értékbecslés'],['g3','Címsor 3',30,'OTP Ingatlanpont'],['g4','Leírás 1',90,'Nézd meg online, mennyit érhet az otthonod.'],['g5','Leírás 2',90,'Otthon vagyunk az utcádban: 87 iroda országszerte.']];
+let A,cur='hol',gv=G.map(x=>x[3]);
+const load=k=>{cur=k;const p=P[k];A={fej:p[1],tabla:p[2],kij:p[3],cta:p[4],szov:p[5],szin:p[6],kamp:p[8],csat:'facebook'}};
+load(cur);
+try{const h=JSON.parse(decodeURIComponent(location.hash.slice(1)));if(P[h.k]){load(h.k);for(const x in A)if(typeof h.a[x]==='string')A[x]=h.a[x].slice(0,300);if(!C[A.szin])A.szin='zold';if(!KA[A.kamp])A.kamp='indulas';if(!CS[A.csat])A.csat='facebook';if(Array.isArray(h.g))gv=G.map((x,i)=>String(h.g[i]??x[3]).slice(0,120))}}catch(e){}
+const logo=new Image(),tint={};logo.src='otp-logo.png';
+const lg=col=>{if(!tint[col]){const c=document.createElement('canvas');c.width=logo.width;c.height=logo.height;const x=c.getContext('2d');x.drawImage(logo,0,0);x.globalCompositeOperation='source-in';x.fillStyle=col;x.fillRect(0,0,c.width,c.height);tint[col]=c}return tint[col]};
+const wrap=(c,t,w)=>{const L=[];let l='';t.trim().split('\n').forEach(r=>{l='';r.split(/\s+/).forEach(x=>{const n=l?l+' '+x:x;if(c.measureText(n).width>w&&l){L.push(l);l=x}else l=n});if(l)L.push(l)});return L};
+// szöveg a legnagyobb méretben, ami belefér
+const head=(c,t,x,y,w,h,max)=>{let s=max,L;for(;s>18;s-=2){c.font=`900 ${s}px Mulish`;L=wrap(c,t,w);if(L.length*s*1.08<=h&&L.every(l=>c.measureText(l).width<=w))break}c.textAlign='left';c.textBaseline='top';L.forEach((l,i)=>c.fillText(l,x,y+i*s*1.08));return L.length*s*1.08};
+const one=(c,t,w,max,f)=>{let s=max;for(;s>10;s--){c.font=f.replace('$',s);if(c.measureText(t).width<=w)break}return s};
+const plate=(c,t,cx,y,w,s)=>{s=one(c,t,w-s,s,'800 $px "Barlow Condensed"');const tw=c.measureText(t).width,pw=tw+s*1.05,ph=s*1.75;c.save();c.translate(cx,y+ph/2);c.rotate(-.03);c.shadowColor='#0004';c.shadowBlur=s*.3;c.shadowOffsetY=s*.1;c.fillStyle='#fff';c.beginPath();c.roundRect(-pw/2,-ph/2,pw,ph,s*.16);c.fill();c.shadowColor='transparent';c.strokeStyle='#17357a';c.lineWidth=s*.07;c.beginPath();c.roundRect(-pw/2+s*.18,-ph/2+s*.18,pw-s*.36,ph-s*.36,s*.08);c.stroke();c.fillStyle='#17357a';c.textAlign='center';c.textBaseline='middle';c.fillText(t,0,s*.05);c.restore();return ph};
+const tram=(c,x,y,w,t,edge)=>{const k=w/300;c.save();c.translate(x,y);c.scale(k,k);const R=(a,b,d,e,r,f)=>{c.fillStyle=f;c.beginPath();c.roundRect(a,b,d,e,r);c.fill()};c.strokeStyle=edge;c.lineWidth=2.4;c.beginPath();c.moveTo(125,22);c.lineTo(150,6);c.lineTo(175,22);c.stroke();R(8,24,284,80,16,edge==='#fff'?'#ffd100':'#fff');R(8,84,284,8,0,'#52ae30');R(46,27,208,18,4,'#14180f');c.fillStyle='#ffd100';c.textAlign='center';c.textBaseline='middle';one(c,t,196,14,'900 $px Mulish');c.fillText(t,150,36.5);[20,70,186,238].forEach(a=>R(a,50,42,29,5,'#cfe6f5'));R(126,50,23,44,3,'#1b2a3a');R(151,50,23,44,3,'#1b2a3a');[60,90,210,240].forEach(a=>{c.fillStyle='#2a2a2a';c.beginPath();c.arc(a,106,9,0,7);c.fill()});c.restore()};
+const pill=(c,t,x,y,h,bg,fg,maxw)=>{const s=one(c,t,maxw-h,h*.42,'800 $px Mulish'),w=c.measureText(t).width+h;c.fillStyle=bg;c.beginPath();c.roundRect(x,y,w,h,h/2);c.fill();c.fillStyle=fg;c.textAlign='left';c.textBaseline='middle';c.fillText(t,x+h/2,y+h*.52);return w};
+const draw=(cv,W,H)=>{const c=cv.getContext('2d'),[,bg,fg,cb,cf]=C[A.szin],edge=A.szin==='zold'||A.szin==='vilagos'?'#fff':'#1d2a20';cv.width=W;cv.height=H;c.fillStyle=bg;c.fillRect(0,0,W,H);
+ const wide=W/H>1.5,u=wide?H/10:W/18,m=u*(wide?.85:1.15),L=lg(fg),lh=u*(wide?.85:1.15),lw=L.width*lh/L.height,kij=A.kij.toUpperCase()||'UTCAJÁRAT';
+ if(wide){const rx=W*.56,tw=W-rx-m,tr=Math.min(tw,H*1.05),ty=H-m*.9-tr*.385;c.fillStyle=fg;c.drawImage(L,m,m,lw,lh);const by=H-m-u*1.5;c.fillStyle=fg;head(c,A.fej,m,m+lh+u*.8,rx-m*1.6,by-m-lh-u*1.4,u*1.75);let pw=0;if(A.cta)pw=pill(c,A.cta,m,by,u*1.5,cb,cf,rx-m*1.6);
+  c.strokeStyle=edge+(edge==='#fff'?'6':'6');c.lineWidth=u*.06;c.beginPath();c.moveTo(rx,ty+tr*.385);c.lineTo(W,ty+tr*.385);c.stroke();tram(c,rx+(tw-tr)/2,ty,tr,kij,edge);if(A.tabla)plate(c,A.tabla,rx+tw/2,Math.max(m*.8,ty-u*2.7),tw,u*1.35);else{c.fillStyle=fg;c.textAlign='center';c.textBaseline='middle';one(c,'Otthon vagyunk az utcádban.',tw,u*.72,'800 $px Mulish');c.fillText('Otthon vagyunk az utcádban.',rx+tw/2,Math.max(m*1.2,ty-u*1.2))}return}
+ const st=H/W>1.6,top=st?H*.14:m,bot=st?H*.8:H-m,foot=u*.95,by=bot-foot-u*2.5,sq=H/W<.95,nt=sq&&A.tabla,tr=nt?0:Math.min(W*(sq?.42:.72),(by-top)*.62),ty=by-u*(nt?.3:.9)-tr*.385;
+ c.drawImage(L,m,top,lw,lh);c.fillStyle=fg;const py=A.tabla?u*3.3:u*.6,hh=head(c,A.fej,m,top+lh+u*.9,W-2*m,ty-py-top-lh-u*1.2,u*2.35);
+ if(A.tabla)plate(c,A.tabla,W/2,ty-u*3,W-2*m,u*1.6);
+ if(!nt){c.strokeStyle=edge+'6';c.lineWidth=u*.07;c.beginPath();c.moveTo(0,ty+tr*.385);c.lineTo(W,ty+tr*.385);c.stroke();tram(c,(W-tr)/2,ty,tr,kij,edge)}
+ if(A.cta)pill(c,A.cta,m,by,u*1.9,cb,cf,W-2*m);c.fillStyle=fg;c.textAlign='left';c.textBaseline='alphabetic';one(c,'Otthon vagyunk az utcádban.',W-2*m,u*.78,'800 $px Mulish');c.fillText('Otthon vagyunk az utcádban.',m,bot)};
+q('pre').innerHTML=Object.entries(P).map(([k,p])=>`<option value="${k}">${p[0]}</option>`).join('');
+q('szin').innerHTML=Object.entries(C).map(([k,c])=>`<button type="button" data-c="${k}">${c[0]}</button>`).join('');
+q('kamp').innerHTML=Object.entries(KA).map(([k,n])=>`<option value="${k}">${n}</option>`).join('');q('csat').innerHTML=Object.entries(CS).map(([k,n])=>`<option value="${k}">${n}</option>`).join('');
+q('pv').innerHTML=F.map((f,i)=>`<figure class="${f[0]}"><canvas role="img" aria-label="${f[1]} előnézete"></canvas><figcaption><span>${f[1]}<br>${f[4]||f[2]+' × '+f[3]}</span><button type="button" data-d="${i}">Letöltés</button></figcaption></figure>`).join('');
+q('gs').innerHTML=G.map((x,i)=>`<label><span>${x[1]} <i id="n${x[0]}"></i></span><input id="${x[0]}" maxlength="120"></label>`).join('');
+const url=()=>{const u=new URL('./',location.href);u.hash='';u.search=new URLSearchParams({utm_source:A.csat,utm_medium:'cpc',utm_campaign:'utcajarat_'+A.kamp,utm_content:cur});u.hash=P[cur][7];return u.href};
+const cnt=(el,n,max)=>{el.textContent=`${n}/${max}`;el.classList.toggle('over',n>max)};
+const render=()=>{document.querySelectorAll('#pv canvas').forEach((cv,i)=>draw(cv,F[i][2],F[i][3]));document.querySelectorAll('[data-c]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===A.szin));cnt(document.querySelector('[data-n=fej]'),A.fej.length,40);cnt(document.querySelector('[data-n=szov]'),A.szov.length,125);q('lk').textContent=url();
+ G.forEach((x,i)=>cnt(q('n'+x[0]),gv[i].length,x[2]));q('gt').textContent=gv.slice(0,3).filter(Boolean).join(' | ');q('gd').textContent=gv.slice(3).filter(Boolean).join(' ');
+ const t=(A.fej+' '+A.szov+' '+A.cta).toLowerCase();q('warn').textContent=/nyer/.test(t)&&!/keret tart/.test(t)?'Nyereményt ígérsz. Írd mellé: „amíg a keret tart”, és csak jóváhagyott Játékszabályzattal futtasd.':/hitel|kamat|thm/.test(t)?'Hitelre utaló szöveg. Ehhez az OTP jóváhagyása és kötelező tájékoztatás kellhet.':''};
+const fill=()=>{q('pre').value=cur;['fej','tabla','kij','cta','szov','kamp','csat'].forEach(k=>q(k).value=A[k]);G.forEach((x,i)=>q(x[0]).value=gv[i]);render()};
+['fej','tabla','kij','cta','szov','kamp','csat'].forEach(k=>q(k).addEventListener('input',()=>{A[k]=q(k).value;render()}));
+G.forEach((x,i)=>q(x[0]).addEventListener('input',()=>{gv[i]=q(x[0]).value;render()}));
+q('pre').addEventListener('change',()=>{load(q('pre').value);fill()});q('reset').addEventListener('click',()=>{load(cur);fill()});
+q('szin').addEventListener('click',e=>{if(e.target.dataset.c){A.szin=e.target.dataset.c;render()}});
+const save=i=>new Promise(r=>document.querySelectorAll('#pv canvas')[i].toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`utcajarat_${cur}_${F[i][2]}x${F[i][3]}.png`;a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);r()},400)}));
+q('pv').addEventListener('click',e=>{if(e.target.dataset.d)save(+e.target.dataset.d)});q('all').addEventListener('click',async()=>{for(let i=0;i<F.length;i++)await save(i)});
+const copy=async(b,t)=>{const o=b.textContent;try{await navigator.clipboard.writeText(t);b.textContent='Kimásolva'}catch(e){b.textContent='Nem sikerült'}setTimeout(()=>b.textContent=o,1600)};
+q('txt').addEventListener('click',e=>copy(e.target,`Meta-szöveg: ${A.szov}\nFőcím: ${A.fej}\nGomb: ${A.cta}\nLink: ${url()}\n\nGoogle Keresés\n${G.map((x,i)=>x[1]+': '+gv[i]).join('\n')}`));
+q('cl').addEventListener('click',e=>copy(e.target,url()));
+q('share').addEventListener('click',e=>{location.hash=encodeURIComponent(JSON.stringify({k:cur,a:A,g:gv}));copy(e.target,location.href)});
+Promise.all([document.fonts.load('900 40px Mulish','Ő'),document.fonts.load('800 40px Mulish','Ő'),document.fonts.load('800 40px "Barlow Condensed"','Ő'),logo.decode()]).finally(fill);
+</script>
+</body>
+</html>

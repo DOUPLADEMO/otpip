@@ -130,7 +130,7 @@ const open = k => { if (k === 'qr') return phase().k === 'live'; const m = K.meg
 const cnt = s => { const r = s.filter(k => k !== 'qr' && k !== 'donto').length; return Math.min(9, r + (s.includes('qr') ? 1 : 0)) + (s.includes('donto') ? 1 : 0); };
 const stamp = (k, label) => { if (who !== 'te') { who = 'te'; q('swho').value = 'te'; toast('Mostantól te játszol.'); }
   if (st.stamps[k]) return; const m = K.megallok.find(x => x.k === k);
-  if (!open(k)) { if (phase().k === 'live' && m) toast(`Ez a megálló ${rov(m.d)} nyílik. A lenti sávon előreugorhatsz.`); render(); return; }
+  if (!open(k)) { if (phase().k === 'live' && m) toast(`Ez a megálló ${rov(m.d)} nyílik. A lenti vonalon előreugorhatsz.`); render(); return; }
   const n0 = cnt(mineSt()); if (k === 'donto' && n0 < 9) { toast(`A döntőhöz kilenc pecsét kell, most ${n0} van. Kipróbálni így is lehet.`); return; }
   st.stamps[k] = today(); const n = cnt(mineSt()); if (n >= 5 && !st.kod && K.keretek.some(d => d <= today())) st.kod = today(); save(); bell(); try { navigator.vibrate && navigator.vibrate(80); } catch (e) {}
   toast(n0 < 5 && n >= 5 ? (st.kod ? 'Ötödik pecsét! A kódod bent van az üzenetekben.' : 'Ötödik pecsét! Az első nyereménykeret febr. 16-án nyílik.') : n0 < 9 && n === 9 ? 'Kilenc pecsét: bent vagy az Utcadöntőben!' : `Új pecsét: ${label} (${n}/10)`); render(); };
@@ -151,7 +151,9 @@ const drawLine = () => { const s = mineSt(), n = cnt(s), td = today();
   const nx = [...K.megallok.filter(m => m.d > td).map(m => [m.d, m.name])][0]; q('cdown').textContent = nx ? `${rov(nx[0])} (${Math.round((T(nx[0]) - T(td)) / DAY)} nap), ${nx[1]}` : 'minden megálló nyitva'; };
 
 // ---------- szimulátor ----------
-q('srange').max = MAX; q('swho').innerHTML = '<option value="te">Te játszol</option>' + Object.entries(K.jatekosok).map(([k, j]) => `<option value="${k}">${j.l}</option>`).join(''); q('swho').value = who;
+q('srange').max = MAX; q('sstops').innerHTML = K.ugras.map(u => `<button type="button" data-u="${u[0]}"><i></i><b>${u[1]}</b><span>${rov(u[0])}</span></button>`).join('') + tramSvg('', 'strm');
+q('sstops').addEventListener('click', e => { const b = e.target.closest('[data-u]'); if (b) { stop(); set(idx(b.dataset.u)); if (scrollY > innerHeight * .6 && !q('sim').classList.contains('open')) scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' }); } });
+ q('swho').innerHTML = '<option value="te">Te játszol</option>' + Object.entries(K.jatekosok).map(([k, j]) => `<option value="${k}">${j.l}</option>`).join(''); q('swho').value = who;
 const pc = s => (idx(s) / MAX * 100).toFixed(2) + '%';
 const tl = q('tlx');
 tl.innerHTML = `<div class="tlm">${['2026-12-14', '2027-01-01', '2027-02-01', '2027-03-01', '2027-04-01', '2027-05-01'].map((d, i) => `<span style="left:${pc(d)}">${['dec.', 'jan.', 'febr.', 'márc.', 'ápr.', 'máj.'][i]}</span>`).join('')}</div>` + K.savok.map(s => `<div class="tlr"><span>${s.n}</span><div class="tlt">${s.b.map(b => `<i style="left:${pc(b[0])};width:${((idx(b[1]) + 1 - idx(b[0])) / MAX * 100).toFixed(2)}%;background:${s.c}" title="${b[2]}: ${rov(b[0])} – ${rov(b[1])}">${s.p ? '' : b[2]}</i>`).join('')}${s.p === 'megallok' ? Object.entries(K.megallok.reduce((a, m, i) => ((a[m.d] = a[m.d] || []).push(i + 1), a), {})).map(([d, n]) => `<u style="left:${pc(d)};${n.length > 1 ? 'width:30px;border-radius:10px' : ''}" title="${rov(d)}">${n.length > 1 ? n[0] + '–' + n[n.length - 1] : n[0]}</u>`).join('') : ''}${s.p === 'keretek' ? K.keretek.map((d, i) => `<u class="k" style="left:${pc(d)}" title="${i + 1}. keret: ${rov(d)}">${i + 1}</u>`).join('') + `<u class="k" style="left:${pc('2027-04-20')};width:46px;border-radius:10px" title="Utcadöntő">döntő</u>` : ''}</div></div>`).join('') + '<div class="tlc" id="tlc"></div>';
@@ -166,8 +168,9 @@ const drawSim = () => { const td = today(), d = new Date(td + 'T12:00:00'), f = 
   M = M.map((m, i) => [m, i]).sort((a, b) => b[0].d.localeCompare(a[0].d) || b[1] - a[1]).map(x => x[0]);
   q('fone').innerHTML = `<h4>${j ? j.n + ' telefonja' : 'A te telefonod'}</h4>` + (M.map(m => `<div class="nmsg ${idx(m.d) > prev || m.d === td ? 'new' : ''}"><small><span>${m.cs}</span><span>${rov(m.d)}</span></small><b>${m.c}</b><p>${m.t}</p></div>`).join('') || '<p>Még nincs üzenet.</p>');
   const nm = k => k === 'qr' ? 'Jokerpecsét' : K.megallok.find(m => m.k === k).name;
-  q('sact').innerHTML = j ? `<h3>${j.l}</h3>` + (j.e.filter(e => e.d <= td && (e.a || e.s)).slice(-6).reverse().map(e => `<div><b>${rov(e.d)}</b> ${e.a || 'Pecsét: ' + nm(e.s)}</div>`).join('') || '<div>Még nem szállt fel.</div>') : '<h3>Te játszol</h3><div>Teljesíts egy megállót, vagy nyomd meg a „Pecsét szimulálása” gombot. A felső választóban három mintajátékos útját is végignézheted.</div>'; };
-const render = () => { const b = document.body; b.dataset.phase = phase().k; scene.dataset.season = season(); drawLine(); drawSim(); gate(); };
+  q('sact').innerHTML = j ? `<h3>${j.l}</h3>` + (j.e.filter(e => e.d <= td && (e.a || e.s)).slice(-6).reverse().map(e => `<div><b>${rov(e.d)}</b> ${e.a || 'Pecsét: ' + nm(e.s)}</div>`).join('') || '<div>Még nem szállt fel.</div>') : '<h3>Te játszol</h3><div>Teljesíts egy megállót, vagy nyomd meg a „Pecsét szimulálása” gombot. A lenti „Kinek a szemével?” listában három mintajátékos útját is végignézheted.</div>'; };
+const drawStops = () => { const U = K.ugras.map(u => idx(u[0])), n = U.length; let i = U.filter(x => x <= day).length - 1; if (i < 0) i = 0; const fr = i < n - 1 ? (day - U[i]) / (U[i + 1] - U[i]) : 0; q('sstops').style.setProperty('--p', ((i + Math.max(0, fr) + .5) / n * 100).toFixed(2) + '%'); q('sstops').querySelectorAll('button').forEach((b, k) => { b.classList.toggle('past', k <= i); if (k === i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); }); };
+const render = () => { const b = document.body; b.dataset.phase = phase().k; scene.dataset.season = season(); drawLine(); drawSim(); drawStops(); gate(); };
 const set = i => { prev = day; day = Math.max(0, Math.min(MAX, i)); render(); };
 const stop = () => { clearInterval(timer); timer = null; q('splay').textContent = 'Lejátszás'; };
 q('srange').addEventListener('input', e => { stop(); set(+e.target.value); });

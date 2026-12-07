@@ -20,6 +20,8 @@ window.KAMPANY = {
     { k: 'forditott', name: 'Fordított kvíz', d: '2027-04-06', t: 'Most te találsz ki utcanevet.', href: '#forditott' },
     { k: 'donto', name: 'Utcadöntő', d: '2027-04-20', t: 'Időre megy, 19:00-kor indul.', href: '#donto', kell: 9 }
   ],
+  // Az alsó sáv gombjai: ide lehet egy kattintással ugrani
+  ugras: [['2026-12-14', 'Teaser'], ['2027-01-18', 'Előregisztráció'], ['2027-02-02', 'Rajt'], ['2027-02-16', 'Első nyeremény'], ['2027-03-08', 'Rádióhét'], ['2027-04-20', 'Utcadöntő'], ['2027-05-04', 'Végállomás']],
   keretek: ['2027-02-16', '2027-03-09', '2027-04-06'],
   // Idővonal sávjai: [tól, ig, felirat]
   savok: [

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="ad.size" content="width=@W@,height=@H@">
+<title>Melyik utcában laksz? @W@x@H@</title>
+<script>var clickTag = "https://otpip.douplademo.com/";</script>
+<style>
+@FONT@
+*{box-sizing:border-box}html,body{margin:0;width:@W@px;height:@H@px;overflow:hidden}
+#b{position:relative;width:@W@px;height:@H@px;overflow:hidden;background:#1f5f2a;color:#fff;font:800 15px/1.2 M,Arial,sans-serif;border:1px solid #17491f;cursor:pointer}
+.lo{position:absolute;display:block}.q{position:absolute;margin:0;font-weight:800;line-height:1.08;letter-spacing:-.01em}
+.f{position:absolute;display:flex;gap:6px;margin:0;transition:opacity .3s}
+input{font:800 16px M,Arial,sans-serif;border:0;border-radius:22px;background:#fff;color:#1d2a20;padding:0 14px;height:40px;flex:1 1 auto;min-width:0;width:100px}input::placeholder{color:#6b786e;opacity:1}
+button{font:800 15px M,Arial,sans-serif;border:0;border-radius:22px;background:#ffd100;color:#1d2a20;height:40px;padding:0 15px;cursor:pointer;flex:none}
+input:focus-visible,button:focus-visible{outline:2px solid #ffd100;outline-offset:1px}button:focus-visible{outline-color:#fff}
+.s{position:absolute;font-size:12px;color:#e3f3dc}.rail{position:absolute;left:0;right:0;height:2px;background:#ffffff55}
+.t{position:absolute;transition:transform 1s cubic-bezier(.3,.1,.2,1)}.t text{font:800 13px M,Arial,sans-serif;fill:#ffd100}
+.p{position:absolute;background:#fff;border-radius:5px;padding:5px;opacity:0;transform:translateY(-40px) rotate(-2deg);transition:.45s .9s;box-shadow:0 3px 10px #0005;white-space:nowrap}
+.p b{display:block;border:2px solid #17357a;border-radius:3px;color:#17357a;padding:3px 10px;overflow:hidden;text-overflow:ellipsis}
+.go{position:absolute;opacity:0;pointer-events:none;transition:opacity .3s 1.1s}
+.on .f{opacity:0;pointer-events:none}.on .p{opacity:1;transform:rotate(-2deg)}.on .go{opacity:1;pointer-events:auto}
+.ride .t{transform:translateX(-@W@px);transition:none}
+@CSS@
+@media(prefers-reduced-motion:reduce){.t,.p,.go,.f{transition:none}}
+</style>
+</head>
+<body>
+<div id="b"><img class="lo" src="logo.png" alt="OTP Ingatlanpont"><p class="q" id="q">Melyik utcában laksz?</p>
+<form class="f" id="f"><input id="i" maxlength="40" aria-label="Melyik utcában laksz?" autocomplete="off"><button type="submit">Felszállok</button></form>
+<div class="rail"></div>
+<svg class="t" viewBox="0 0 300 118" aria-hidden="true"><path d="M125 22 150 6l25 16" fill="none" stroke="#fff" stroke-width="2"></path><rect x="8" y="24" width="284" height="80" rx="16" fill="#ffd100"></rect><rect x="8" y="84" width="284" height="8" fill="#52ae30"></rect><rect x="40" y="27" width="220" height="18" rx="4" fill="#14180f"></rect><text id="k" x="150" y="40.5" text-anchor="middle">UTCAJÁRAT</text><g fill="#cfe6f5"><rect x="20" y="50" width="42" height="29" rx="5"></rect><rect x="70" y="50" width="42" height="29" rx="5"></rect><rect x="186" y="50" width="42" height="29" rx="5"></rect><rect x="238" y="50" width="42" height="29" rx="5"></rect></g><g fill="#1b2a3a"><rect x="126" y="50" width="23" height="44" rx="3"></rect><rect x="151" y="50" width="23" height="44" rx="3"></rect></g><g fill="#2a2a2a"><circle cx="60" cy="106" r="9"></circle><circle cx="90" cy="106" r="9"></circle><circle cx="210" cy="106" r="9"></circle><circle cx="240" cy="106" r="9"></circle></g></svg>
+<div class="p"><b id="n"></b></div><button class="go" type="button" id="go">Mutasd, mit tud!</button><span class="s">Otthon vagyunk az utcádban.</span></div>
+<script>
+var utcaAtadas = @ATADAS@; // true: a beírt utca a linkbe kerül (?utca=...)
+var g = function (x) { return document.getElementById(x); }, b = g('b'), inp = g('i'), k = g('k'), W = ['Nyuszi sétány', 'Micimackó utca', 'Ó utca'], w = 0, c = 0, st = Date.now(), touched = false;
+var board = function (t) { k.textContent = (t.split(',')[0].trim().toUpperCase() || 'UTCAJÁRAT').slice(0, 24); };
+var exit = function () { var u = window.clickTag, v = inp.value.trim(); if (utcaAtadas && v) u += (u.indexOf('?') < 0 ? '?' : '&') + 'utca=' + encodeURIComponent(v); window.open(u, '_blank'); };
+// mintagépelés, legfeljebb 24 másodpercig, vagy amíg hozzá nem nyúlnak
+var iv = setInterval(function () { if (touched || Date.now() - st > 24000) { clearInterval(iv); if (!touched) { inp.placeholder = 'Írd be az utcádat'; board(''); } return; } var s = W[w]; c++; if (c <= s.length) inp.placeholder = s.slice(0, c); else if (c === s.length + 3) board(s); else if (c > s.length + 18) { c = 0; w = (w + 1) % W.length; } }, 110);
+inp.addEventListener('focus', function () { if (!touched) { touched = true; board(''); } inp.placeholder = 'Írd be az utcádat'; });
+inp.addEventListener('input', function () { board(inp.value); });
+g('f').addEventListener('click', function (e) { e.stopPropagation(); });
+g('f').addEventListener('submit', function (e) { e.preventDefault(); touched = true; var v = inp.value.trim().split(',')[0]; if (v.length < 2) { inp.focus(); return; } var n = g('n'), z = parseInt(getComputedStyle(n).fontSize, 10); n.textContent = v; var z0 = z; while (n.scrollWidth > n.clientWidth && z > 9) n.style.fontSize = --z + 'px'; if (z < z0) n.style.fontSize = z - 1 + 'px'; g('q').textContent = 'Megjött a villamosod!'; b.classList.add('ride'); void b.offsetWidth; b.classList.remove('ride'); b.classList.add('on'); });
+b.addEventListener('click', exit);
+</script>
+</body>
+</html>
