@@ -110,7 +110,8 @@ body[data-phase=teaser] [data-on~=teaser],body[data-phase=prereg] [data-on~=prer
 .sim{position:fixed;left:0;right:0;bottom:0;z-index:60;background:#10251a;color:#fff;box-shadow:0 -10px 30px #0006;font-size:15px}
 .simbar{display:flex;align-items:center;gap:12px;padding:10px max(2vw,12px);min-height:64px}
 .sim button,.sim select{font:800 14px Mulish,sans-serif;min-height:42px;border-radius:21px;border:0;background:#ffffff1f;color:#fff;padding:0 16px;cursor:pointer;white-space:nowrap}
-.sim select option{color:#1d2a20}
+.sim select{color-scheme:light}.sim select option{background:#fff;color:#1d2a20}
+.sim .help{color:#cfe3d4;font-weight:800;font-size:14px;white-space:nowrap}
 .sim button.pri{background:var(--g)}
 .sim :focus-visible{outline:3px solid #9be07c;outline-offset:2px}
 .simdate{min-width:176px;line-height:1.2}.simdate b{display:block;font-size:17px}.simdate span{font-size:13px;color:#a9e58c;font-weight:700}

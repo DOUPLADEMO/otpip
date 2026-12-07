@@ -1,11 +1,49 @@
 # Utcajárat – OTP Ingatlanpont demó
 
+**Otthon vagyunk az utcádban.**
+
+Az Utcajárat egy tízmegállós utcanévjáték terve. Ez a demó végigmutatja, mit lát a játékos decembertől májusig, és mit kap közben az OTP Ingatlanpont.
+
 Élő oldal: https://otpip.douplademo.com/  
-Ugyanez a lista kattintható oldalon: https://otpip.douplademo.com/nezetek.html
+Útmutató: https://otpip.douplademo.com/nezetek.html
+
+## Így nézd végig öt perc alatt
+
+1. **[Írd be az utcádat](https://otpip.douplademo.com/)** A nyitóképernyőn, házszám nélkül. Jön a villamos, kiírja az utcádat, és megmutatja a legközelebbi irodát.
+2. **[Gyűjts pecsétet](https://otpip.douplademo.com/?nap=2027-04-20#utlevel)** Görgess az útlevélhez. Játszd végig valamelyik megállót, vagy nyomd meg a „Pecsét szimulálása” gombot.
+3. **[Pörgesd végig a kampányt](https://otpip.douplademo.com/?nap=2026-12-14&szimulator)** Lent nyisd ki az „Idővonal, üzenetek” sávot, és indítsd el a lejátszást. Változik a dátum, az oldal, az évszak és a telefon.
+4. **[Ülj be más helyére](https://otpip.douplademo.com/?nap=2027-04-14&jatekos=bela&szimulator)** A „Te játszol” listában válaszd Annát, Bélát vagy Cilit. Az ő pecsétjeiket és üzeneteiket látod.
+5. **[Rakd össze a nyereményeket](https://otpip.douplademo.com/kalkulator.html)** A kalkulátorban kattints a javaslatunkra, és írd át a számokat.
+
+## A szimulátor gombjai
+
+| Gomb | Mit csinál |
+|---|---|
+| Lejátszás | Naponta lépteti a kampányt, újabb kattintásra megáll. |
+| Következő esemény | A következő megálló, poszt vagy levél napjára ugrik. |
+| Csúszka | Bármelyik nap kiválasztható 2026. december 14. és 2027. május 7. között. |
+| Te játszol | Itt választható a három mintajátékos. |
+| Hang ki | Elnémítja a villamoscsengőt. |
+| Idővonal, üzenetek | Kinyitja a kampány sávjait és a telefont. |
+
+## Mi valódi benne?
+
+- Az utcanevek és a történetük
+- Az utcakereső, bármelyik magyar utcára (OpenStreetMap)
+- A 87 iroda címe és telefonszáma az otpip.hu irodakeresőjéből, 2026. december 7-i állapot
+- Az Utcavadász környékadatai: időjárás, levegő, parkok, megállók
+
+## Mi szimuláció vagy javaslat?
+
+- A dátumok, a nyeremények és a darabszámok: javaslatok
+- A pecsétek: csak a te böngésződben tárolódnak
+- Az üzenetek, a nyereménykódok és a három mintajátékos
+- A többi játékos ideje és válaszaránya
+- A jelentkezési űrlap: semmit nem küld el
 
 ## A kampány, ahogy a látogató látja
 
-Ugyanaz az oldal, más-más napon. A szimulátorsáv itt el van rejtve, így ügyfélnek is vetíthető.
+Ugyanaz az oldal, más-más napon. A szimulátorsáv itt el van rejtve, így prezentáción is vetíthető.
 
 | Nézet | Mi ez? |
 |---|---|
