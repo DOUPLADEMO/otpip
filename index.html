@@ -205,7 +205,7 @@ footer p{font-size:14px;color:var(--soft);max-width:none}
 .smap{height:260px;border-radius:14px;margin-top:12px;z-index:0}
 .vmap .leaflet-tile-pane{filter:saturate(.55) brightness(1.03)}
 .svbox{height:230px;border-radius:14px;margin:12px 0 4px;display:none;background:#ddd}
-.vmap{height:560px;border-radius:18px;z-index:0;border:1px solid var(--line)}
+.vmap{scroll-margin-top:80px;height:560px;border-radius:18px;z-index:0;border:1px solid var(--line)}
 .vpanel{background:var(--mint);border-radius:18px;padding:22px;min-height:560px}
 .vpanel h3{font-size:28px}
 .vpanel .sub{color:var(--soft);margin:4px 0 12px}
@@ -224,6 +224,10 @@ footer p{font-size:14px;color:var(--soft);max-width:none}
 .sgn{background:#fff;color:var(--blue);border:3px solid var(--blue);border-radius:5px;font:800 15px "Barlow Condensed",sans-serif;padding:1px 6px;white-space:nowrap;box-shadow:0 3px 8px #0004}
 .sgn.me{background:var(--g);border-color:#fff;color:#fff}
 .leaflet-div-icon{background:none;border:0}
+.vsearch{margin-top:22px}.vsearch .rform{max-width:720px;margin-top:0}.vsearch .rform input{min-width:0}
+.vhits{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.vhits .chip small{font-weight:600;opacity:.8}
+.tile .vbtns{margin-top:10px}.tile .chip[disabled]{opacity:.65;cursor:default}
 .howto{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
 .howto div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
 .howto b{font:800 26px "Barlow Condensed",sans-serif;color:var(--gtext)}
@@ -396,11 +400,19 @@ footer p{font-size:14px;color:var(--soft);max-width:none}
 <section class="band" id="vadasz">
   <div class="wrap">
     <h2>Utcavadász: menj oda, és költözz be <span class="newtag">bónusz</span></h2>
-    <p class="lead">A vicces utcák a térképen vannak. Ha ott állsz, a telefonod helymeghatározása igazolja, és megkapod a beköltözés-pecsétet. Minden utcához élő adatlap tartozik: levegő, időjárás, napfény, megállók, parkok.</p>
+    <p class="lead">A vicces utcák a térképen vannak. Ha ott állsz, a telefonod helymeghatározása igazolja, és megkapod a beköltözés-pecsétet. Minden utcához élő adatlap tartozik: levegő, időjárás, napfény, megállók, parkok. A sajátodhoz is: írd be bármelyik magyar utcát.</p>
     <div class="howto">
-      <div><b>1. Válassz utcát</b><p>Koppints egy pöttyre, vagy kérd a hozzád legközelebbit.</p></div>
+      <div><b>1. Válassz utcát</b><p>Koppints egy pöttyre, írj be egy utcát, vagy kérd a hozzád legközelebbit.</p></div>
       <div><b>2. Menj oda</b><p>150 méteren belül kell lenned. Vezetés közben ne játssz!</p></div>
       <div><b>3. Költözz be</b><p>Pecsét, saját tábla a térképen. QR-kód az OTP Ingatlanpont irodákban is ad pecsétet.</p></div>
+    </div>
+    <div class="vsearch">
+      <form class="rform" id="vform">
+        <input id="vq" maxlength="80" placeholder="Utca, település (pl. Kárász utca, Szeged)" aria-label="Bármilyen utca keresése" autocomplete="off" enterkeyhint="search">
+        <button class="btn" type="submit" id="vgo">Keresem</button>
+      </form>
+      <div class="msg" id="vqmsg" role="status"></div>
+      <div class="vhits" id="vhits"></div>
     </div>
     <div class="vgrid">
       <div>
@@ -408,7 +420,7 @@ footer p{font-size:14px;color:var(--soft);max-width:none}
         <div class="vbtns" style="margin-top:12px"><button class="btn ghost" type="button" id="nearme">Melyik van hozzám legközelebb?</button></div>
         <p class="src">Térkép: Google Maps (tartalék: OpenStreetMap). Utcavonalak: © OpenStreetMap-közreműködők (ODbL), Nominatim. Demó: a beköltözések csak ebben a böngészőben tárolódnak.</p>
       </div>
-      <div class="vpanel" id="vpanel" aria-live="polite"><h3>Válassz egy utcát</h3><p class="sub">A térképen 33 kiemelt budapesti utca van.</p></div>
+      <div class="vpanel" id="vpanel" aria-live="polite"><h3>Válassz egy utcát</h3><p class="sub">A térképen 33 kiemelt budapesti utca van, de bármelyik magyar utcát beírhatod a keresőbe.</p></div>
     </div>
   </div>
 </section>
@@ -770,6 +782,7 @@ let vmap=null,vline=null,pinLayer=null,cur=null,gpins=[],gmode=false;const cache
 const R=6371000,rad=x=>x*Math.PI/180;
 const dist=(a,b)=>{const x=rad(b[1]-a[1])*Math.cos(rad((a[0]+b[0])/2)),y=rad(b[0]-a[0]);return Math.sqrt(x*x+y*y)*R};
 const distLine=(p,line)=>{let best=1e12;const k=Math.cos(rad(p[0]));const P=[p[1]*k,p[0]];for(let i=0;i<line.length-1;i++){const A=[line[i][1]*k,line[i][0]],B=[line[i+1][1]*k,line[i+1][0]];const dx=B[0]-A[0],dy=B[1]-A[1];let t=((P[0]-A[0])*dx+(P[1]-A[1])*dy)/((dx*dx+dy*dy)||1);t=Math.max(0,Math.min(1,t));const Q=[A[0]+t*dx,A[1]+t*dy];best=Math.min(best,Math.hypot(P[0]-Q[0],P[1]-Q[1])*rad(1)*R)}if(line.length===1)best=dist(p,line[0]);return best};
+const CUST={};const geo=k=>CUST[k]||GEO[k];const linesOf=g=>g.lines||[g.line];const distGeo=(p,g)=>Math.min(...linesOf(g).map(l=>distLine(p,l)));
 const km=m=>m<1000?Math.round(m)+' m':(m/1000).toLocaleString('hu-HU',{maximumFractionDigits:1})+' km';
 const orient=b=>{if(b==null)return'';if(b>=60&&b<=120)return'Kelet–nyugati utca: az északi oldal házai néznek délre, ott süt be a legtöbb nap.';if(b<=30||b>=150)return'Észak–déli utca: a házak keletre és nyugatra néznek, délelőtt az egyik, délután a másik oldalon süt a nap.';if(b<60)return'Átlós utca: a délkeleti homlokzatok reggel és délben kapják a napot.';return'Átlós utca: a délnyugati homlokzatok délután és este kapják a napot.'};
 const sunTile=g=>{if(!window.SunCalc)return'<div class="tile"><small>Napfény</small><b>–</b></div>';const now=new Date(),t=SunCalc.getTimes(now,g.lat,g.lon);const hm=d=>d.toLocaleTimeString('hu-HU',{hour:'2-digit',minute:'2-digit'});
@@ -794,17 +807,19 @@ const osmTile=(els,g)=>{if(!els)return'<div class="tile"><small>Környék</small
   else if(t.leisure==='park')c.park++;else if(t.leisure==='playground')c.play++;else if(t.shop)c.shop++});
  const ns=Object.keys(stops).length;
  return`<div class="tile"><small>Tömegközlekedés</small><b>${ns} megálló</b><p>${near?`400 méteren belül. Legközelebb: ${esc(near[0])}, ${km(near[1])}.`:'400 méteren belül nincs megálló.'}</p></div><div class="tile"><small>Zöld és mindennapok</small><b>${c.park} park, ${c.play} játszótér</b><p>500 méteren belül, és ${c.shop} élelmiszerbolt vagy pékség.</p></div>`};
-const panel=async name=>{const g=GEO[name],s=S.find(x=>x[0]===name)||[name,'','',''];cur=name;
- if(gmode){if(vline)vline.setMap(null);vline=new google.maps.Polyline({path:g.line.map(p=>({lat:p[0],lng:p[1]})),strokeColor:'#52ae30',strokeWeight:9,strokeOpacity:.9,map:vmap});vmap.setCenter({lat:g.lat,lng:g.lon});vmap.setZoom(17)}
- else{if(vline)vline.remove();vline=L.polyline(g.line,{color:'#52ae30',weight:9,opacity:.9}).addTo(vmap);vmap.setView([g.lat,g.lon],16)}
+const panel=async name=>{const g=geo(name),own=!!CUST[name],s=own?[g.name,'','','']:S.find(x=>x[0]===name)||[name,'','',''];cur=name;
+ const ls=linesOf(g);if(!vmap){}
+ else if(gmode){(vline||[]).forEach(l=>l.setMap(null));const bd=new google.maps.LatLngBounds();vline=ls.map(l=>new google.maps.Polyline({path:l.map(p=>{const o={lat:p[0],lng:p[1]};bd.extend(o);return o}),strokeColor:'#52ae30',strokeWeight:9,strokeOpacity:.9,map:vmap}));
+  if(own){vmap.setOptions({maxZoom:17});vmap.fitBounds(bd,50);google.maps.event.addListenerOnce(vmap,'idle',()=>vmap.setOptions({maxZoom:null}))}else{vmap.setCenter({lat:g.lat,lng:g.lon});vmap.setZoom(17)}}
+ else{if(vline)vline.remove();vline=L.polyline(ls,{color:'#52ae30',weight:9,opacity:.9}).addTo(vmap);if(own)vmap.fitBounds(vline.getBounds(),{padding:[50,50],maxZoom:17});else vmap.setView([g.lat,g.lon],16)}
  const sv=`https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${g.lat},${g.lon}`;
- q('vpanel').innerHTML=`<div class="plate"><i>${esc(s[1])}. ker.</i><b>${esc(name)}</b></div><p class="sub" style="margin-top:12px">${esc(s[3])}</p>
- <div class="tiles"><div class="tile"><small>Levegő most</small><b id="t-aq">…</b><p id="t-aqp">Copernicus (CAMS)</p></div><div class="tile"><small>Időjárás most</small><b id="t-wx">…</b><p id="t-wxp">Open-Meteo</p></div>${sunTile(g)}<div class="tile"><small>Tájolás</small><b>${g.brg!=null?g.brg+'°':'–'}</b><p>${orient(g.brg)}</p></div><span id="t-osm" style="display:contents"><div class="tile wide"><small>Környék</small><b>…</b></div></span><span id="t-wiki" style="display:contents"></span></div>
+ q('vpanel').innerHTML=`<div class="plate"><i>${own?esc(g.town):esc(s[1])+'. ker.'}</i><b>${esc(s[0])}</b></div>${own?'':`<p class="sub" style="margin-top:12px">${esc(s[3])}</p>`}
+ <div class="tiles">${own?moodTile(name,g):''}<div class="tile"><small>Levegő most</small><b id="t-aq">…</b><p id="t-aqp">Copernicus (CAMS)</p></div><div class="tile"><small>Időjárás most</small><b id="t-wx">…</b><p id="t-wxp">Open-Meteo</p></div>${sunTile(g)}<div class="tile"><small>Tájolás</small><b>${g.brg!=null?g.brg+'°':'–'}</b><p>${orient(g.brg)}</p></div><span id="t-osm" style="display:contents"><div class="tile wide"><small>Környék</small><b>…</b></div></span><span id="t-wiki" style="display:contents"></span></div>
  <div class="svbox" id="svbox" role="region" aria-label="Street View"></div>
  <div class="vbtns"><button class="btn" type="button" id="checkin">Beköltözöm ide</button><a class="btn ghost" href="${sv}" target="_blank" rel="noopener">Street View</a><a class="btn ghost" href="https://www.otpip.hu/fooldal" target="_blank" rel="noopener">Ingatlanok a környéken</a></div>
  <label class="demo"><input type="checkbox" id="demomode"> Bemutató mód: tegyünk úgy, mintha ott állnál</label><div class="msg" id="vmsg" aria-live="polite"></div><div id="pinpick"></div>
  <p class="src">Élő adatok: Open-Meteo (időjárás), Google Air Quality (tartalék: Open-Meteo), Google Street View, OpenStreetMap Overpass, Wikipédia. Élesben ehhez jön a BKK FUTÁR és a saját, éjszakánként frissülő adatbázis.</p>`;
- q('checkin').addEventListener('click',()=>checkin(name));
+ q('checkin').addEventListener('click',()=>checkin(name));if(own)bindMood(name,g);
  if(gmode){new google.maps.StreetViewService().getPanorama({location:{lat:g.lat,lng:g.lon},radius:120,source:google.maps.StreetViewSource.OUTDOOR},(d,s)=>{if(s!=='OK'||cur!==name)return;const b=q('svbox');b.style.display='block';new google.maps.StreetViewPanorama(b,{pano:d.location.pano,pov:{heading:g.brg||0,pitch:0},addressControl:false,motionTracking:false,motionTrackingControl:false,zoomControl:false,panControl:false,fullscreenControl:true})})}
  weather(name,g).then(w=>{if(cur!==name)return;q('t-wx').textContent=`${Math.round(w.temperature_2m)||0} °C, ${WC(w.weather_code)}`;q('t-wxp').textContent=(w.is_day?'Most világos van az utcában.':'Most sötét van az utcában.')+' (Open-Meteo)'}).catch(()=>{if(cur!==name)return;q('t-wx').textContent='nem érhető el';q('t-wxp').textContent='Az Open-Meteo most nem válaszolt.'});
  air(name,g).then(d=>{if(cur!==name)return;
@@ -814,12 +829,12 @@ const panel=async name=>{const g=GEO[name],s=S.find(x=>x[0]===name)||[name,'',''
  q('t-osm').innerHTML=osmTile(d.osm,g);
  if(d.wiki)q('t-wiki').innerHTML=`<div class="tile wide"><small>Mit mond a Wikipédia?</small><b>${esc(d.wiki.title)}</b><p>${esc((d.wiki.extract||'').slice(0,180))}${(d.wiki.extract||'').length>180?'…':''} <a href="${esc(d.wiki.content_urls.desktop.page)}" target="_blank" rel="noopener">Wikipédia, CC BY-SA</a></p></div>`};
 const MSGS=['Itt lakom','Jártam itt','Ide költöznék','Erre járok dolgozni'];
-const checkin=name=>{const g=GEO[name],m=q('vmsg');
- const done=p=>{const d=distLine(p,g.line);if(d<=150){m.className='msg ok';m.textContent=`Beköltöztél! ${name}: a pecsét megvan. Élesben itt látszana, hányan jártak itt előtted, és ki volt az első.`;stamp('vadasz','Beköltözés: '+name);
+const checkin=key=>{const g=geo(key),own=!!CUST[key],name=own?g.name:key,m=q('vmsg');
+ const done=p=>{const d=distGeo(p,g);if(d<=150){m.className='msg ok';m.textContent=own?`Beköltöztél! ${name}, ${g.town}: tűzd ki a tábládat a térképre. Pecsét a kiemelt vicces utcákért jár.`:`Beköltöztél! ${name}: a pecsét megvan. Élesben itt látszana, hányan jártak itt előtted, és ki volt az első.`;if(!own)stamp('vadasz','Beköltözés: '+name);
    q('pinpick').innerHTML='<p style="font-weight:800;margin:10px 0 0">Mit írjunk a tábládra?</p><div class="pinmsgs">'+MSGS.map(t=>`<button class="chip" type="button" data-m="${t}">${t}</button>`).join('')+'</div>';
    q('pinpick').querySelectorAll('[data-m]').forEach(b=>b.addEventListener('click',()=>{st.pins.push({n:name,m:b.dataset.m,p:[g.lat,g.lon],t:Date.now()});save();drawPins();q('pinpick').innerHTML='';toast('Kitűztük a tábládat a térképre.')}))}
   else{m.className='msg no';m.textContent=`Még ${km(d)} választ el tőle. Menj közelebb, 150 méteren belül kell lenned.`}};
- if(q('demomode').checked){done(g.line[Math.floor(g.line.length/2)]);return}
+ if(q('demomode').checked){const l=linesOf(g)[0];done(l[Math.floor(l.length/2)]);return}
  if(!navigator.geolocation){m.className='msg no';m.textContent='Ez a böngésző nem tudja megadni a helyzetedet.';return}
  m.className='msg';m.textContent='Helymeghatározás…';
  navigator.geolocation.getCurrentPosition(pos=>{if(pos.coords.accuracy>250){m.className='msg no';m.textContent='Pontatlan a helymeghatározás. Lépj ki a szabadba, és próbáld újra.';return}done([pos.coords.latitude,pos.coords.longitude])},
@@ -833,6 +848,69 @@ const initMap=()=>{if(vmap)return;if(window.__gm){initGoogle();return}if(!window
  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>-közreműködők',maxZoom:19}).addTo(vmap);
  Object.entries(GEO).forEach(([n,g])=>L.circleMarker([g.lat,g.lon],{radius:8,color:'#fff',weight:2,fillColor:'#1f5f2a',fillOpacity:1}).bindTooltip(n).on('click',()=>panel(n)).addTo(vmap));
  pinLayer=L.layerGroup().addTo(vmap);drawPins()};
+// ---------- Utcavadász: bármilyen utca ----------
+const fold=t=>String(t).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/\s+/g,' ').trim();
+// Mi van, ha nem vicces? Személynévnél és emléknapnál nem viccelünk. Ismert témánál egysoros jár, minden másnál a látogató dönt.
+const SERIOUS=new Set('ady andrassy apaczai arany aradi babits bajcsy-zsilinszky balassi banki baross bartok batthyany bathori bathory bem bercsenyi berzsenyi bethlen bocskai csokonai damjanich deak dozsa eotvos erkel esze gardonyi hosok honved hunyadi irinyi jokai kazinczy kinizsi klapka kodaly kolcsey kossuth liszt madach martirok mikszath moricz munkacsy nagyboldogasszony petofi puskin radnoti rakoczi semmelweis szechenyi szent szentharomsag szondi tancsics teleki temeto templom thokoly tompa vasvari vertanu vertanuk vorosmarty wesselenyi zrinyi zsinagoga kalvaria kalvin luther'.split(' '));
+const GIVEN=new Set('adam adolf agnes agoston akos aladar albert alfred andor andras anna antal arpad attila aurel balazs balint barna bela benedek bence bertalan blanka bodog boldizsar borbala csaba daniel david denes dezso domokos elek elemer emil emma endre erno ervin erzsebet eva ferenc frigyes fulop gabor gaspar geza gergely gizella gusztav gyorgy gyozo gyula henrik hugo ignac ilona imre istvan ivan izabella janos jeno jozsef judit kalman karoly katalin kiraly klara kornel kristof lajos laszlo lenke lipot lorand lorinc margit maria marton matyas menyhert mihaly miklos mor nandor odon oszkar otto pal peter pius rezso richard robert rudolf samu samuel sandor sari sarolta sebestyen simon tamas tibor tivadar vilma vilmos viktor vince zoltan zsigmond zsofia zsuzsanna puspok grof herceg hercegno erzsebet fejedelem kiralyne ezredes tabornok doktor dr dr.'.split(' '));
+const MOODS=[
+ ['fo','Itt mindenki főszereplő.'],
+ ['rozsa liliom tulipan ibolya viola szegfu orgona nefelejcs jazmin muskatli virag gyongyvirag pipacs margareta narcisz hovirag rezeda levendula','Virágos cím. Locsolni nem kell.'],
+ ['akac akacfa hars harsfa tolgy tolgyfa dio diofa fenyo fenyves nyarfa platan gesztenye gesztenyefa fuzfa nyirfa juhar juharfa bukkfa cseresznye meggyfa almafa kortefa eperfa mandula','Ennek a címnek jó gyökerei vannak.'],
+ ['fecske golya pacsirta galamb rigo cinege cinke fulemule csalogany vereb harkaly gerle sas solyom hollo pava','Fészekrakáshoz ideális cím.'],
+ ['tavasz nyar osz tel januar majus junius szuret','Egész évben érvényes cím.'],
+ ['duna tisza balaton drava maros koros raba szamos sajo ipoly','Vízparti hangulat, akár vízpart nélkül is.'],
+ ['hosszu rovid szeles keskeny kis nagy uj also felso kozep kozepso','Ez a cím nem ígér többet, mint ami.'],
+ ['iskola posta vasut allomas malom park piac vasar kert liget gyar','Ezt a címet térkép nélkül is el tudod magyarázni.'],
+ ['acs asztalos bognar kadar kovacs komuves molnar takacs pek fazekas szucs','Becsületes szakma, becsületes cím.']
+].flatMap(([w,t])=>w.split(' ').map(x=>[fold(x),t]));
+const mood=name=>{const w=fold(name).split(' '),b=w.length>1?w.slice(0,-1):w;
+ if(/\d/.test(name)||b.some(x=>SERIOUS.has(x))||(b.length>1&&b.some(x=>GIVEN.has(x))))return{k:'komoly',t:'Komoly cím. Az otthon is az.'};
+ const m=b.length===1&&MOODS.find(x=>x[0]===b[0]);return m?{k:'tema',t:m[1]}:{k:'szavaz',t:'Vicces vagy komoly? Döntsd el te!'}};
+const nearFunny=g=>Object.entries(GEO).map(([n,x])=>[n,distGeo([g.lat,g.lon],x)]).sort((a,b)=>a[1]-b[1])[0];
+const noms=()=>st.noms||(st.noms=[]);
+const moodTile=(k,g)=>{const m=mood(g.name),n=nearFunny(g),far=n[1]>40000,had=noms().includes(k);
+ return`<div class="tile wide"><small>Vicces ez a cím?</small><b>${m.t}</b><p>${far?`A vicces listánk egyelőre budapesti. A legközelebbi: ${esc(n[0])}, ${km(n[1])}.`:`Ha vicceset keresel: ${esc(n[0])}, innen ${km(n[1])} légvonalban.`}</p><div class="vbtns"><button class="chip" type="button" id="gofunny">Megnézem: ${esc(n[0])}</button>${m.k==='komoly'?'':`<button class="chip" type="button" id="nom" ${had?'disabled':''}>${had?'Jelölted a listára':'Szerintem ez vicces'}</button>`}</div></div>`};
+const bindMood=(k,g)=>{q('gofunny').addEventListener('click',()=>panel(nearFunny(g)[0]));const b=q('nom');if(b)b.addEventListener('click',()=>{noms().push(k);save();b.disabled=true;b.textContent='Jelölted a listára';toast(`Jelölted: ${g.name}, ${g.town}. Élesben a szerkesztők döntenek, felkerül-e a térképre.`)})};
+// Keresés: csak elküldéskor, másodpercenként legfeljebb egy kérés (Nominatim-szabályzat)
+let nomAt=0,vseq=0;
+const nomi=async o=>{const w=Math.max(0,nomAt+1100-Date.now());nomAt=Date.now()+w;if(w)await new Promise(r=>setTimeout(r,w));const c=new AbortController(),t=setTimeout(()=>c.abort(),9000);
+ try{const r=await fetch('https://nominatim.openstreetmap.org/search?'+new URLSearchParams({countrycodes:'hu',format:'jsonv2',addressdetails:1,limit:40,layer:'address',polygon_geojson:1,'accept-language':'hu',...o}),{signal:c.signal});if(!r.ok)throw new Error('Nominatim '+r.status);
+  return(await r.json()).filter(h=>h.name&&(h.category==='highway'||(h.category==='place'&&h.type==='square')))}finally{clearTimeout(t)}};
+const cityOf=h=>{const a=h.address||{};return a.city||a.town||a.village||a.municipality||a.county||''};
+const toLines=h=>{const j=h.geojson||{},f=l=>l.map(p=>[p[1],p[0]]);return j.type==='LineString'?[f(j.coordinates)]:j.type==='MultiLineString'?j.coordinates.map(f):j.type==='Polygon'?[f(j.coordinates[0])]:j.type==='MultiPolygon'?j.coordinates.map(x=>f(x[0])):[[[+h.lat,+h.lon]]]};
+const TYPES='utca|útja|út|tere|tér|köz|körút|krt\\.?|sugárút|sétány|sor|fasor|lejtő|lépcső|rakpart|park|dűlő|liget';
+const cleanQ=t=>t.replace(/\s+/g,' ').trim().replace(/(^|\s)u\.?(?=\s|,|$)/gi,'$1utca').replace(new RegExp('(\\s(?:'+TYPES+'))\\s+\\d{1,3}(?!\\d)[^,\\s]*(?=\\s|,|$)','i'),'$1');
+const hasType=t=>t.split(/[\s,]+/).some(w=>new RegExp('^(?:'+TYPES.split('|').map(fold).join('|')+')$').test(fold(w)));
+// Egy utca több OSM-szakaszból áll: az azonos nevű, közeli találatok egy találatnak számítanak
+const ROM='I II III IV V VI VII VIII IX X XI XII XIII XIV XV XVI XVII XVIII XIX XX XXI XXII XXIII'.split(' ');
+const group=hits=>{let out=[];hits.forEach(h=>{const p=[+h.lat,+h.lon],c=cityOf(h),b=(h.address||{}).borough,n={name:h.name,city:c,pts:[p],bs:b?[b]:[],hits:[h]};
+  const near=out.filter(x=>x.name===h.name&&x.city===c&&((b&&x.bs.includes(b))||x.pts.some(y=>dist(y,p)<1200)));if(!near.length){out.push(n);return}
+  const t=near[0];[...near.slice(1),n].forEach(x=>{t.pts.push(...x.pts);t.hits.push(...x.hits);x.bs.forEach(y=>t.bs.includes(y)||t.bs.push(y))});out=out.filter(x=>x===t||!near.includes(x))});
+ out.forEach(g=>{const r=g.bs.map(b=>b.replace(/\.? kerület$/,'')).sort((a,b)=>ROM.indexOf(a)-ROM.indexOf(b)).map(b=>b+'.');g.town=g.city+(r.length?', '+(r.length>1?r.slice(0,-1).join(', ')+' és '+r[r.length-1]:r[0])+' kerület':'')});
+ out.forEach(g=>{const a=g.hits[0].address||{},sub=a.suburb||a.neighbourhood||a.quarter;g.lab=sub&&out.some(x=>x!==g&&x.name===g.name&&x.town===g.town)?g.town+', '+sub:g.town});out.forEach(g=>{g.town=g.lab});return out};
+const bearing=ls=>{let x=0,y=0;ls.forEach(l=>{for(let i=1;i<l.length;i++){const a=l[i-1],b=l[i],dx=(b[1]-a[1])*Math.cos(rad(a[0])),dy=b[0]-a[0],len=Math.hypot(dx,dy),t=2*Math.atan2(dx,dy);x+=len*Math.cos(t);y+=len*Math.sin(t)}});if(!x&&!y)return null;return Math.round((Math.atan2(y,x)*90/Math.PI+180)%180)};
+const vsay=(t,c)=>{q('vqmsg').className='msg '+(c||'');q('vqmsg').textContent=t};
+const openStreet=async(g,my)=>{const fun=Object.keys(GEO).find(n=>fold(n)===fold(g.name)&&g.pts.some(p=>distGeo(p,GEO[n])<1200));
+ if(fun){vsay('Ez rajta van a vicces listánkon!','ok');panel(fun);return}
+ vsay(`Megrajzoljuk: ${g.name}, ${g.town}…`);let hs=g.hits;const la=g.pts.map(p=>p[0]),lo=g.pts.map(p=>p[1]);
+ try{const more=await nomi({q:g.name+', '+g.city,dedupe:0,bounded:1,viewbox:[Math.min(...lo)-.03,Math.max(...la)+.02,Math.max(...lo)+.03,Math.min(...la)-.02].join(',')});
+  const m=group([...g.hits,...more.filter(h=>h.name===g.name)])[0];if(m)hs=m.hits}catch(e){}
+ if(my!==vseq)return;
+ const seen={},lines=hs.filter(h=>!seen[h.osm_type+h.osm_id]&&(seen[h.osm_type+h.osm_id]=1)).flatMap(toLines),all=lines.flat();
+ const mid=[all.reduce((a,p)=>a+p[0],0)/all.length,all.reduce((a,p)=>a+p[1],0)/all.length],c=all.reduce((a,p)=>dist(p,mid)<dist(a,mid)?p:a);
+ const key=`${g.name}, ${g.town}`;CUST[key]={name:g.name,town:g.town,lat:c[0],lon:c[1],lines:lines.sort((a,b)=>(b.includes(c)?1:0)-(a.includes(c)?1:0)),brg:/ (tér|tere)$/i.test(g.name)?null:bearing(lines)};
+ vsay('');initMap();panel(key);if(innerWidth<=900)q('vmap').scrollIntoView({behavior:'smooth',block:'start'})};
+const vfind=async raw=>{const my=++vseq,t=cleanQ(raw);q('vhits').innerHTML='';if(t.length<2||!/[a-záéíóöőúüű]/i.test(t)){vsay('Írj be egy utcanevet.','no');return}
+ const [a,...rest]=t.split(','),town=rest.join(',').trim();const fun=(!town||/^(\d{4} )?budapest/.test(fold(town)))&&Object.keys(GEO).find(n=>fold(n)===fold(a));if(fun){initMap();vsay('Ez rajta van a vicces listánkon!','ok');panel(fun);return}
+ vsay('Keressük…');let hits;try{hits=await nomi({q:hasType(a)?t:a.trim()+' utca'+(town?', '+town:'')});if(!hits.length&&!hasType(a))hits=await nomi({q:t})}catch(e){if(my===vseq)vsay('A kereső most nem válaszol. Próbáld újra egy perc múlva.','no');return}
+ if(my!==vseq)return;const gs=group(hits);
+ if(!gs.length){vsay('Ilyen utcát nem találtunk. Írd be a teljes nevét és a települést, pl. Kárász utca, Szeged.','no');return}
+ if(gs.length===1){openStreet(gs[0],my);return}
+ vsay(town?'Több ilyen is van. Melyikre gondolsz?':'Több ilyen is van. Ha nincs köztük a tiéd, írd mellé a települést.');
+ q('vhits').innerHTML=gs.slice(0,16).map((g,i)=>`<button class="chip" type="button" data-h="${i}">${esc(g.name)} <small>${esc(g.town)}</small></button>`).join('');
+ q('vhits').querySelectorAll('[data-h]').forEach(b=>b.addEventListener('click',()=>{q('vhits').innerHTML='';openStreet(gs[+b.dataset.h],++vseq)}))};
+q('vform').addEventListener('submit',e=>{e.preventDefault();q('vq').blur();vfind(q('vq').value)});
 q('nearme').addEventListener('click',()=>{if(!navigator.geolocation){toast('Ez a böngésző nem tudja megadni a helyzetedet.');return}
  navigator.geolocation.getCurrentPosition(pos=>{const p=[pos.coords.latitude,pos.coords.longitude];let best=null;Object.entries(GEO).forEach(([n,g])=>{const d=distLine(p,g.line);if(!best||d<best[1])best=[n,d]});
   panel(best[0]);toast(`A hozzád legközelebbi vicces utca: ${best[0]}, ${km(best[1])}.`)},()=>toast('Nem kaptunk engedélyt a helymeghatározásra.'),{timeout:15000})});
