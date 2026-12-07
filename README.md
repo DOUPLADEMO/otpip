@@ -114,4 +114,6 @@ Mindegyik közvetlenül megnyitva, április 20-i állapotban.
 | `bannerek/` | HTML5-bannerek: `sablon.html`, `epit.py`, kész mappák és ZIP-ek |
 | `banner.html`, `kalkulator.html`, `nezetek.html` | Bannerdemó, nyereménykalkulátor, útmutató |
 
+A `jarat.*`, `kampany.js` és `irodak.js` hivatkozása verziószámot kap az `index.html`-ben (`?v=...`). Módosítás után ezt is át kell írni, különben a böngésző a régi fájlt tölti be.
+
 A dátumok, darabszámok és nyeremények javaslatok.
