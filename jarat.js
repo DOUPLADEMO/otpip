@@ -52,7 +52,7 @@ addEventListener('scroll', () => { if (raf) return; raf = requestAnimationFrame(
 const IR = (window.IRODAK || []).map(o => ({ id: o[0], a: o[1], p: [o[2], o[3]], tel: o[4], hq: o[5] })), shops = IR.filter(o => !o.hq);
 const nearOff = p => shops.map(o => ({ o, d: A.dist(p, o.p) })).sort((a, b) => a.d - b.d);
 let omap = null, og = false, ome = null, opend = null;
-const oRender = (p, label) => { const f = A.fold(q('oq').value || ''); let L = p ? nearOff(p) : shops.filter(o => !f || A.fold(o.a).includes(f)).map(o => ({ o }));
+const oRender = (p, label) => { const f = A.fold(q('oq').value || ''); let L = p ? nearOff(p) : (() => { if (!f) return shops; const c = shops.filter(o => A.fold(o.a.split(',')[0]).replace(/^\d{4} /, '').startsWith(f) || o.a.startsWith(f)); return c.length ? c : shops.filter(o => A.fold(o.a).includes(f)); })().map(o => ({ o }));
   q('omsg').textContent = p ? `${label}: légvonalban a legközelebbi iroda ${A.km(L[0].d)}.` : f && !L.length ? 'Ezen a településen nincs iroda. Írd be az utcádat a nyitó kérdésnél, és megmutatjuk a legközelebbit.' : `${L.length} iroda${f ? ' a keresésre' : ' országszerte'}.`;
   if (p) L = L.slice(0, 5);
   q('olist').innerHTML = L.map(({ o, d }) => `<div class="oitem">${d != null ? `<em>${A.km(d)}</em>` : ''}<b>${esc(o.a)}</b>${esc(o.tel)}<br><a href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent('OTP Ingatlanpont, ' + o.a)}" target="_blank" rel="noopener">Útvonal</a><button type="button" data-o="${o.id}">Mutasd a térképen</button><button type="button" data-joker="${o.id}" data-live>Jokerpecsét (demó)</button></div>`).join('');
