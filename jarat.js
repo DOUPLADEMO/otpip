@@ -182,4 +182,8 @@ q('pform').addEventListener('submit', e => { e.preventDefault(); bell(); q('pfor
 if (up.has('tiszta')) { q('sim').style.display = 'none'; document.body.style.paddingBottom = 0; }
 const qv = up.get('qr') || up.get('nfc'); if (['iroda', 'plakat', 'demo'].includes(qv)) setTimeout(() => stamp('qr', 'Jokerpecsét'), 700);
 render();
+// közvetlen link egy szakaszra: a fázis beállása után görgetünk oda
+if (/^#[\w-]+$/.test(location.hash) && document.querySelector(location.hash)) { const g = () => document.querySelector(location.hash).scrollIntoView({ behavior: 'instant' }); g(); addEventListener('load', () => setTimeout(g, 250)); }
+// írható bannerből érkezik: ?utca=...
+const ut = (up.get('utca') || '').slice(0, 80).trim(); if (ut) { q('hq').value = ut; setTimeout(() => ride(ut), 600); }
 })();

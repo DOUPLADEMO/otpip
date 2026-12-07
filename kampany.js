@@ -23,21 +23,22 @@ window.KAMPANY = {
   keretek: ['2027-02-16', '2027-03-09', '2027-04-06'],
   // Idővonal sávjai: [tól, ig, felirat]
   savok: [
-    { n: 'Teaser, social', c: '#e07b00', b: [['2026-12-14', '2027-01-17', 'Hol laksz?']] },
+    { n: 'Teaser, social', c: '#e07b00', b: [['2026-12-14', '2026-12-20', '1'], ['2026-12-21', '2027-01-04', '2. Halló, futár?'], ['2027-01-05', '2027-01-17', '3. Sínen']] },
     { n: 'Előregisztráció', c: '#17357a', b: [['2027-01-18', '2027-02-01', 'Helyfoglalás']] },
     { n: 'Dolgozói játék', c: '#5d6b60', b: [['2027-01-18', '2027-01-29', 'Irodák']] },
     { n: 'Megállók', c: '#52ae30', b: [['2027-02-02', '2027-04-30', 'Pecsétgyűjtés']], p: 'megallok' },
     { n: 'Nyereménykeret', c: '#c9a400', b: [], p: 'keretek' },
     { n: 'PPC', c: '#1f5f2a', b: [['2027-01-18', '2027-01-31', 'Előreg'], ['2027-02-01', '2027-02-28', 'Indulás'], ['2027-03-01', '2027-04-11', 'Visszahívás'], ['2027-04-12', '2027-04-30', 'Döntő']] },
-    { n: 'Rádió', c: '#8a3ffc', b: [['2027-02-01', '2027-02-14', 'Indító'], ['2027-03-08', '2027-03-14', 'Játék'], ['2027-04-12', '2027-04-20', 'Döntő']] },
+    { n: 'PPC, üzleti', c: '#2f7d17', b: [['2027-02-02', '2027-04-30', 'Eladók és keresés, február 23-tól vevők is']] },
+    { n: 'Rádió', c: '#8a3ffc', b: [['2027-02-01', '2027-02-14', '1. Indító'], ['2027-03-08', '2027-03-12', '2'], ['2027-04-12', '2027-04-20', '3']] },
     { n: 'PR', c: '#00838f', b: [['2027-01-25', '2027-01-31', 'Lista'], ['2027-03-01', '2027-03-07', 'Lakók'], ['2027-04-06', '2027-04-12', 'Kamu']] }
   ],
   // Mindenkinek szóló üzenetek. cs: csatorna, r: csak regisztráltaknak
   uzenetek: [
     { d: '2026-12-14', cs: 'Instagram', c: 'Hol laksz?', t: 'Ne a várost. Az utcát. (Házszámot ne írj!)' },
     { d: '2026-12-21', cs: 'TikTok, Reels', c: 'Halló, futár?', t: '„A Mézeskalács térre kérem.” „Uram, ez komoly?” Teljesen.' },
-    { d: '2027-01-05', cs: 'Facebook', c: 'Micimackó utca', t: 'Van, akinek ez a lakcímkártyáján van. Valami közeleg, sínen.' },
-    { d: '2027-01-18', cs: 'Instagram', c: 'Felszállás!', t: 'Foglalj helyet az Utcajáraton. Február 2-án indulunk.' },
+    { d: '2027-01-05', cs: 'Facebook', c: 'Valami közeleg. Sínen.', t: 'Micimackó utca, Nyuszi sétány, Mézeskalács tér. Kérj emlékeztetőt!' },
+    { d: '2027-01-18', cs: 'Instagram', c: 'Foglalj helyet az Utcajáraton!', t: 'Február 2-án indulunk. Az első napon már legyen meg a helyed.' },
     { d: '2027-01-18', cs: 'E-mail', r: 1, c: 'Megvan a helyed a villamoson', t: 'Február 2-án 10:00-kor indulunk. Az első három megállóról szólunk.' },
     { d: '2027-01-26', cs: 'E-mail', r: 1, c: 'Egy hét, és indulunk', t: 'Addig egy kérdés: szerinted van Nyuszi sétány Budapesten?' },
     { d: '2027-02-02', cs: 'E-mail', r: 1, c: 'Kérjük, vigyázzanak, az ajtók záródnak!', t: 'Nyitva az első három megálló. Öt pecsétért kis nyeremény jár.' },

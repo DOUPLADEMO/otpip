@@ -85,11 +85,11 @@ body[data-phase=teaser] [data-on~=teaser],body[data-phase=prereg] [data-on~=prer
 .pform input[type=text],.pform input[type=email]{font:700 17px Mulish,sans-serif;min-height:50px;border-radius:25px;border:2px solid var(--line);padding:0 20px;background:var(--bg);color:var(--ink);width:100%}
 .pform label{display:flex;gap:10px;font-size:15px;align-items:flex-start}
 .pform label input{margin-top:5px}
-.tposts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:24px}
+.tposts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:24px}
 .tpost{border-radius:18px;background:var(--gd);color:#fff;aspect-ratio:4/5;padding:24px;display:flex;flex-direction:column;justify-content:space-between}
 .tpost:nth-child(2){background:var(--g)}.tpost:nth-child(3){background:#ffd100;color:#1d2a20}
 .tpost h3{font-size:clamp(26px,3vw,38px)}.tpost p{font-size:18px;font-weight:700;margin:0}.tpost small{font-weight:800}
-@media(max-width:760px){.tposts{grid-template-columns:1fr}.tpost{aspect-ratio:auto;min-height:240px}}
+@media(max-width:1000px){.tposts{grid-template-columns:1fr 1fr}}@media(max-width:560px){.tposts{grid-template-columns:1fr}.tpost{aspect-ratio:auto;min-height:240px}}
 /* irodák */
 .ogrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);margin-top:22px}
 .omap{height:540px;border-radius:18px;border:1px solid var(--line);z-index:0}

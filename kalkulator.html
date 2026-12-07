@@ -57,6 +57,7 @@ footer{padding:20px 0 40px;color:var(--soft);font-size:14px}
 <section><div class="w">
 <h2>Mit nyernek?</h2><p class="s">A sorok szabadon átírhatók. Minden ár példa, a beszerzési árakat be kell kérni.</p>
 <div class="presets" id="presets" role="group" aria-label="Piramisok"></div>
+<div class="row" style="margin:-8px 0 18px"><button type="button" class="p" id="jav">Javaslatunk: Sok kicsi, a csúcson „Mi álljuk a költözést”</button></div>
 <p class="s" id="desc" style="font-size:17px;color:var(--ink)"></p>
 <div class="g"><div class="pyr" id="pyr"></div>
 <div><table id="rows"><thead><tr><th style="width:33%">Nyeremény</th><th style="width:23%">Mikor jár</th><th style="width:11%">Darab</th><th style="width:14%">Ft/db</th><th style="width:13%">Ki állja</th><th></th></tr></thead><tbody id="tb"></tbody></table>
@@ -114,6 +115,7 @@ q('tb').addEventListener('input',e=>{const d=e.target.dataset;if(d.r===undefined
 q('tb').addEventListener('click',e=>{if(e.target.dataset.x!==undefined&&L.length>1){L.splice(+e.target.dataset.x,1);rows();draw()}});
 q('ins').addEventListener('input',e=>{V[e.target.dataset.i]=Math.max(0,+e.target.value||0);draw()});
 q('tax').addEventListener('change',draw);
+q('jav').addEventListener('click',()=>{cur='sok';L=[['Mi álljuk a költözést','final',1,500000,0],...structuredClone(P.sok[2])];rows();draw()});
 q('add').addEventListener('click',()=>{if(L.length<10){L.push(['Új nyeremény','final',5,20000,0]);rows();draw()}});
 q('fit').addEventListener('click',()=>{const cap=+q('cap').value||0,t=+q('tax').value/100,i=L.map((r,i)=>[r,i]).filter(x=>x[0][1]==='five'&&x[0][3]>0).sort((a,b)=>b[0][2]-a[0][2])[0];if(!i)return;const r=i[0],u=(r[4]?0:r[3])+r[3]*t,rest=sum(L).tot-r[2]*u;if(u<=0)return;const n=Math.floor((cap-rest)/u/10)*10;if(n<0){q('warn').innerHTML='<li>A nagyobb díjak egyedül is többe kerülnek, mint a keret. Vegyél le belőlük.</li>';return}r[2]=n;rows();draw()});
 q('link').addEventListener('click',async()=>{location.hash=encodeURIComponent(JSON.stringify({c:cur,l:L,v:V,t:q('tax').value}));try{await navigator.clipboard.writeText(location.href);q('link').textContent='Kimásolva'}catch(e){q('link').textContent='A link a címsorban van'}setTimeout(()=>q('link').textContent='Link másolása ehhez a változathoz',1800)});
