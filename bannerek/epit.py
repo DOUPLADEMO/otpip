@@ -18,7 +18,7 @@ for kinek, L, at in [('indamedia', INDA, 'true'), ('google', GOOGLE, 'false')]:
         s = rd('sablon.html').replace('@FONT@', rd('font.css')).replace('@CSS@', CSS[w, h]).replace('@ATADAS@', at).replace('@W@', str(w)).replace('@H@', str(h))
         d = os.path.join(H, kinek, f'{w}x{h}'); os.makedirs(d, exist_ok=True)
         open(d + '/index.html', 'w', encoding='utf-8').write(s); open(d + '/logo.png', 'wb').write(logo)
-        z = os.path.join(H, 'zip', f'utcajarat_{kinek}_{w}x{h}.zip')
+        z = os.path.join(H, 'zip', f'utcanevjatek_{kinek}_{w}x{h}.zip')
         with zipfile.ZipFile(z, 'w', zipfile.ZIP_DEFLATED) as f:
             for n in ('index.html', 'logo.png'): f.write(f'{d}/{n}', n)
         print(kinek, f'{w}x{h}', os.path.getsize(z) // 1024 + 1, 'KB')

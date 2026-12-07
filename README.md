@@ -1,8 +1,8 @@
-# Utcajárat – OTP Ingatlanpont demó
+# OTP Ingatlanpont Utcanévjáték – demó
 
 **Otthon vagyunk az utcádban.**
 
-Az Utcajárat egy tízmegállós utcanévjáték terve. Ez a demó végigmutatja, mit lát a játékos decembertől májusig, és mit kap közben az OTP Ingatlanpont.
+Az OTP Ingatlanpont Utcanévjáték tíz megállóból álló kampányjáték terve. Ez a demó végigmutatja, mit lát a játékos decembertől májusig, és mit kap közben az OTP Ingatlanpont.
 
 Élő oldal: https://otpip.douplademo.com/  
 Útmutató: https://otpip.douplademo.com/nezetek.html

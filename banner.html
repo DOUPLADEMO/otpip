@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Írható HTML5-bannerek | Utcajárat</title>
+<title>Írható HTML5-bannerek | OTP Ingatlanpont Utcanévjáték</title>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
@@ -26,7 +26,7 @@ table{border-collapse:collapse;width:100%;margin-top:8px}th,td{text-align:left;p
 </style>
 </head>
 <body>
-<header><div class="w"><a href="./">← Vissza az Utcajárathoz</a><h1>Írható HTML5-bannerek</h1><p>Működő bannerek, szabványos méretekben. Írj be egy utcát bármelyikbe, és nyomd meg a „Felszállok” gombot!</p></div></header>
+<header><div class="w"><a href="./">← Vissza az Utcanévjátékhoz</a><h1>Írható HTML5-bannerek</h1><p>Működő bannerek, szabványos méretekben. Írj be egy utcát bármelyikbe, és nyomd meg a „Felszállok” gombot!</p></div></header>
 <section><div class="w"><h2>Így működik</h2><div class="how"><div><b>1. Megszólít</b>Magától gépel néhány utcanevet, legfeljebb 24 másodpercig.</div><div><b>2. Beírod</b>A villamos kijelzője betűnként veled együtt változik.</div><div><b>3. Megjön</b>Begurul a villamos, és leereszkedik a saját táblád.</div><div><b>4. Átvisz</b>Kattintásra nyílik az oldal, és ahol lehet, már a te utcáddal.</div></div></div></section>
 <section class="mint"><div class="w"><h2>Próbáld ki</h2><div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-t="inda">Indamedia-méretek</button><button role="tab" aria-selected="false" data-t="goog">Google-méretek</button></div>
 <div id="inda" role="tabpanel"><p class="s">Így állnának egy hírportálon. Az oldal csak minta.</p><div class="scr"><div class="page"><div class="ph">HÍRPORTÁL<i></i><i></i><i></i><i></i></div>
@@ -45,7 +45,7 @@ table{border-collapse:collapse;width:100%;margin-top:8px}th,td{text-align:left;p
 <script>
 const G=['970x250','728x90','300x250','336x280','320x100','300x600'],I=['970x250','640x360','300x250','300x600'],q=i=>document.getElementById(i);
 document.querySelectorAll('[data-t]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-t]').forEach(x=>{x.setAttribute('aria-selected',x===b);q(x.dataset.t).hidden=x!==b});if(b.dataset.t==='goog'&&!q('gl').innerHTML)q('gl').innerHTML=G.map(s=>{const[w,h]=s.split('x');return`<div><iframe src="bannerek/google/${s}/" width="${w}" height="${h}" title="${w} × ${h}"></iframe><div class="lab">${w} × ${h}</div></div>`}).join('')}));
-[['z1','indamedia','Indamedia',I],['z2','google','Google',G]].forEach(([id,k,n,L])=>q(id).innerHTML=L.map(s=>`<a href="bannerek/zip/utcajarat_${k}_${s}.zip" download>${n} ${s.replace('x',' × ')}</a>`).join(''));
+[['z1','indamedia','Indamedia',I],['z2','google','Google',G]].forEach(([id,k,n,L])=>q(id).innerHTML=L.map(s=>`<a href="bannerek/zip/utcanevjatek_${k}_${s}.zip" download>${n} ${s.replace('x',' × ')}</a>`).join(''));
 </script>
 </body>
 </html>

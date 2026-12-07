@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Hirdetésszerkesztő | Utcajárat</title>
+<title>Hirdetésszerkesztő | OTP Ingatlanpont Utcanévjáték</title>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;600;700;800;900&family=Barlow+Condensed:wght@800&display=swap" rel="stylesheet">
 <style>
@@ -35,7 +35,7 @@ figcaption{display:flex;justify-content:space-between;align-items:center;gap:8px
 </style>
 </head>
 <body>
-<header><div class="w"><a href="./">← Vissza az Utcajárathoz</a><h1>Hirdetésszerkesztő</h1><p>Válassz egy hirdetést, írd át, és minden méretben rögtön látod. A képek PNG-ben letölthetők. Az <a href="banner.html">írható HTML5-bannerek</a> külön oldalon vannak.</p></div></header>
+<header><div class="w"><a href="./">← Vissza az Utcanévjátékhoz</a><h1>Hirdetésszerkesztő</h1><p>Válassz egy hirdetést, írd át, és minden méretben rögtön látod. A képek PNG-ben letölthetők. Az <a href="banner.html">írható HTML5-bannerek</a> külön oldalon vannak.</p></div></header>
 <main class="w ed">
 <form class="side" onsubmit="return false">
 <div><h2>1. Melyik hirdetés?</h2><label><span>Sablon</span><select id="pre"></select></label></div>
@@ -61,7 +61,7 @@ const q=i=>document.getElementById(i);
 // kulcs: [név, főcím, tábla, kijelző, gomb, Meta-szöveg, szín, cél, kampány]
 const P={
 teaser:['Teaser: Hol laksz?','Hol laksz?\nNe a várost.\nAz utcát.','','HAMAROSAN','Írd meg kommentben','Hol laksz? Ne a várost. Az utcát. Házszámot ne írj!','zold','#start','teaser'],
-prereg:['Előregisztráció','Foglalj helyet az Utcajáraton!','Mézeskalács tér','UTCAJÁRAT','Kérem a helyem','Február 2-án indulunk. Tíz megálló, tíz pecsét. Foglald le a helyed!','sarga','#start','eloregisztracio'],
+prereg:['Előregisztráció','Foglalj helyet a villamoson!','Mézeskalács tér','UTCANÉVJÁTÉK','Kérem a helyem','Február 2-án indul az OTP Ingatlanpont Utcanévjáték. Tíz megálló, tíz pecsét. Foglald le a helyed!','sarga','#start','eloregisztracio'],
 kviz:['1. Valódi vagy kitalált?','Valódi vagy kitalált?','Borotvás utca','VALÓDI?','Tippelek','Borotvás utca. Szerinted létezik? Tíz tábla, tíz tipp.','zold','#jatek','indulas'],
 rokon:['2. Utcanévrokon','Anna, van egy utcád!','Anna utca','ANNA UTCA','Keresem az enyémet','Írd be a neved, és megmutatjuk, hol van belőle utca.','vilagos','#rokon','indulas'],
 hol:['3. Hol laksz?','Melyik utcában laksz?','','A TE UTCÁD','Felszállok','Írd be az utcádat, és érted megy a villamos.','zold','#start','indulas'],
@@ -93,7 +93,7 @@ const plate=(c,t,cx,y,w,s)=>{s=one(c,t,w-s,s,'800 $px "Barlow Condensed"');const
 const tram=(c,x,y,w,t,edge)=>{const k=w/300;c.save();c.translate(x,y);c.scale(k,k);const R=(a,b,d,e,r,f)=>{c.fillStyle=f;c.beginPath();c.roundRect(a,b,d,e,r);c.fill()};c.strokeStyle=edge;c.lineWidth=2.4;c.beginPath();c.moveTo(125,22);c.lineTo(150,6);c.lineTo(175,22);c.stroke();R(8,24,284,80,16,edge==='#fff'?'#ffd100':'#fff');R(8,84,284,8,0,'#52ae30');R(46,27,208,18,4,'#14180f');c.fillStyle='#ffd100';c.textAlign='center';c.textBaseline='middle';one(c,t,196,14,'900 $px Mulish');c.fillText(t,150,36.5);[20,70,186,238].forEach(a=>R(a,50,42,29,5,'#cfe6f5'));R(126,50,23,44,3,'#1b2a3a');R(151,50,23,44,3,'#1b2a3a');[60,90,210,240].forEach(a=>{c.fillStyle='#2a2a2a';c.beginPath();c.arc(a,106,9,0,7);c.fill()});c.restore()};
 const pill=(c,t,x,y,h,bg,fg,maxw)=>{const s=one(c,t,maxw-h,h*.42,'800 $px Mulish'),w=c.measureText(t).width+h;c.fillStyle=bg;c.beginPath();c.roundRect(x,y,w,h,h/2);c.fill();c.fillStyle=fg;c.textAlign='left';c.textBaseline='middle';c.fillText(t,x+h/2,y+h*.52);return w};
 const draw=(cv,W,H)=>{const c=cv.getContext('2d'),[,bg,fg,cb,cf]=C[A.szin],edge=A.szin==='zold'||A.szin==='vilagos'?'#fff':'#1d2a20';cv.width=W;cv.height=H;c.fillStyle=bg;c.fillRect(0,0,W,H);
- const wide=W/H>1.5,u=wide?H/10:W/18,m=u*(wide?.85:1.15),L=lg(fg),lh=u*(wide?.85:1.15),lw=L.width*lh/L.height,kij=A.kij.toUpperCase()||'UTCAJÁRAT';
+ const wide=W/H>1.5,u=wide?H/10:W/18,m=u*(wide?.85:1.15),L=lg(fg),lh=u*(wide?.85:1.15),lw=L.width*lh/L.height,kij=A.kij.toUpperCase()||'UTCANÉVJÁTÉK';
  if(wide){const rx=W*.56,tw=W-rx-m,tr=Math.min(tw,H*1.05),ty=H-m*.9-tr*.385;c.fillStyle=fg;c.drawImage(L,m,m,lw,lh);const by=H-m-u*1.5;c.fillStyle=fg;head(c,A.fej,m,m+lh+u*.8,rx-m*1.6,by-m-lh-u*1.4,u*1.75);let pw=0;if(A.cta)pw=pill(c,A.cta,m,by,u*1.5,cb,cf,rx-m*1.6);
   c.strokeStyle=edge+(edge==='#fff'?'6':'6');c.lineWidth=u*.06;c.beginPath();c.moveTo(rx,ty+tr*.385);c.lineTo(W,ty+tr*.385);c.stroke();tram(c,rx+(tw-tr)/2,ty,tr,kij,edge);if(A.tabla)plate(c,A.tabla,rx+tw/2,Math.max(m*.8,ty-u*2.7),tw,u*1.35);else{c.fillStyle=fg;c.textAlign='center';c.textBaseline='middle';one(c,'Otthon vagyunk az utcádban.',tw,u*.72,'800 $px Mulish');c.fillText('Otthon vagyunk az utcádban.',rx+tw/2,Math.max(m*1.2,ty-u*1.2))}return}
  const st=H/W>1.6,top=st?H*.14:m,bot=st?H*.8:H-m,foot=u*.95,by=bot-foot-u*2.5,sq=H/W<.95,nt=sq&&A.tabla,tr=nt?0:Math.min(W*(sq?.42:.72),(by-top)*.62),ty=by-u*(nt?.3:.9)-tr*.385;
@@ -106,7 +106,7 @@ q('szin').innerHTML=Object.entries(C).map(([k,c])=>`<button type="button" data-c
 q('kamp').innerHTML=Object.entries(KA).map(([k,n])=>`<option value="${k}">${n}</option>`).join('');q('csat').innerHTML=Object.entries(CS).map(([k,n])=>`<option value="${k}">${n}</option>`).join('');
 q('pv').innerHTML=F.map((f,i)=>`<figure class="${f[0]}"><canvas role="img" aria-label="${f[1]} előnézete"></canvas><figcaption><span>${f[1]}<br>${f[4]||f[2]+' × '+f[3]}</span><button type="button" data-d="${i}">Letöltés</button></figcaption></figure>`).join('');
 q('gs').innerHTML=G.map((x,i)=>`<label><span>${x[1]} <i id="n${x[0]}"></i></span><input id="${x[0]}" maxlength="120"></label>`).join('');
-const url=()=>{const u=new URL('./',location.href);u.hash='';u.search=new URLSearchParams({utm_source:A.csat,utm_medium:'cpc',utm_campaign:'utcajarat_'+A.kamp,utm_content:cur});u.hash=P[cur][7];return u.href};
+const url=()=>{const u=new URL('./',location.href);u.hash='';u.search=new URLSearchParams({utm_source:A.csat,utm_medium:'cpc',utm_campaign:'utcanevjatek_'+A.kamp,utm_content:cur});u.hash=P[cur][7];return u.href};
 const cnt=(el,n,max)=>{el.textContent=`${n}/${max}`;el.classList.toggle('over',n>max)};
 const render=()=>{document.querySelectorAll('#pv canvas').forEach((cv,i)=>draw(cv,F[i][2],F[i][3]));document.querySelectorAll('[data-c]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===A.szin));cnt(document.querySelector('[data-n=fej]'),A.fej.length,40);cnt(document.querySelector('[data-n=szov]'),A.szov.length,125);q('lk').textContent=url();
  G.forEach((x,i)=>cnt(q('n'+x[0]),gv[i].length,x[2]));q('gt').textContent=gv.slice(0,3).filter(Boolean).join(' | ');q('gd').textContent=gv.slice(3).filter(Boolean).join(' ');
@@ -116,7 +116,7 @@ const fill=()=>{q('pre').value=cur;['fej','tabla','kij','cta','szov','kamp','csa
 G.forEach((x,i)=>q(x[0]).addEventListener('input',()=>{gv[i]=q(x[0]).value;render()}));
 q('pre').addEventListener('change',()=>{load(q('pre').value);fill()});q('reset').addEventListener('click',()=>{load(cur);fill()});
 q('szin').addEventListener('click',e=>{if(e.target.dataset.c){A.szin=e.target.dataset.c;render()}});
-const save=i=>new Promise(r=>document.querySelectorAll('#pv canvas')[i].toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`utcajarat_${cur}_${F[i][2]}x${F[i][3]}.png`;a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);r()},400)}));
+const save=i=>new Promise(r=>document.querySelectorAll('#pv canvas')[i].toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`utcanevjatek_${cur}_${F[i][2]}x${F[i][3]}.png`;a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);r()},400)}));
 q('pv').addEventListener('click',e=>{if(e.target.dataset.d)save(+e.target.dataset.d)});q('all').addEventListener('click',async()=>{for(let i=0;i<F.length;i++)await save(i)});
 const copy=async(b,t)=>{const o=b.textContent;try{await navigator.clipboard.writeText(t);b.textContent='Kimásolva'}catch(e){b.textContent='Nem sikerült'}setTimeout(()=>b.textContent=o,1600)};
 q('txt').addEventListener('click',e=>copy(e.target,`Meta-szöveg: ${A.szov}\nFőcím: ${A.fej}\nGomb: ${A.cta}\nLink: ${url()}\n\nGoogle Keresés\n${G.map((x,i)=>x[1]+': '+gv[i]).join('\n')}`));

@@ -1,4 +1,4 @@
-// Utcajárat: nyitás, villamosvonal, irodatérkép, új megállók, szimulátor
+// Utcanévjáték: nyitás, villamosvonal, irodatérkép, új megállók, szimulátor
 (() => {
 const K = window.KAMPANY, A = window.__api, q = id => document.getElementById(id), esc = A.esc;
 const DAY = 864e5, T = s => new Date(s + 'T00:00:00').getTime(), idx = s => Math.round((T(s) - T(K.kezd)) / DAY), MAX = idx(K.veg);

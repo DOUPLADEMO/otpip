@@ -1,4 +1,4 @@
-// Utcajárat: a kampány közös adatai. Ebből dolgozik a demóoldal és a szimulátor.
+// OTP Ingatlanpont Utcanévjáték: a kampány közös adatai. Ebből dolgozik a demóoldal és a szimulátor.
 // A dátumok és darabszámok javaslatok, az OTP Ingatlanponttal még egyeztetendők.
 window.KAMPANY = {
   kezd: '2026-12-14', veg: '2027-05-07',
@@ -40,10 +40,10 @@ window.KAMPANY = {
     { d: '2026-12-14', cs: 'Instagram', c: 'Hol laksz?', t: 'Ne a várost. Az utcát. (Házszámot ne írj!)' },
     { d: '2026-12-21', cs: 'TikTok, Reels', c: 'Halló, futár?', t: '„A Mézeskalács térre kérem.” „Uram, ez komoly?” Teljesen.' },
     { d: '2027-01-05', cs: 'Facebook', c: 'Valami közeleg. Sínen.', t: 'Micimackó utca, Nyuszi sétány, Mézeskalács tér. Kérj emlékeztetőt!' },
-    { d: '2027-01-18', cs: 'Instagram', c: 'Foglalj helyet az Utcajáraton!', t: 'Február 2-án indulunk. Az első napon már legyen meg a helyed.' },
+    { d: '2027-01-18', cs: 'Instagram', c: 'Foglalj helyet az OTP Ingatlanpont villamosán!', t: 'Február 2-án indul az OTP Ingatlanpont Utcanévjáték. Legyen meg a helyed!' },
     { d: '2027-01-18', cs: 'E-mail', r: 1, c: 'Megvan a helyed a villamoson', t: 'Február 2-án 10:00-kor indulunk. Az első három megállóról szólunk.' },
     { d: '2027-01-26', cs: 'E-mail', r: 1, c: 'Egy hét, és indulunk', t: 'Addig egy kérdés: szerinted van Nyuszi sétány Budapesten?' },
-    { d: '2027-02-02', cs: 'E-mail', r: 1, c: 'Kérjük, vigyázzanak, az ajtók záródnak!', t: 'Nyitva az első három megálló. Öt pecsétért kis nyeremény jár.' },
+    { d: '2027-02-02', cs: 'E-mail', r: 1, c: 'Kérjük, vigyázzanak, az ajtók záródnak!', t: 'Elindult az OTP Ingatlanpont Utcanévjáték. Nyitva az első három megálló. Öt pecsétért kis nyeremény jár, amíg a keret tart.' },
     { d: '2027-02-09', cs: 'E-mail', r: 1, c: '4. megálló: Címbe rejtve', t: 'Esküvő, Vőlegény, Sógor. Mi történik a XIII. kerületben?' },
     { d: '2027-02-16', cs: 'E-mail', r: 1, c: 'Nyílik az első nyereménykeret', t: 'Ma 10:00-tól. Akinek megvan az öt pecsétje, érkezési sorrendben kap kódot.' },
     { d: '2027-02-23', cs: 'E-mail', r: 1, c: '6. megálló: Te lélekben hol vagy?', t: 'Hétfő, 7:58, kávé nélkül. Medve utca vagy Iszap utca?' },

@@ -1,4 +1,4 @@
-/* Utcajárat: behúzó nyitás, villamosvonal, irodák, szimulátor */
+/* Utcanévjáték: behúzó nyitás, villamosvonal, irodák, szimulátor */
 body{padding-bottom:84px}
 [data-on]{display:none}
 body[data-phase=teaser] [data-on~=teaser],body[data-phase=prereg] [data-on~=prereg],body[data-phase=live] [data-on~=live],body[data-phase=end] [data-on~=end]{display:block}
