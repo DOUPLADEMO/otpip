@@ -5,7 +5,8 @@
 Az OTP Ingatlanpont Utcanévjáték tíz megállóból álló kampányjáték terve. Ez a demó végigmutatja, mit lát a játékos decembertől májusig, és mit kap közben az OTP Ingatlanpont.
 
 Élő oldal: https://otpip.douplademo.com/  
-Útmutató: https://otpip.douplademo.com/nezetek.html
+Útmutató: https://otpip.douplademo.com/nezetek.html  
+Javasolt domain: otthonvagyunkazutcadban.hu
 
 ## Így nézd végig öt perc alatt
 
@@ -117,3 +118,13 @@ Mindegyik közvetlenül megnyitva, április 20-i állapotban.
 A `jarat.*`, `kampany.js` és `irodak.js` hivatkozása verziószámot kap az `index.html`-ben (`?v=...`). Módosítás után ezt is át kell írni, különben a böngésző a régi fájlt tölti be.
 
 A dátumok, darabszámok és nyeremények javaslatok.
+## Funnel: így lesz a játékosból érdeklődő
+
+![100 látogatóból 15 regisztrál, 5 eljut öt pecsétig, 1 értékbecslést kér](funnel.webp)
+
+Feltevések, nem mért adatok. A kalkulátorban mind átírható.
+
+## PPC: mikor, kinek hirdetünk?
+
+![A keret 70 százaléka játékost, 30 százaléka eladót és vevőt hoz](ppc.webp)
+
