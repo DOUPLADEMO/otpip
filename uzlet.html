@@ -1,56 +1,217 @@
 <!doctype html><html lang="hu"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Az utcától a megbízásig · OTP Ingatlanpont</title>
 <style>[hidden]{display:none!important}
 *{box-sizing:border-box}body{margin:0;background:#f4f6ee;color:#103d32;font:17px/1.5 system-ui}main,header{max-width:1160px;margin:auto;padding:20px}header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}a{color:inherit;font-weight:650}section{margin:48px 0}article,.hero{background:white;border-radius:26px;padding:clamp(18px,3vw,38px);min-width:0}.hero{background:#073f33;color:white;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:44%;height:160%;top:-50%;right:-18%;border:28px double #b6ef65;border-radius:48%;transform:rotate(32deg);opacity:.28;pointer-events:none}h1,h2,h3{letter-spacing:-.045em;line-height:1.04;margin:16px 0}h1{font-size:clamp(40px,7vw,85px)}h2{font-size:clamp(30px,4vw,47px)}h3{font-size:26px}small,summary{font-weight:700}small{letter-spacing:.07em;font-size:12px;text-transform:uppercase}.hero b,.dark small{color:#c3fa77}p{max-width:65ch}button,select,input{font:inherit;color:inherit}button,select,.cta{cursor:pointer;border:1px solid #cad7cc;border-radius:26px;background:white;padding:11px 17px;font-size:15px;font-weight:650;max-width:100%}button:hover,button[aria-pressed=true],.cta{background:#bded70;color:#103d32;border-color:#bded70}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}.dark{background:#104b40;color:white}.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:18px 0}.rail{display:grid;grid-template-columns:repeat(10,1fr);background:linear-gradient(#89ad83,#89ad83) center/100% 5px no-repeat;gap:6px}.rail button{padding:10px 0}.rail button[aria-pressed=true]{background:#104b40;color:white}label{display:block;margin:16px 0}input[type=range]{width:100%;accent-color:#287e42}input[type=checkbox]{width:19px;height:19px;vertical-align:middle;accent-color:#287e42}details{border-bottom:1px solid #c9d6cb;padding:18px 0}summary{cursor:pointer}output{float:right;font-weight:bold}.bar{height:9px;background:#417369;border-radius:6px;margin:7px 0 20px}.bar i{display:block;background:#bdf172;height:100%;border-radius:6px}hr{border:0;border-top:1px solid #ffffff44;margin:24px 0}button:disabled{opacity:.55;cursor:default}#status{border-left:4px solid #bdf172;padding-left:14px}footer{padding:20px 0;font-size:14px}@media(max-width:700px){.grid{grid-template-columns:1fr}.rail{grid-template-columns:repeat(5,1fr);background:none}main{padding:12px}section{margin:34px 0}button{padding:10px 13px}}
+
+.dark button{color:#103d32}
+#next{background:#bded70}
+#proba{scroll-margin-top:20px}
+.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:25px 0}
+.flow article{padding:22px;border-radius:20px}
+.flow h3{font-size:22px}
+.flow p,#brief,.note{font-size:16px;margin-bottom:0}
+.flow article:last-child,#brief{background:#dcf6b4}
+#brief{padding:16px;border-radius:16px}
+#proba select{display:block;width:100%;margin-top:5px}
+#people button{flex:1}
+#people{margin-bottom:8px}
+#profile h3{margin-top:0}
+#profile a{font-size:15px}
+#card p{margin:12px 0}
+#card strong{color:#c3fa77}
+#card dl{font-size:16px}
+#card dt{color:#c3fa77;margin-top:12px;font-weight:650}
+#card dd{margin:0}
+@media(max-width:760px){.flow{grid-template-columns:1fr;gap:8px}.flow article{padding:16px}.flow h3{margin:6px 0}.flow p{margin-top:6px}#people button{padding:10px 6px;font-size:14px}#people{gap:4px}.dark button{width:100%}}
+
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
+nav a{font-size:15px;text-decoration:none;padding:9px 14px;border:1px solid #aac2b1;border-radius:22px}
+nav a:hover{background:#bded70}
+.matrix{background:white;border-radius:20px;overflow:hidden;margin:20px 0}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:16px;line-height:1.45}
+caption{text-align:left;font-size:20px;font-weight:750;padding:20px}
+th,td{padding:16px;vertical-align:top}
+thead{background:#104b40;color:white}
+tbody tr:nth-child(even){background:#e8f0e2}
+tbody th{width:18%}
+#adat td:nth-child(2){width:23%}
+#pack td:nth-child(2){white-space:nowrap;font-weight:bold}
+.figures,.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:24px}
+.figures strong,.timeline strong{display:block;color:#c3fa77;font-size:40px}
+.timeline{grid-template-columns:repeat(3,1fr)}
+.timeline strong{font-size:19px}
+.timeline p{margin:6px 0 0}
+@media(max-width:850px){
+.matrix{background:none;overflow:visible}
+table,tbody,caption,tr,td,th{display:block}
+caption{padding:8px 0 16px}
+thead{position:absolute;clip-path:inset(100%);height:1px;width:1px;overflow:hidden}
+tbody tr{padding:16px;background:white;border-radius:18px;margin-bottom:12px}
+tbody th,#adat td:nth-child(2){width:auto}
+tbody th{font-size:20px}
+td,th{padding:0}
+td:before{content:attr(data-label);display:block;font-weight:700;font-size:13px;color:#36724a;margin-top:12px}
+.figures{grid-template-columns:1fr 1fr}
+.timeline{grid-template-columns:1fr}
+nav a{font-size:14px;padding:8px 10px}
+}
 </style>
 <header><strong>● OTP Ingatlanpont / Utcanévjáték</strong><a href="./?szimulator">Játékszimulátor ↗</a></header><main>
-<div class="hero"><small>Üzleti bemutató · 2026–27 · terv</small><h1>Az utcától<br><b>a megbízásig.</b></h1><p>Cili egy pecsét után eladná a lakását. Anna tízzel ér célba, és csak játszani szeretne. Melyiküknek telefonáljon az iroda?</p><a href="#proba">Próbáld ki az iroda szerepét ↓</a></div>
-<section id="proba"><small>01 / Szerepjáték</small><h2>Ki ül a villamoson?</h2><p>Válassz utast, majd döntsd el, mit kér az irodától. A szimuláció csak ezen az oldalon fut, valódi adatot nem küld.</p><div id="people" class="tabs"></div>
+<div class="hero"><small>Üzleti bemutató · 2026–27 · terv</small><h1>Az utcától<br><b>a megbízásig.</b></h1><p>Cili az első utcakeresés után értékbecslést kér. Anna mind a tíz feladatot megoldja, de csak a nyeremény érdekli. Az iroda Cilit hívja, ha ő ezt kéri.</p><a href="#proba">Próbáld ki az iroda szerepét ↓</a></div>
+<section id="proba">
+<small>01 / A játékos útja</small>
+<h2>Mikor lesz a játékosból érdeklődő?</h2>
+<p>A „Hol laksz?” játékban Cili rákeres egy utcára. Lehet, hogy ott él, de az is lehet, hogy csak tetszik neki a neve. Ezért a találat mellett megkérdezzük, miben segíthetünk.</p>
+<nav><a href="#adat">Adatgyűjtés ↓</a><a href="#pack">Átadási lista ↓</a><a href="#szegmens">Szegmensek és remarketing ↓</a><a href="#terv">Tölcsérkalkulátor ↓</a></nav><div class="flow">
+<article><small>01 / Utcakeresés</small><h3>„Ez az én utcám!”</h3><p>Cili megkapja az utcatábláját és a pecsétet. Mérjük, melyik hirdetésből érkezett és melyik feladatot fejezte be. Ebből látjuk, mi hoz játékosokat. Az utcát nem tekintjük lakcímnek.</p></article>
+<article><small>02 / Önkéntes választás</small><h3>„Mennyit ér a lakásom?”</h3><p>Cili értékbecslést választ. Megkérdezzük, hol van az ingatlan, milyen típusú és mikor adná el. Így tudjuk, melyik iroda segíthet és mire készüljön. Cili válasz nélkül is játszhat tovább.</p></article>
+<article><small>03 / Visszahívás</small><h3>„Délután hívjanak.”</h3><p>Most kérünk nevet, telefonszámot és hívási idősávot. Amikor az ügyfélkezelő rendszer (CRM) visszaigazolja az új kérést, egy érdeklődőt számolunk. Az iroda telefonon pontosítja az igényt.</p></article>
+</div>
+<h3>Próbáld ki öt játékossal</h3>
+<p>Válassz szereplőt, módosítsd a válaszát, majd nézd meg, mit kap az iroda. Annánál próbáld ki, mire elég egy hírlevél-feliratkozás. Márknál két iroda dolgozik együtt.</p>
+<small>Szimuláció · Kitalált adatokkal, adatküldés nélkül</small>
+<div id="people" class="tabs"></div>
 <div class="grid"><article><div id="profile"></div><label>Mit szeretnék? <select id="intent"><option>Csak játszom</option><option>Értékbecslést kérek</option><option>Ingatlant keresek</option><option>Eladnék és vennék is</option></select></label>
-<div id="fields"><label id="sell">Eladandó ingatlan <select id="area"><option>Budapest XI.</option><option>Pécs</option><option>Győr</option></select></label><label id="buy">Keresési terület <select id="target"><option>Pécs</option><option>Győr</option><option>Budapest XI.</option></select></label><label><input id="call" type="checkbox"> Kérem az iroda megkeresését.</label></div>
-<label><input id="marketing" type="checkbox"> Kérek marketingüzeneteket.</label><button id="submit" class="cta">Döntés kipróbálása →</button></article><article class="dark" aria-live="polite"><small>Irodai munkalap · mintafolyamat</small><div id="card"></div><div class="tabs"><button id="next"></button><button id="lost">Nem elérhető</button><button id="reset">Újrakezdés</button></div></article></div>
+<div id="fields"><label id="sell">Az eladandó ingatlan helye <select id="area"><option>Budapest XI.</option><option>Pécs</option><option>Győr</option></select></label><label id="buy">Keresési terület <select id="target"><option>Pécs</option><option>Győr</option><option>Budapest XI.</option></select></label><label id="kindLabel">Ingatlantípus<select id="kind"><option>Lakás</option><option>Családi ház</option></select></label>
+<label>Mikor szeretnék eladni vagy vásárolni?<select id="when"><option>3 hónapon belül</option><option>3–6 hónap múlva</option><option>6 hónapon túl</option><option>Még nem tudom</option></select></label>
+<div id="brief"></div>
+<label><input id="call" type="checkbox"> Kérem az iroda visszahívását.</label>
+<div id="contact"><p class="note" id="sample"></p><label>Mikor hívhatnak?<select id="slot"><option>14 és 17 óra között</option><option>9 és 12 óra között</option></select></label></div></div>
+<label><input id="marketing" type="checkbox"> Kérek hírlevelet.</label><button id="submit" class="cta">Válasz rögzítése →</button></article><article class="dark" aria-live="polite"><small>Irodai munkalap · mintafolyamat</small><div id="card"></div><div class="tabs"><button id="next"></button><button id="lost">Nem elérhető</button><button id="reset">Újrakezdés</button></div></article></div>
 <details><summary>Hogyan jut el a kérés a megfelelő kollégához?</summary><p>A játékos a szolgáltatás kiválasztása után adja meg elérhetőségét és a kívánt időpontot. Az éles űrlap külön rögzítse a kérés tárgyát, forrását, idejét és a marketingválaszt. A jelentkezést csak sikeres mentés után igazoljuk vissza.</p><p>Azonos ügyfél és ingatlan esetén a meglévő ügyet frissítjük. A területi kiosztást az irodahálózat jóváhagyott körzetei alapján végezzük. Hiányzó körzet esetén központi kiosztás szükséges. A térképen legközelebb eső iroda csak ajánlás.</p><p>Javasolt vállalás a munkaidőben két órán belüli első kísérlet. Ha nincs felelős, a régióvezető kap jelzést. Sikertelen hívás után másik egyeztetett idősáv következik. Elutasításkor az ügyet lezárjuk.</p></details></section>
-<section><small>02 / Útvonal</small><h2>Tíz megálló, tíz döntés</h2><p>A megállók a nyitásuk után szabad sorrendben pótolhatók. A kérdéseket át lehet ugrani. A pecsétért nem kell üzleti adatot adni.</p><div class="rail" id="stops"></div><div id="stopInfo" class="grid"></div></section>
-<section><small>03 / Nyereményterv</small><h2>Mikor számít a gyorsaság?</h2><article><div class="row"><label>Időpont <select id="date"></select></label><label><input type="checkbox" id="draw"> Plusz sorsolás modellezése</label></div><label>Megállók a döntő előtt <output id="count"></output><input type="range" min="0" max="9" value="5" id="score"></label><label><input type="checkbox" id="joker"> Van egy irodai jokerem</label><label><input type="checkbox" id="stock" checked> Van még kód az aktuális keretben</label><div id="reward" aria-live="polite"></div></article>
+<section id="adat">
+<small>02 / Adatgyűjtési terv</small>
+<h2>Mit tudunk meg, és mire használjuk?</h2>
+<p>A nyereményért érkező játékosnak először adunk valamit, például egy saját utcatáblát. A következő kérdés mindig ahhoz kapcsolódik, amit éppen csinált. A korábbi választ később javíthatja, a kérdést átugorhatja.</p>
+<div class="matrix"><table>
+<caption>Az első látogatástól az irodai visszajelzésig</caption>
+<thead><tr><th>Mikor?</th><th>Mit lát a játékos?</th><th>Mit rögzítenénk és hogyan?</th><th>Mi lesz belőle?</th></tr></thead>
+<tbody>
+<tr><th>Belépés</th><td>Hirdetés, rádiós rövid link vagy irodai QR-kód nyitja meg a játékot.</td><td>A linkből kampány, csatorna, kreatív és irodakód. Ahol nincs azonosítható forrás, „ismeretlen” marad.</td><td>Összevetjük, melyik forrásból érkeznek igazolt igények. A rádió hatását csak a saját linkkel tudjuk közvetlenül mérni.</td></tr>
+<tr><th>Játék és visszatérés</th><td>„Folytatod ott, ahol abbahagytad?”</td><td>A játék azonosítójához mentjük a feladatot, a pecsétet és az utolsó aktivitás idejét. A táblára írt név és utca kimarad az értékesítési profilból.</td><td>Látjuk a visszatérést és a lemorzsolódást. A játékbeli haladás alapján a következő feladatot ajánljuk.</td></tr>
+<tr><th>Szándék</th><td>„Miben segíthetünk?” Eladnék, vennék, mindkettő vagy csak játszom.</td><td>Egy választható gomb és a válasz időpontja. A későbbi megerősített válasz frissíti a korábbit.</td><td>Eladóként értékbecslést, vevőként helyi kínálatot lát. Aki csak játszik, folytatja a játékot.</td></tr>
+<tr><th>Eladói profil</th><td>„Milyen ingatlant adnál el, hol és mikor?”</td><td>Rövid választómezőkben település vagy kerület, típus, időtáv. A híváskor alapterület, állapot és árelképzelés.</td><td>A körzet kijelöli az irodát. A kolléga összehasonlítható ingatlanokkal készülhet a találkozóra.</td></tr>
+<tr><th>Vevői profil</th><td>„Milyen otthont mutassunk?”</td><td>Célterület, típus és költözési idő. Opcionális szűrőkben ársáv és szobaszám. Külön kérdés, hogy a vásárlás előtt el kell-e adnia.</td><td>Az aktív kínálatból találatokat adunk. Ha kevés a megfelelő ingatlan, látszik, hol érdemes új megbízást keresni.</td></tr>
+<tr><th>Kapcsolat</th><td>„Visszahívást, hírlevelet vagy csak játékértesítőt kérsz?”</td><td>Híváshoz név, telefon és idősáv. Levélhez e-mail és választott téma. Célonként külön állapot, időpont, forrás és tájékoztatóverzió. A hirdetési beállítás külön kezelhető.</td><td>A kéréshez ügyazonosító készül. A nyereményértesítésre megadott e-mailt nem használjuk értékesítési sorozathoz.</td></tr>
+<tr><th>Irodai eredmény</th><td>„Megfelel a csütörtöki értékbecslés?”</td><td>A kolléga a CRM-ben rögzíti a felelőst, a hívás eredményét, a következő dátumot, majd a megbízás és a hirdetés azonosítóját.</td><td>Az eredmény visszakerül az eredeti forráshoz. A marketing látja, melyik hirdetés hozott új ingatlant a kínálatba.</td></tr>
+</tbody></table></div>
+</section>
+<section id="pack"><small>03 / Kampányzárás · szemléltető modell</small>
+<h2>Ki kerül az átadási listára?</h2>
+<p>Az alábbi példában 10 000 egyedi játékosból 2 000 jelzett ingatlanügyet. Közülük 500 kért visszahívást, 900 csak témába vágó hírlevelet kér, 600 pedig egyik csatornát sem választotta. Mindenkit egyszer számolunk, a legközelebbi teendője szerint.</p>
+<article class="dark">
+<small>Kitalált mintacsoport · nem előrejelzés</small>
+<h3>500 visszahívási kérésből 300 igazolt igény</h3>
+<div class="figures">
+<div><strong>180</strong>eladó</div><div><strong>240</strong>vevő</div><div><strong>80</strong>eladó és vevő</div><div><strong>580</strong>irodai feladat</div>
+</div>
+<p>A 80 költözőnek két feladatot nyitunk, egy közös felelőssel. Így 260 eladói és 320 vevői feladat jut az irodákhoz. Az 500 ügyfél között 300 igazolt igényű, 120 még egyeztetésre vár, 80 ügyet lezártunk.</p>
+</article>
+<div class="matrix"><table>
+<caption>Öt egymást kizáró csoport a zárás napján</caption>
+<thead><tr><th>Csoport</th><th>Fő</th><th>Ki mit kap?</th><th>Mi a következő mérhető eredmény?</th></tr></thead><tbody>
+<tr><th>Igazolt igény</th><td>300</td><td>Az iroda név szerinti munkalistát kap igénnyel, körzettel, felelőssel és következő időponttal.</td><td>Értékbecslés vagy megtekintés, majd megbízás vagy vételi ajánlat.</td></tr>
+<tr><th>Egyeztetésre vár</th><td>120</td><td>A koordinátor külön látja az át nem vett, a késő és az újrahívandó ügyeket.</td><td>Elért ügyfél, megerősített igény vagy indokolt lezárás.</td></tr>
+<tr><th>Lezárt kérés</th><td>80</td><td>Az irodavezető okok szerinti bontást kap. Az elutasított kérésre nem indul újabb hívás.</td><td>Elutasítás, téves szám és sikertelen elérés külön mérve.</td></tr>
+<tr><th>Csak hírlevelet kér</th><td>900</td><td>A marketing témánként külön listát kap. Az érdeklődő maga kérhet később konzultációt.</td><td>Új, visszaigazolt kérés és leiratkozási arány.</td></tr>
+<tr><th>Csak összesítés</th><td>8 600</td><td>8 000 játékos nem jelzett igényt. További 600 jelzett, de nem kért közvetlen kapcsolatot. A vezető területi összesítést lát.</td><td>Játékrészvétel, visszatérés, területi kereslet. Nincs hívási lista.</td></tr>
+</tbody></table></div>
+<p><b>A remarketingközönség átfedhet ezekkel a csoportokkal.</b> A ténylegesen elérhető méretet a hirdetési rendszer mutatja. Ezt a számot nem adjuk hozzá a CRM-ben szereplő ügyfelekhez.</p>
+</section>
+<section id="szegmens"><small>04 / Szegmentálás és utánkövetés</small>
+<h2>Ki milyen üzenetet kap?</h2>
+<p>Válassz célcsoportot. Az időzítés a legutóbbi megerősített válaszhoz igazodik. A példákban a levélhez megfelelő feliratkozás, a hirdetéshez engedélyezett hirdetési célú mérés szükséges. Ezek nélkül az ajánlat csak az oldalon jelenik meg.</p>
+<div class="tabs" id="segments"></div>
+<article class="dark" aria-live="polite" id="sequence"></article>
+<div class="matrix"><table>
+<caption>Remarketingterv · javasolt tesztidőszakok</caption>
+<thead><tr><th>Közönség</th><th>Időablak</th><th>Kreatív és céloldal</th><th>Kizárás és mérés</th></tr></thead><tbody>
+<tr><th>Elkezdte a játékot</th><td>1–7. nap</td><td>„Melyik utca valódi?” Visszatérés a következő feladathoz.</td><td>Teljesítés vagy kampányzárás után leáll. Mérjük a befejezett feladatokat.</td></tr>
+<tr><th>Értékbecslést nézett</th><td>1–14. nap</td><td>„Mi történik egy értékbecslésen?” Rövid útmutató, majd időpontkérés.</td><td>A mentett kérés azonnal kiveszi a célcsoportból a saját rendszerben. Mérjük a sikeres kéréseket és az igazolt igény költségét.</td></tr>
+<tr><th>Kínálatot böngészett</th><td>1–14. nap</td><td>„Találd meg a következő otthonod.” A keresőbe vezetjük, ahol ő állítja be a szűrőket.</td><td>Nyitott vevői ügyet kizárunk. Megtekintést és igazolt keresést mérünk.</td></tr>
+<tr><th>Kérést küldött</th><td>Az ügy teljes ideje</td><td>Az iroda viszi tovább a beszélgetést. Leállítjuk az azonos szolgáltatást hirdető kampányt.</td><td>A CRM státuszváltozásakor frissítjük a kizárást. Ellenőrizzük a szinkron késését és a duplán elért ügyfeleket.</td></tr>
+</tbody></table></div>
+<details open><summary>Hogyan tartjuk naprakészen a közönségeket?</summary>
+<p>A weboldal külön eseménnyel jelzi a szolgáltatás megnyitását, az űrlap elkezdését és a sikeres mentést. Az utóbbit a fogadó rendszer igazolja vissza. A webes és szerveroldali eseményeket közös eseményazonosítóval szűrjük, így egy kérés egyszer számít.</p>
+<p>A hirdetési eseményekből kihagyjuk a nevet, telefont, pontos címet, árkeretet és a szabad szöveget. A célzás csak az adott felületen engedélyezett lakáshirdetési beállításokkal indulhat. Ha a közönség túl kicsi vagy nem használható, szélesebb, témához illő kreatívot tesztelünk.</p>
+<p>Javasolt kezdő korlát heti két megjelenés személyenként, ahol beállítható. Visszavonáskor leállítjuk az érintett csatornát, lejáratkor kivezetjük a közönséget. Indulás előtt rögzíteni kell a megőrzési időket és ellenőrizni a kizárások működését.</p></details>
+<details open><summary>Miből látszik, hogy az utánkövetés hozott plusz üzletet?</summary>
+<p>A jogosult közönség véletlenszerűen kiválasztott 10%-át próbaként kihagyjuk az adott marketingüzenetből. A kért szolgáltatást mindenki megkapja. Harminc nap után az egy főre jutó igazolt igényeket, kilencven nap után a megbízásokat és az aktív hirdetéseket hasonlítjuk össze.</p>
+<p>Ha a megszólított 900 főből 45, a kontrollcsoport 100 tagjából 3 kér visszahívást, az arány 5% és 3%. A különbség 2 százalékpont, azaz becslés szerint 18 többletkérés a 900 főnél. Ez számítási példa, ilyen kis kontrollcsoportból még bizonytalan a hatás.</p></details>
+<details><summary>Mit kap az OTP Ingatlanpont a kampány végén?</summary>
+<p><b>Irodai munkalista.</b> Ügyfél- és ügyazonosító, forrás, kért szolgáltatás, megerősített ingatlanadatok, elérhetőség, idősáv, felelős, státusz, utolsó kapcsolat és következő teendő. Ugyanannak az ügyfélnek ugyanarra az ingatlanra érkező ismételt kérését összevezetjük. Bizonytalan egyezést ember ellenőriz.</p>
+<p><b>Marketinglisták.</b> Téma, választott csatorna, feliratkozás forrása és ideje, utolsó üzenet, következő küldés, kizárás oka. Minden küldés előtt újra ellenőrizzük az aktuális beállításokat.</p>
+<p><b>Hálózati körkép.</b> Település, ársáv és ingatlantípus szerint összevetjük az igazolt kereséseket az aktív kínálattal. Például ha Pécsen 24 vevő keres kétszobás lakást ugyanabban az ársávban, és csak 4 aktív hirdetés illik rájuk, a helyi iroda eladói kampányt tesztelhet. Ez a saját ügyfélkör keresletét mutatja.</p>
+<p><b>Vezetői riport.</b> Forrásonkénti költés, egyedi kérések, igazolt igények, megbízások, publikált ingatlanok és az egyes eredmények költsége. Külön soron szerepelnek a még nyitott és a visszajelzés nélküli ügyek.</p></details>
+</section>
+<section><small>05 / Játékfeladatok</small><h2>Mit kérdezünk az egyes feladatok után?</h2><p>Válassz egy számot a kérdés és a hozzá tartozó mérőszám megtekintéséhez. A már megnyílt feladatok bármikor pótolhatók. A kérdéseket át lehet ugrani. A pecsétért nem kell üzleti adatot adni.</p><div class="rail" id="stops"></div><div id="stopInfo" class="grid"></div></section>
+<section><small>06 / Nyereményterv</small><h2>Mikor számít a gyorsaság?</h2><article><div class="row"><label>Időpont <select id="date"></select></label><label><input type="checkbox" id="draw"> Plusz sorsolás modellezése</label></div><label>Teljesített feladatok <output id="count"></output><input type="range" min="0" max="9" value="5" id="score"></label><label><input type="checkbox" id="joker"> Van egy irodai jokerem</label><label><input type="checkbox" id="stock" checked> Van még kód az aktuális keretben</label><div id="reward" aria-live="polite"></div></article>
 <details><summary>Miért így időzítsük?</summary><p>December 14-től a kérdés kelti fel a figyelmet. Január 18-tól emlékeztető kérhető, a dolgozók próbálhatják az átadást. Február 2-től a pecsét a haladást jelzi, külön pontszám nélkül. Február 16-án, március 9-én és április 6-án új kódkeret nyílik. A márciusi rádióhallgató is felzárkózhat.</p><p>Ha sokan öt pecsétnél állnak meg, a keretek kifutása után érdemes kipróbálni egy április 30-i pótsorsolást a kód nélkül maradt, legalább öt pecsétes résztvevők között. Ez külön jóváhagyandó ötlet, külön nyereménykerettel. Sikerét a visszatérési arányon mérjük. A döntőben a tudás és a gyorsaság számít.</p></details></section>
-<section><small>04 / Tervező</small><h2>Hány ügy jut az irodákhoz?</h2><p>Állítsd be egy időszak feltételezéseit. Az eladói ágat modellezzük. Cilihez hasonlóan bárki kérhet értékbecslést az első látogatáskor.</p><div class="grid"><article id="sliders"></article><article class="dark" id="results" aria-live="polite"></article></div>
+<section id="terv"><small>07 / Tervező</small><h2>Hány ügy jut az irodákhoz?</h2><p>Ez az átadási listától független számítás. Az eladói tölcsérben minden arány az előző lépésre vonatkozik. Mozgasd a csúszkákat, és nézd meg, hány új hirdetésig jutnak el az irodák. A játékban szerzett pecsétek száma egyik lépésnek sem feltétele.</p><div class="grid"><article id="sliders"></article><article class="dark" id="results" aria-live="polite"></article></div>
+<article><small>Hol veszítünk érdeklődőket?</small><h3 id="gap"></h3><p>Ha kevés a kérés, külön mérjük, hányan látták az értékbecslési lehetőséget, nyitották meg az űrlapot, majd küldték be sikeresen. Így kiderül, melyik lépésnél érdemes változtatni.</p><p>Ha sok a kérés, de kevés az igazolt igény, nézzük meg, hány embert ért el az iroda. Külön számoljuk az elutasítást, a sikertelen hívást és a még feldolgozatlan kérést.</p><p><b>A vevői ágon</b> az igazolt kereséstől az elküldött ajánlatokon és a megtekintésen át a vételi ajánlatig követjük az ügyet. Márk mindkét folyamatban megjelenik, az egyedi ügyfelek között egyszer szerepel.</p></article>
 <details open><summary>Mit nézzen a vezető hétfő reggel?</summary><p><b>Marketing</b> · Csatornánként hány egyedi látogató tért vissza, és mennyibe került egy irodával egyeztetett, valós igény? A regisztrációt és az öt pecsétet külön mérjük.</p><p><b>Irodavezető</b> · Hány ügy vár felelősre, hány lépte túl a két munkaórát, hány találkozó valósult meg? Ha a várakozás nő, előbb az elosztást javítsuk.</p><p><b>Hálózat</b> · Településenként vessük össze az egyedi vevői igényeket és az új, aktív hirdetéseket típus és ársáv szerint. Sok kereső és kevés lakás esetén helyi eladói kampányt indíthatunk. A játékosok válaszai a résztvevőket jellemzik, országos piaci becslésre önmagukban nem alkalmasak.</p></details>
-<details><summary>Hogyan mérjük az eredményt?</summary><p>Az átirányítás kattintás. Leadet a fogadó rendszer által visszaigazolt egyedi kérésből számoljunk. Az iroda akkor minősítse, ha az ügyféllel tisztázta a helyet, szándékot és időtávot. A költöző egy ügyfél két kapcsolt feladattal.</p><p>A kampányazonosítót kössük össze az ügy, majd a megbízás és az ingatlan azonosítójával. A heti riportban külön szerepeljen a feltöltött piszkozat és a közzétett hirdetés. A zárás után 30 és 90 nappal is mérjük az eredeti csoport szerződéseit. A hiányzó irodai visszajelzést jelöljük ismeretlenként.</p></details></section><footer class="row"><a href="nezetek.html">Kampánynézetek ↗</a><a href="kalkulator.html">Nyereménykalkulátor ↗</a><a href="#proba">Vissza az utasokhoz ↑</a></footer></main>
+<details><summary>Hogyan mérjük az eredményt?</summary><p>Az átirányítás kattintás. Leadet a fogadó rendszer által visszaigazolt egyedi kérésből számoljunk. Az iroda akkor minősítse, ha az ügyféllel tisztázta a helyet, szándékot és időtávot. A költöző egy ügyfél két kapcsolt feladattal.</p><p>A kampányazonosítót kössük össze az ügy, majd a megbízás és az ingatlan azonosítójával. A heti riportban külön szerepeljen a feltöltött piszkozat és a közzétett hirdetés. A zárás után 30 és 90 nappal is mérjük az eredeti csoport szerződéseit. A hiányzó irodai visszajelzést jelöljük ismeretlenként.</p></details></section><footer class="row"><a href="nezetek.html">Kampánynézetek ↗</a><a href="kalkulator.html">Nyereménykalkulátor ↗</a><a href="#proba">Vissza a játékosokhoz ↑</a></footer></main>
 <script src="kampany.js"></script><script>
 const $=id=>document.getElementById(id),K=window.KAMPANY,M=K.megallok
-const P=[['Cili',1,'Február 3. · A hirdetésből érkezett. Már az első utcakeresés után kíváncsi a lakása értékére.','cili','02-03'],['Anna',0,'Április 20. · Tíz pecsét, hibátlan döntő. Nyereményügyben vár értesítést.','anna','04-20'],['Béla',0,'Április 14. · A rádióból érkezett. Nyolc pecséthez irodai jokert kér. Próbáld ki, mi történik, ha lakást is keres.','bela','04-14'],['Dóra',2,'Új példa · Pécsen keres két szobát, három hónapon belül költözne.'],['Márk',3,'Új példa · Budai lakását eladná, Pécsen venne házat. A vétel az eladástól függ.']]
+const P=[['Cili',1,'Február 3. · A hirdetésből érkezett. Már az első utcakeresés után kíváncsi a lakása értékére.','cili','02-03'],['Anna',0,'Április 20. · Tíz pecsét, hibátlan döntő. Nyereményügyben vár értesítést.','anna','04-20'],['Béla',0,'Április 14. · A rádióból érkezett. Nyolc pecséthez irodai jokert kér. Próbáld ki, mi történik, ha lakást is keres.','bela','04-14'],['Dóra',2,'Pécsen keres két szobát, három hónapon belül költözne.'],['Márk',3,'Budai lakását eladná, Pécsen venne házat. A vétel az eladástól függ.']]
 function tabs(id,items,fn){$(id).replaceChildren(...items.map((s,i)=>{let b=document.createElement('button');b.textContent=s;b.onclick=()=>{for(let a of $(id).children)a.setAttribute('aria-pressed',a===b);fn(i)};return b}))}
 let person,phase=-1,retry=0
-function choose(i){person=i;let [name,n,t,key,d]=P[i];$('profile').innerHTML='<h3>'+name+'</h3><p>'+t+'</p>'+(key?'<a href="./?nap=2027-'+d+'&jatekos='+key+'&szimulator">Utas a játékban ↗</a>':'');$('intent').selectedIndex=n;$('call').checked=!!n;$('marketing').checked=false;$('area').selectedIndex=$('target').selectedIndex=0;clearCase()}
+function choose(i){person=i;let [name,n,t,key,d]=P[i];$('profile').innerHTML='<h3>'+name+'</h3><p>'+t+'</p>'+(key?'<a href="./?nap=2027-'+d+'&jatekos='+key+'&szimulator">Megnézem a játékban ↗</a>':'');$('intent').selectedIndex=n;$('call').checked=!!n;$('marketing').checked=false;$('area').selectedIndex=$('target').selectedIndex=0;$('when').selectedIndex=i===0?1:0;$('slot').selectedIndex=$('kind').selectedIndex=0;clearCase()}
 function clearCase(){phase=-1;retry=0;render()}
 function render(){
 let n=$('intent').selectedIndex,s=n===1||n===3,b=n>1,ok=n&&$('call').checked
 $('fields').hidden=!n;$('sell').hidden=!s;$('buy').hidden=!b
-let steps=[['Beérkezett','A koordinátor ellenőrzi a duplikációt és kijelöli a felelőst.','Átveszem'],['Átvéve','Első hívás két munkaórán belül. „Mikorra tervezi a költözést, és miben segíthetünk először?”','Elértem, igény igazolva'],['Minősített igény',s?'Egyeztess helyszíni időpontot. Kérdezz rá az állapotra és az alapterületre.'+(b?' A vevői kolléga párhuzamosan készítsen ajánlatlistát.':''):'Pontosítsd a keretet és a szobaszámot, majd küldj három releváns ajánlatot.',s?'Értékbecslés megtörtént':'Megtekintés megtörtént'],['Találkozó lezajlott',s?'Mutasd be az értékesítési tervet. A tulajdonos dönt a megbízásról.':'Rögzítsd a visszajelzést és a következő lépést.',s?'Megbízás aláírva':'Ajánlat rögzítve'],['Ajánlat rögzítve','A vevői ügyet az ajánlat eredményével kell frissíteni.']]
+const name=P[person][0], area=$('area').value, target=$('target').value, slot=$('slot').value
+$('contact').hidden=!ok
+$('kindLabel').hidden=n===3
+$('sample').textContent=name+' · +36 •• ••• •••• (minta)'
+$('brief').textContent=n===3?'Két külön igényt rögzítünk. Egy lakást eladnék, egy családi házat vennék. Az eladói kolléga egyezteti a sorrendet.':s?'A település vagy kerület alapján választunk irodát. A pontos címet elég a helyszíni találkozóhoz egyeztetni.':'A célterület és az ingatlantípus szűkíti a kínálatot. A keretet és a szobaszámot a kolléga telefonon pontosítja.'
+const tasks=(s?'<dt>Értékbecslés · '+area+'</dt><dd>'+(b?'Lakás':$('kind').value)+' · helyszíni időpont egyeztetése</dd>':'')+(b?'<dt>Keresés · '+target+'</dt><dd>'+(s?'Családi ház':$('kind').value)+' · megfelelő ajánlatok kiválasztása</dd>':'')
+const preview=ok?'A visszahívási kérés mentése után '+(n===3?'egy ügyfélhez két feladat tartozik. Az eladói iroda koordinálja a vásárlást is.':s?'az ingatlan helye alapján választunk értékbecslőt.':'a keresett terület irodája kapja a feladatot.'):n?'A választás alapján megmutatjuk a helyi iroda elérhetőségét. Visszahívást nem kért a játékos.':'A játékos folytathatja a játékot. A pecsét, a joker és a nyeremény önmagában nem indít hívást.'
+let steps=[['Kérés mentve','A CRM új kérést igazolt vissza. A koordinátor a körzet alapján kijelöli a felelőst. Ismételt beküldésnél a meglévő ügy frissül.','Átveszem'],['Átvéve','Javasolt első hívás a kért idősávban, lehetőleg két munkaórán belül. '+(s?b?'„Előbb a lakását kell eladnia ahhoz, hogy megvehesse a házat?”':'„Mekkora az ingatlan, és mikor tudnánk megnézni?”':'„Hány szobára van szüksége, és milyen ár fér bele?”')+'','Elértem, igény igazolva'],['Minősített igény',s?'Egyeztess helyszíni időpontot. Kérdezz rá az állapotra és az alapterületre.'+(b?' A vevői kolléga párhuzamosan készítsen ajánlatlistát.':''):'Pontosítsd a keretet és a szobaszámot, majd küldj három releváns ajánlatot.',s?'Értékbecslés megtörtént':'Megtekintés megtörtént'],['Találkozó lezajlott',s?'Mutasd be az értékesítési tervet. A tulajdonos dönt a megbízásról.':'Rögzítsd a visszajelzést és a következő lépést.',s?'Megbízás aláírva':'Ajánlat rögzítve'],['Ajánlat rögzítve','A vevői ügyet az ajánlat eredményével kell frissíteni.']]
 if(s)steps.splice(4,1,['Megbízás','Töltsd fel a jóváhagyott árat, képeket, adatlapot és leírást. Ellenőrizd a duplikációt.','Piszkozat feltöltve'],['Ellenőrzés','A felelős ellenőrzi az adatokat, a közzétételi engedélyt és a képeket.','Jóváhagyás és publikálás'],['Aktív hirdetés','Egy új ingatlan került a kínálatba.'+(b?' A kapcsolt vevői ügy továbbra is nyitott.':'')])
-let [title,msg,action]=phase<0?['Döntés előtt',ok?'A kérés átadható. Próbáld ki a döntést, majd végezd el az iroda feladatait.':'Kipróbálhatod, mikor marad üres az irodai lista.']:!ok?['Nincs irodai ügy',n?'A játékos nem kért megkeresést. Mutassuk meg az iroda elérhetőségét.':'A pecsét, a joker és a nyeremény önmagában nem indít hívást.']:retry===2?['Nem sikerült elérni','Lezárva, minősítés nélkül.']:retry===1?['Újrapróbálás','Másik idősávban próbáld újra.','Elértem, igény igazolva']:steps[phase]
-$('card').innerHTML='<h3>'+title+'</h3><p id="status">'+msg+'</p><hr>'+(phase>=0&&ok?'<b>'+P[person][0]+' · 1 ügyfél</b><p>'+(s?'Eladói felelős · '+$('area').value+'<br>':'')+(b?'Vevői feladat · '+$('target').value:'')+'</p>':'0 átadott kérés')+'<p>Marketing · '+($('marketing').checked?'igen':'nem')+'</p>'
+let [title,msg,action]=phase<0?[ok?'Átadás előtt':'Nincs hívási feladat',preview]:!ok?['Nincs irodai ügy',preview]:retry===2?['Nem sikerült elérni','Lezárva, minősítés nélkül.']:retry===1?['Újrapróbálás','Másik idősávban próbáld újra.','Elértem, igény igazolva']:steps[phase]
+$('card').innerHTML='<h3>'+title+'</h3><p id="status">'+msg+'</p><hr>'+
+(ok?'<strong>'+(phase<0?'Előnézet · még nincs átadás':'1 ügyfél · '+(n===3?'2 kapcsolt feladat':'1 feladat'))+'</strong><dl><dt>Kapcsolat</dt><dd>'+name+' · +36 •• ••• ••••<br>Hívható '+slot+'</dd>'+tasks+'<dt>Tervezett időtáv</dt><dd>'+$('when').value+'</dd><dt>Forrás · minta</dt><dd>Utcanévjáték · '+['online hirdetés','közvetlen látogatás','rádió','megosztott link','online hirdetés'][person]+' · '+(phase<0?'mentéskor időbélyeg és ügyazonosító készül':'#IP-00'+(person+1))+'</dd></dl>':'<strong>0 átadott kérés</strong>')+
+'<p class="note">'+($('marketing').checked?'Hírlevélhez külön e-mail-címet kérünk. A feliratkozás nem jogosít visszahívásra.':'Nincs hírlevél-feliratkozás. Ez a visszahívást nem befolyásolja.')+'</p>'
+$('submit').textContent=phase>=0?'Válasz rögzítve':ok?'Visszahívás kérése →':'Folytatás hívás nélkül →'
 $('next').hidden=!action;$('next').textContent=action||'';$('lost').hidden=!(ok&&phase===1&&retry<2);$('submit').disabled=phase>=0}
-$('proba').onchange=clearCase;$('submit').onclick=()=>{phase=0;render()};$('next').onclick=()=>{phase++;retry=0;render()};$('lost').onclick=()=>{retry++;render()};$('reset').onclick=()=>choose(person)
+$('proba').onchange=e=>{if(e.target===$('marketing'))return render();if(e.target===$('intent'))$('call').checked=false;clearCase()};$('submit').onclick=()=>{phase=0;render();if(innerWidth<=700)$('card').parentElement.scrollIntoView({block:'start'})};$('next').onclick=()=>{phase++;retry=0;render()};$('lost').onclick=()=>{retry++;render()};$('reset').onclick=()=>choose(person)
 tabs('people',P.map(x=>x[0]),choose);$('people').firstChild.click()
+document.querySelectorAll('.matrix table').forEach(table=>{
+ const headings=table.tHead.rows[0].cells
+ table.querySelectorAll('td').forEach(cell=>cell.dataset.label=headings[cell.cellIndex].textContent)
+})
+const sequences=[
+['Eladó most','Eladás 3 hónapon belül','Azonnal','A játék után megmutatjuk, hogyan zajlik a helyszíni értékbecslés. Az érdeklődő hívási időt választhat.','2. nap','E-mail · „Mit készíts elő az értékbecsléshez?” Ötpontos lista és időpontkérés.','7. nap','E-mail · „Mi alapján állítsd be az induló árat?” Helyi összehasonlítás, ha van hozzá adat.','Mentett kérésnél a sorozat leáll. Az iroda időpontot egyeztet. A siker a megtartott értékbecslés.'],
+['Eladó később','Eladás 3 hónapon túl vagy bizonytalan időpontban','Azonnal','Letölthető felkészülési lista az oldalon, kötelező telefonszám nélkül.','14. nap','E-mail · „Mit érdemes rendbe tenni fotózás előtt?” Gyakorlati tippek.','30. nap','E-mail · „Aktuálisabb lett az eladás?” Egy választással frissíthető az időtáv.','Ha közelebb került a dátum, értékbecslést ajánlunk. Hívás csak kérésre indul. Válasz nélkül a sorozat véget ér.'],
+['Vevő','Megadott célterület és ingatlantípus','Azonnal','Megnyitjuk a szűrt kínálatot. Ha nincs találat, felajánljuk a keresési feltételek módosítását.','3. nap','E-mail · „Melyik környék fér még bele?” A vevő pontosíthatja az ársávot és a szobaszámot.','7. nap','Kért ingatlanértesítő · Csak új, illeszkedő találat esetén küldünk ajánlatot.','Megtekintési kérésnél az iroda szervez időpontot. Mérjük a megtartott megtekintést és a vételi ajánlatot.'],
+['Eladó és vevő','A vásárlás az eladástól függ','Azonnal','„Melyik legyen előbb?” Közös ütemtervet ajánlunk a két ügyre.','1. nap','Kért hívás · Az eladói kolléga egyeztet a vevői irodával. Egy ember tartja a kapcsolatot az ügyféllel.','7. nap','Egyeztetett utánkövetés · Az értékbecslés alapján pontosítják a keresési keretet.','A két iroda közösen egyezteti a következő lépést. Külön mérjük az eladói megbízást és a vevői ajánlatot.'],
+['Csak játszik','Nincs jelzett ingatlanigény','Azonnal','Pecsét és következő feladat. Nem kérünk telefonszámot.','Következő nyitás','Csak külön kért játékértesítő érkezik az új feladatról.','Záráskor','A részvételhez kapcsolódó eredményértesítés után véget ér a játéksorozat.','A játékos maga kezdeményezhet szolgáltatást. Addig a visszatérést mérjük, irodai feladat nincs.']
+]
+tabs('segments',sequences.map(x=>x[0]),i=>{
+ const [,title,...items]=sequences[i]
+ $('sequence').innerHTML='<small>Javasolt üzenetsor</small><h3>'+title+'</h3><div class="timeline">'+[0,2,4].map(j=>'<div><strong>'+items[j]+'</strong><p>'+items[j+1]+'</p></div>').join('')+'</div><hr>'+items[6]
+})
+$('segments').firstChild.click()
 const Q=[
-['Kipróbálsz még egy megállót?','Rögtön játszhat. Az első siker után kínálj folytatást.','Első pecsét / játékkezdés'],
+['Kipróbálsz még egy feladatot?','Rögtön játszhat. Az első siker után kínálj folytatást.','Első pecsét / játékkezdés'],
 ['Megmutatod a táblád másnak is?','A megosztott linkből érkező új látogatókat mérjük. A névből nem építünk ügyfélprofilt.','Új belépések megosztásból'],
 ['Érdekel, mennyit érhet itt a lakásod?','Mutasd a környék irodáját és az értékbecslés lehetőségét. A keresett utca lehet játék is.','Visszaigazolt értékbecslési kérések'],
-['Szóljunk, amikor nyílik az ötödik megálló?','Csak a kért emlékeztetőt küldjük. A későn érkező rögtön továbbléphet.','Visszatérés hét napon belül'],
+['Szóljunk, amikor elérhető az ötödik feladat?','Csak a kért emlékeztetőt küldjük. A későn érkező rögtön továbbléphet.','Visszatérés hét napon belül'],
 ['Melyik áll közel hozzád? Eladnék, vennék, mindkettő vagy csak játszom?','A választás a következő ajánlatot módosítja. A játékos a nyereményét ettől függetlenül kapja.','Ötödik pecsét és választási arány külön'],
 ['Kert, jó közlekedés vagy belváros?','A játék után kérj megerősítést, hogy valóban ilyen otthont keres-e.','Megerősített vevői igények'],
 ['Megnéznéd a környék kínálatát?','A helyszínhez kapcsolódó kínálatot mutasd. A jokerhez ne kérj telefonszámot.','Kínálatra kattintók és jokerbeváltások'],
 ['Hol és mikor költöznél?','Kérj célterületet és időtávot. Ha előbb eladna, egy felelős hangolja össze a két irodát.','Kapcsolt eladói és vevői ügyek'],
-['Mi hiányzik még a döntőhöz?','Mutasd a pótolható állomásokat. A visszatérő a korábbi igényét is frissítheti.','Kilenc pecsétig eljutók'],
+['Mi hiányzik még a döntőhöz?','Mutasd a pótolható feladatokat. A visszatérő a korábbi igényét is frissítheti.','Kilenc pecsétig eljutók'],
 ['A játék után is segíthetünk?','Külön kezeld az eredményértesítést és a szolgáltatáskérést. Májusban az irodák a nyitott ügyeket követik.','Lezajlott értékbecslések, megbízások, aktív hirdetések']]
-tabs('stops',M.map((_,i)=>i+1),i=>{let m=M[i],q=Q[i];$('stopInfo').innerHTML='<article><small>'+m.d+' · '+(i+1)+'. megálló</small><h3>'+m.name+'</h3><p>'+m.t+'</p><a href="./?nap='+m.d+'&szimulator'+m.href+'">Megnézem a játékban ↗</a></article><article class="dark"><small>Javasolt kérdés a játék után</small><h3>'+q[0]+'</h3><p>'+q[1]+'</p><hr>'+q[2]+'</article>'});$('stops').children[2].click()
+tabs('stops',M.map((_,i)=>i+1),i=>{let m=M[i],q=Q[i];$('stopInfo').innerHTML='<article><small>'+m.d+' · '+(i+1)+'. feladat</small><h3>'+m.name+'</h3><p>'+m.t+'</p><a href="./?nap='+m.d+'&szimulator'+m.href+'">Megnézem a játékban ↗</a></article><article class="dark"><small>Javasolt kérdés a játék után</small><h3>'+q[0]+'</h3><p>'+q[1]+'</p><hr>'+q[2]+'</article>'});$('stops').children[2].click()
 let dates=[...new Set(M.map(m=>m.d).concat(['2027-04-30','2027-05-01']))];dates.forEach(d=>$('date').add(new Option(d,d)));$('date').selectedIndex=2
 function reward(){let d=$('date').value,max=M.slice(0,9).filter(m=>m.d<=d).length;$('score').max=max;let a=+$('score').value,j=+$('joker').checked,t=Math.min(9,a+j);$('count').textContent=a+' / '+max+' nyitott'
 let k=K.keretek.filter(x=>x<=d).length
 $('reward').innerHTML='<h3>'+t+' / 9 pecsét a döntőhöz</h3><p>'+(d>'2027-04-30'?'Lezárt kampány.':!k?'Az első keret február 16-án nyílik.':t<5?'Még '+(5-t)+' pecsét kell a kódhoz.':$('stock').checked?k+'. keret · Érkezési sorrendben kérhető kód, ha még nem kaptál.':'A keret elfogyott. '+(K.keretek[k]?'Következő nyitás '+K.keretek[k]+'.':'Nincs újabb keret.'))+'</p><p>'+(d>'2027-04-20'?'A döntő már lezajlott.':t===9?'Döntőre jogosult vagy. Április 20-án 19 órakor egy próbád van. A leggyorsabb hibátlan megoldók nyernek.':'Még '+(9-t)+' pecsét kell az április 20-i döntőhöz.')+'</p>'+($('draw').checked?'<p><b>Választható pótsorsolás · április 30.</b> '+(t>=5?'Ha még nem kaptál kódot, egy nevezés járna.':'Öt pecsét szükséges.')+' A megkeresés nem növeli az esélyt.</p>':'')+'<small>Modellfeltevés · egy joker legfeljebb egy hiányzó pecsétet pótol.</small>'}
 $('date').closest('article').oninput=reward;reward()
-let ranges=[['Egyedi látogató',100000,10000,100],['Értékbecslést kér (%)',10,1,.1],['Minősíthető (%)',100,60,1],['Értékbecslés megvalósul (%)',100,70,1],['Megbízást ad (%)',100,40,1],['Hirdetés megjelenik (%)',100,90,1],['Fogadó irodák',87,10,1]]
+let ranges=[['Egyedi látogató',100000,10000,100],['Értékbecslést kér (%)',10,1,.1],['Telefonon igazolt igény (%)',100,60,1],['Értékbecslés megvalósul (%)',100,70,1],['Megbízást ad (%)',100,40,1],['Hirdetés megjelenik (%)',100,90,1],['Fogadó irodák',87,10,1]]
 $('sliders').innerHTML=ranges.map(([n,max,v,step],i)=>'<label>'+n+'<output id="o'+i+'"></output><input type="range" min="'+(i===6?1:0)+'" step="'+step+'" max="'+max+'" value="'+v+'"></label>').join('')+'<button id="defaults">Alapértékek</button>'
-function calc(){let v=[...$('sliders').querySelectorAll('input')].map((e,i)=>{let x=+e.value;$('o'+i).value=x.toLocaleString('hu');return x}),a=v[0],base=a*v[1]/100;$('results').innerHTML='<small>Szemléltető becslés · nem mért adat</small><h3>'+(base/v[6]).toLocaleString('hu',{maximumFractionDigits:1})+' kérés / iroda</h3><p>Egyenletes eloszlás esetén, a teljes időszakra.</p>'+['Kérés','Minősített ügy','Értékbecslés','Megbízás','Aktív hirdetés'].map((l,i)=>{a*=v[i+1]/100;return l+'<output>'+Math.round(a).toLocaleString('hu')+'</output><div class="bar"><i style="width:'+(base?a/base*100:0)+'%"></i></div>'}).join('')+'Minden arány az előző lépésre vonatkozik. A sávok a kérésekhez viszonyítanak. Csak a kijelzett darabszámokat kerekítjük.'}
+function calc(){let v=[...$('sliders').querySelectorAll('input')].map((e,i)=>{let x=+e.value;$('o'+i).value=x.toLocaleString('hu');return x}),a=v[0],base=a*v[1]/100;$('gap').textContent=Math.round(base)+' kérésből '+Math.round(base*v[2]/100)+' igazolt igény a modellben.';$('results').innerHTML='<small>Szemléltető becslés · nem mért adat</small><h3>'+(base/v[6]).toLocaleString('hu',{maximumFractionDigits:1})+' kérés / iroda</h3><p>Egyenletes eloszlás esetén, a teljes időszakra.</p>'+['Kérés','Minősített ügy','Értékbecslés','Megbízás','Aktív hirdetés'].map((l,i)=>{a*=v[i+1]/100;return l+'<output>'+Math.round(a).toLocaleString('hu')+'</output><div class="bar"><i style="width:'+(base?a/base*100:0)+'%"></i></div>'}).join('')+'Minden arány az előző lépésre vonatkozik. A sávok a kérésekhez viszonyítanak. Csak a kijelzett darabszámokat kerekítjük.'}
 $('sliders').oninput=calc;$('defaults').onclick=()=>{document.querySelectorAll('#sliders input').forEach(e=>e.value=e.defaultValue);calc()};calc()
 </script></html>
