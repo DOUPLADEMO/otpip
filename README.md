@@ -8,6 +8,10 @@ Az OTP Ingatlanpont Utcanévjáték tíz megállóból álló kampányjáték te
 Útmutató: https://otpip.douplademo.com/nezetek.html  
 Javasolt domain: otthonvagyunkazutcadban.hu
 
+## [Az utcától a megbízásig – interaktív üzleti bemutató](https://otpip.douplademo.com/uzlet.html)
+
+Válassz utast, játssz végig egy irodai ügyet, majd próbáld ki a nyereménytervet és az eladói kalkulátort. A bemutató szimuláció, a pótsorsolás külön javaslat.
+
 ## Így nézd végig öt perc alatt
 
 1. **[Írd be az utcádat](https://otpip.douplademo.com/)** A nyitóképernyőn, házszám nélkül. Jön a villamos, kiírja az utcádat, és megmutatja a legközelebbi irodát.
