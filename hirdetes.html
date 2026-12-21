@@ -8,8 +8,8 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;600;700;800;900&family=Barlow+Condensed:wght@800&display=swap" rel="stylesheet">
 <style>
-:root{--g:#52ae30;--gd:#1f5f2a;--mint:#eef7ea;--ink:#1d2a20;--soft:#5d6b60;--line:#dfe9da;--gt:#2f7d17}
-*{box-sizing:border-box;min-width:0}body{margin:0;background:#fff;color:var(--ink);font:16px/1.5 Mulish,system-ui,sans-serif}
+:root{--g:#52ae30;--gd:#004b1c;--mint:#eef7ea;--ink:#1d2a20;--soft:#5d6b60;--line:#dfe9da;--gt:#2f7d17}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:#fff;color:var(--ink);font:16px/1.5 OTP Sharp Geo,Mulish,system-ui,sans-serif}
 .w{max-width:1380px;margin:0 auto;padding:0 max(2.5vw,16px)}
 header{background:var(--gd);color:#fff;padding:22px 0 24px}header a{color:#cfe8c4;font-weight:700}header p{margin:0;color:#d9efcf;font-size:17px;max-width:72ch}
 h1{font-weight:900;font-size:clamp(30px,4vw,48px);line-height:1.08;margin:6px 0}
@@ -17,10 +17,10 @@ h2{font-weight:900;font-size:21px;margin:0 0 10px;color:var(--gd)}
 .ed{display:grid;grid-template-columns:380px 1fr;gap:34px;padding:26px 0 50px;align-items:start}
 .side{display:grid;gap:22px}
 label{display:grid;gap:4px;font-size:14px;font-weight:700;margin-bottom:12px}label span{display:flex;justify-content:space-between}label i{font-style:normal;color:var(--soft);font-weight:600}label i.over{color:#b3202c;font-weight:800}
-input,select,textarea{font:600 16px Mulish,sans-serif;width:100%;min-height:44px;border:2px solid var(--line);border-radius:10px;padding:8px 12px;background:#fff;color:var(--ink)}textarea{resize:vertical;min-height:72px;line-height:1.4}
+input,select,textarea{font:600 16px OTP Sharp Geo,Mulish,sans-serif;width:100%;min-height:44px;border:2px solid var(--line);border-radius:10px;padding:8px 12px;background:#fff;color:var(--ink)}textarea{resize:vertical;min-height:72px;line-height:1.4}
 :focus-visible{outline:3px solid var(--g);outline-offset:2px}
 .sw{display:flex;gap:8px;flex-wrap:wrap}.sw button{width:auto}
-button{font:800 15px Mulish,sans-serif;min-height:44px;border-radius:22px;border:2px solid var(--line);background:#fff;color:var(--ink);padding:0 16px;cursor:pointer}
+button{font:800 15px OTP Sharp Geo,Mulish,sans-serif;min-height:44px;border-radius:22px;border:2px solid var(--line);background:#fff;color:var(--ink);padding:0 16px;cursor:pointer}
 button[aria-pressed=true],button.p{background:var(--gt);border-color:var(--gt);color:#fff}
 .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:20px}
 .pv{display:grid;grid-template-columns:repeat(12,1fr);gap:22px;align-items:end}
@@ -33,6 +33,8 @@ figcaption{display:flex;justify-content:space-between;align-items:center;gap:8px
 .warn{margin:0 0 18px;padding:10px 14px;border-left:4px solid #e07b00;background:#fff7ea;border-radius:0 10px 10px 0}.warn:empty{display:none}
 @media(max-width:980px){.ed{grid-template-columns:1fr}.f45,.f11,.f916,.f300{grid-column:span 6}.f191{grid-column:span 12}.two{grid-template-columns:1fr}}
 </style>
+<link rel="stylesheet" href="brand/brand2026.css?v=1">
+<script src="kozos.js?v=1" defer></script>
 </head>
 <body>
 <header><div class="w"><a href="./">← Vissza az Utcanévjátékhoz</a><h1>Hirdetésszerkesztő</h1><p>Válassz egy hirdetést, írd át, és minden méretben rögtön látod. A képek PNG-ben letölthetők. Az <a href="banner.html">írható HTML5-bannerek</a> külön oldalon vannak.</p></div></header>
@@ -75,7 +77,7 @@ donto:['10. Utcadöntő','Ma 19:00.\nTíz tábla,\negy próbálkozás.','','UTCA
 elado:['Eladóknak','Mit tud a te utcád?','','MENNYIT ÉR?','Értékbecslést kérek','Nézd meg online, mennyit érhet az otthonod.','zold','#start','eladok'],
 vevo:['Vevőknek','Hol laknál szívesen?','Nyuszi sétány','NYUSZI SÉTÁNY','Megnézem az ajánlatokat','Van, aki a Nyuszi sétányon lakik. Te hol laknál szívesen?','vilagos','#lelek','vevok'],
 helyi:['Helyi közösségnek','Melyik a város legfurcsább címe?','','SZAVAZZ!','Mutatom','Minden városnak van egy furcsa utcája. Nálatok melyik az?','sarga','#utcak','indulas']};
-const C={zold:['Sötétzöld','#1f5f2a','#fff','#52ae30','#fff'],vilagos:['Zöld','#2f7d17','#fff','#fff','#1f5f2a'],sarga:['Sárga','#ffd100','#1d2a20','#1f5f2a','#fff'],feher:['Fehér','#fff','#1f5f2a','#2f7d17','#fff']};
+const C={zold:['Sötétzöld','#004b1c','#fff','#52ae30','#fff'],vilagos:['Zöld','#2f7d17','#fff','#fff','#004b1c'],sarga:['Sárga','#ffd100','#1d2a20','#004b1c','#fff'],feher:['Fehér','#fff','#004b1c','#2f7d17','#fff']};
 const F=[['f45','Meta hírfolyam',1080,1350],['f11','Négyzet',1080,1080],['f916','Story, Reels, TikTok',1080,1920],['f191','Link, display',1200,628],['f300','Banner',600,500,'300 × 250'],['f970','Nagy banner',1940,500,'970 × 250']];
 const KA={teaser:'Teaser',eloregisztracio:'Előregisztráció',indulas:'Indulás',visszahivas:'Visszahívás',eladok:'Eladók',vevok:'Vevők',kereses:'Keresés',utcadonto:'Utcadöntő'},CS={facebook:'Facebook',instagram:'Instagram',tiktok:'TikTok',youtube:'YouTube',display:'Display',google:'Google Keresés'};
 const G=[['g1','Címsor 1',30,'Mennyit ér az utcád?'],['g2','Címsor 2',30,'Online értékbecslés'],['g3','Címsor 3',30,'OTP Ingatlanpont'],['g4','Leírás 1',90,'Nézd meg online, mennyit érhet az otthonod.'],['g5','Leírás 2',90,'Otthon vagyunk az utcádban: 87 iroda országszerte.']];
@@ -83,24 +85,24 @@ let A,cur='hol',gv=G.map(x=>x[3]);
 const load=k=>{cur=k;const p=P[k];A={fej:p[1],tabla:p[2],kij:p[3],cta:p[4],szov:p[5],szin:p[6],kamp:p[8],csat:'facebook'}};
 load(cur);
 try{const h=JSON.parse(decodeURIComponent(location.hash.slice(1)));if(P[h.k]){load(h.k);for(const x in A)if(typeof h.a[x]==='string')A[x]=h.a[x].slice(0,300);if(!C[A.szin])A.szin='zold';if(!KA[A.kamp])A.kamp='indulas';if(!CS[A.csat])A.csat='facebook';if(Array.isArray(h.g))gv=G.map((x,i)=>String(h.g[i]??x[3]).slice(0,120))}}catch(e){}
-const logo=new Image(),tint={};logo.src='otp-logo.png';
+const logo=new Image(),tint={};logo.src='brand/logo/otp-ingatlanpont-2026-color.svg';
 const lg=col=>{if(!tint[col]){const c=document.createElement('canvas');c.width=logo.width;c.height=logo.height;const x=c.getContext('2d');x.drawImage(logo,0,0);x.globalCompositeOperation='source-in';x.fillStyle=col;x.fillRect(0,0,c.width,c.height);tint[col]=c}return tint[col]};
 const wrap=(c,t,w)=>{const L=[];let l='';t.trim().split('\n').forEach(r=>{l='';r.split(/\s+/).forEach(x=>{const n=l?l+' '+x:x;if(c.measureText(n).width>w&&l){L.push(l);l=x}else l=n});if(l)L.push(l)});return L};
 // szöveg a legnagyobb méretben, ami belefér
-const head=(c,t,x,y,w,h,max)=>{let s=max,L;for(;s>18;s-=2){c.font=`900 ${s}px Mulish`;L=wrap(c,t,w);if(L.length*s*1.08<=h&&L.every(l=>c.measureText(l).width<=w))break}c.textAlign='left';c.textBaseline='top';L.forEach((l,i)=>c.fillText(l,x,y+i*s*1.08));return L.length*s*1.08};
+const head=(c,t,x,y,w,h,max)=>{let s=max,L;for(;s>18;s-=2){c.font=`900 ${s}px OTP Sharp Geo,Mulish`;L=wrap(c,t,w);if(L.length*s*1.08<=h&&L.every(l=>c.measureText(l).width<=w))break}c.textAlign='left';c.textBaseline='top';L.forEach((l,i)=>c.fillText(l,x,y+i*s*1.08));return L.length*s*1.08};
 const one=(c,t,w,max,f)=>{let s=max;for(;s>10;s--){c.font=f.replace('$',s);if(c.measureText(t).width<=w)break}return s};
 const plate=(c,t,cx,y,w,s)=>{s=one(c,t,w-s,s,'800 $px "Barlow Condensed"');const tw=c.measureText(t).width,pw=tw+s*1.05,ph=s*1.75;c.save();c.translate(cx,y+ph/2);c.rotate(-.03);c.shadowColor='#0004';c.shadowBlur=s*.3;c.shadowOffsetY=s*.1;c.fillStyle='#fff';c.beginPath();c.roundRect(-pw/2,-ph/2,pw,ph,s*.16);c.fill();c.shadowColor='transparent';c.strokeStyle='#17357a';c.lineWidth=s*.07;c.beginPath();c.roundRect(-pw/2+s*.18,-ph/2+s*.18,pw-s*.36,ph-s*.36,s*.08);c.stroke();c.fillStyle='#17357a';c.textAlign='center';c.textBaseline='middle';c.fillText(t,0,s*.05);c.restore();return ph};
-const tram=(c,x,y,w,t,edge)=>{const k=w/300;c.save();c.translate(x,y);c.scale(k,k);const R=(a,b,d,e,r,f)=>{c.fillStyle=f;c.beginPath();c.roundRect(a,b,d,e,r);c.fill()};c.strokeStyle=edge;c.lineWidth=2.4;c.beginPath();c.moveTo(125,22);c.lineTo(150,6);c.lineTo(175,22);c.stroke();R(8,24,284,80,16,edge==='#fff'?'#ffd100':'#fff');R(8,84,284,8,0,'#52ae30');R(46,27,208,18,4,'#14180f');c.fillStyle='#ffd100';c.textAlign='center';c.textBaseline='middle';one(c,t,196,14,'900 $px Mulish');c.fillText(t,150,36.5);[20,70,186,238].forEach(a=>R(a,50,42,29,5,'#cfe6f5'));R(126,50,23,44,3,'#1b2a3a');R(151,50,23,44,3,'#1b2a3a');[60,90,210,240].forEach(a=>{c.fillStyle='#2a2a2a';c.beginPath();c.arc(a,106,9,0,7);c.fill()});c.restore()};
-const pill=(c,t,x,y,h,bg,fg,maxw)=>{const s=one(c,t,maxw-h,h*.42,'800 $px Mulish'),w=c.measureText(t).width+h;c.fillStyle=bg;c.beginPath();c.roundRect(x,y,w,h,h/2);c.fill();c.fillStyle=fg;c.textAlign='left';c.textBaseline='middle';c.fillText(t,x+h/2,y+h*.52);return w};
+const tram=(c,x,y,w,t,edge)=>{const k=w/300;c.save();c.translate(x,y);c.scale(k,k);const R=(a,b,d,e,r,f)=>{c.fillStyle=f;c.beginPath();c.roundRect(a,b,d,e,r);c.fill()};c.strokeStyle=edge;c.lineWidth=2.4;c.beginPath();c.moveTo(125,22);c.lineTo(150,6);c.lineTo(175,22);c.stroke();R(8,24,284,80,16,edge==='#fff'?'#ffd100':'#fff');R(8,84,284,8,0,'#52ae30');R(46,27,208,18,4,'#14180f');c.fillStyle='#ffd100';c.textAlign='center';c.textBaseline='middle';one(c,t,196,14,'900 $px OTP Sharp Geo,Mulish');c.fillText(t,150,36.5);[20,70,186,238].forEach(a=>R(a,50,42,29,5,'#cfe6f5'));R(126,50,23,44,3,'#1b2a3a');R(151,50,23,44,3,'#1b2a3a');[60,90,210,240].forEach(a=>{c.fillStyle='#2a2a2a';c.beginPath();c.arc(a,106,9,0,7);c.fill()});c.restore()};
+const pill=(c,t,x,y,h,bg,fg,maxw)=>{const s=one(c,t,maxw-h,h*.42,'800 $px OTP Sharp Geo,Mulish'),w=c.measureText(t).width+h;c.fillStyle=bg;c.beginPath();c.roundRect(x,y,w,h,h/2);c.fill();c.fillStyle=fg;c.textAlign='left';c.textBaseline='middle';c.fillText(t,x+h/2,y+h*.52);return w};
 const draw=(cv,W,H)=>{const c=cv.getContext('2d'),[,bg,fg,cb,cf]=C[A.szin],edge=A.szin==='zold'||A.szin==='vilagos'?'#fff':'#1d2a20';cv.width=W;cv.height=H;c.fillStyle=bg;c.fillRect(0,0,W,H);
  const wide=W/H>1.5,u=wide?H/10:W/18,m=u*(wide?.85:1.15),L=lg(fg),lh=u*(wide?.85:1.15),lw=L.width*lh/L.height,kij=A.kij.toUpperCase()||'UTCANÉVJÁTÉK';
  if(wide){const rx=W*.56,tw=W-rx-m,tr=Math.min(tw,H*1.05),ty=H-m*.9-tr*.385;c.fillStyle=fg;c.drawImage(L,m,m,lw,lh);const by=H-m-u*1.5;c.fillStyle=fg;head(c,A.fej,m,m+lh+u*.8,rx-m*1.6,by-m-lh-u*1.4,u*1.75);let pw=0;if(A.cta)pw=pill(c,A.cta,m,by,u*1.5,cb,cf,rx-m*1.6);
-  c.strokeStyle=edge+(edge==='#fff'?'6':'6');c.lineWidth=u*.06;c.beginPath();c.moveTo(rx,ty+tr*.385);c.lineTo(W,ty+tr*.385);c.stroke();tram(c,rx+(tw-tr)/2,ty,tr,kij,edge);if(A.tabla)plate(c,A.tabla,rx+tw/2,Math.max(m*.8,ty-u*2.7),tw,u*1.35);else{c.fillStyle=fg;c.textAlign='center';c.textBaseline='middle';one(c,'Otthon vagyunk az utcádban.',tw,u*.72,'800 $px Mulish');c.fillText('Otthon vagyunk az utcádban.',rx+tw/2,Math.max(m*1.2,ty-u*1.2))}return}
+  c.strokeStyle=edge+(edge==='#fff'?'6':'6');c.lineWidth=u*.06;c.beginPath();c.moveTo(rx,ty+tr*.385);c.lineTo(W,ty+tr*.385);c.stroke();tram(c,rx+(tw-tr)/2,ty,tr,kij,edge);if(A.tabla)plate(c,A.tabla,rx+tw/2,Math.max(m*.8,ty-u*2.7),tw,u*1.35);else{c.fillStyle=fg;c.textAlign='center';c.textBaseline='middle';one(c,'Otthon vagyunk az utcádban.',tw,u*.72,'800 $px OTP Sharp Geo,Mulish');c.fillText('Otthon vagyunk az utcádban.',rx+tw/2,Math.max(m*1.2,ty-u*1.2))}return}
  const st=H/W>1.6,top=st?H*.14:m,bot=st?H*.8:H-m,foot=u*.95,by=bot-foot-u*2.5,sq=H/W<.95,nt=sq&&A.tabla,tr=nt?0:Math.min(W*(sq?.42:.72),(by-top)*.62),ty=by-u*(nt?.3:.9)-tr*.385;
  c.drawImage(L,m,top,lw,lh);c.fillStyle=fg;const py=A.tabla?u*3.3:u*.6,hh=head(c,A.fej,m,top+lh+u*.9,W-2*m,ty-py-top-lh-u*1.2,u*2.35);
  if(A.tabla)plate(c,A.tabla,W/2,ty-u*3,W-2*m,u*1.6);
  if(!nt){c.strokeStyle=edge+'6';c.lineWidth=u*.07;c.beginPath();c.moveTo(0,ty+tr*.385);c.lineTo(W,ty+tr*.385);c.stroke();tram(c,(W-tr)/2,ty,tr,kij,edge)}
- if(A.cta)pill(c,A.cta,m,by,u*1.9,cb,cf,W-2*m);c.fillStyle=fg;c.textAlign='left';c.textBaseline='alphabetic';one(c,'Otthon vagyunk az utcádban.',W-2*m,u*.78,'800 $px Mulish');c.fillText('Otthon vagyunk az utcádban.',m,bot)};
+ if(A.cta)pill(c,A.cta,m,by,u*1.9,cb,cf,W-2*m);c.fillStyle=fg;c.textAlign='left';c.textBaseline='alphabetic';one(c,'Otthon vagyunk az utcádban.',W-2*m,u*.78,'800 $px OTP Sharp Geo,Mulish');c.fillText('Otthon vagyunk az utcádban.',m,bot)};
 q('pre').innerHTML=Object.entries(P).map(([k,p])=>`<option value="${k}">${p[0]}</option>`).join('');
 q('szin').innerHTML=Object.entries(C).map(([k,c])=>`<button type="button" data-c="${k}">${c[0]}</button>`).join('');
 q('kamp').innerHTML=Object.entries(KA).map(([k,n])=>`<option value="${k}">${n}</option>`).join('');q('csat').innerHTML=Object.entries(CS).map(([k,n])=>`<option value="${k}">${n}</option>`).join('');
@@ -122,7 +124,7 @@ const copy=async(b,t)=>{const o=b.textContent;try{await navigator.clipboard.writ
 q('txt').addEventListener('click',e=>copy(e.target,`Meta-szöveg: ${A.szov}\nFőcím: ${A.fej}\nGomb: ${A.cta}\nLink: ${url()}\n\nGoogle Keresés\n${G.map((x,i)=>x[1]+': '+gv[i]).join('\n')}`));
 q('cl').addEventListener('click',e=>copy(e.target,url()));
 q('share').addEventListener('click',e=>{location.hash=encodeURIComponent(JSON.stringify({k:cur,a:A,g:gv}));copy(e.target,location.href)});
-Promise.all([document.fonts.load('900 40px Mulish','Ő'),document.fonts.load('800 40px Mulish','Ő'),document.fonts.load('800 40px "Barlow Condensed"','Ő'),logo.decode()]).finally(fill);
+Promise.all([document.fonts.load('900 40px OTP Sharp Geo,Mulish','Ő'),document.fonts.load('800 40px OTP Sharp Geo,Mulish','Ő'),document.fonts.load('800 40px "Barlow Condensed"','Ő'),logo.decode()]).finally(fill);
 </script>
 </body>
 </html>

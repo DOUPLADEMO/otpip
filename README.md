@@ -39,10 +39,43 @@ Válassz utast, játssz végig egy irodai ügyet, majd próbáld ki a nyeremény
 ## Mi szimuláció vagy javaslat?
 
 - A dátumok, a nyeremények és a darabszámok: javaslatok
-- A pecsétek: csak a te böngésződben tárolódnak
-- Az üzenetek, a nyereménykódok és a három mintajátékos
-- A többi játékos ideje és válaszaránya
-- A jelentkezési űrlap: semmit nem küld el
+- A nyereménykódok, az üzenetek és a három mintajátékos
+- A többi játékos ideje és válaszaránya a szimulátorban
+
+## Mi kerül adatbázisba? (Supabase)
+
+Projekt: `otpip-utcanevjatek` (Frankfurt, eu-central-1). A böngésző csak RPC-ket hív, a táblákhoz közvetlenül nem fér hozzá. A séma: [`supabase/schema.sql`](supabase/schema.sql).
+
+| Mi | Tábla | Mikor |
+|---|---|---|
+| Helyfoglalás (keresztnév, e-mail, hozzájárulás) | `preregs` | Előregisztráció űrlap |
+| Pecsétek névtelen játékazonosítóval | `stamps`, `players` | Pecsétszerzéskor, „Útlevél törlése” törli |
+| Utcadöntő: becenév, idő, hibák | `donto_results` | Ha felkerülsz a valódi toplistára |
+| Visszajelzés: értékelés, megjegyzés, szakasz, képernyőméret | `feedback` | Visszajelzés fül, mikrokérdések |
+| Sütibeállítás | `consents` | Sütibanner |
+| Megosztás, kvíz, pecsét események | `events` | Csak ha a statisztikát engedélyezték |
+| Fordított kvíz kitalált utcanevei | `street_ideas` | „Kiteszem a táblát” |
+
+Az [Útmutató](https://otpip.douplademo.com/nezetek.html#elo) élő, összesített számokat mutat (`public_stats`). Napi bontás: `admin_daily` nézet a Supabase felületen.
+
+## UX-réteg (`kozos.js`)
+
+- **Toaster** az OTP Digital Design System szerint: fent középen, 5 mp, X-szel zárható, egymás alá rendeződik
+- **Sütibanner** és sütibeállítás-modal (szükséges / statisztika / marketing), [adatkezelési oldal](https://otpip.douplademo.com/adatkezeles.html)
+- **Visszajelzés fül** minden oldalon (5 fokú skála, típus, megjegyzés, automatikusan rögzített szakasz), mikrokérdés az 5. pecsét, a kvíz, a döntő és a helyfoglalás után
+- **Megosztás**: telefonon a rendszer megosztója, asztalin Facebook, Messenger, WhatsApp, Viber, LinkedIn, X, e-mail, linkmásolás. Minden link `ref` + UTM paramétert kap, a csatorna a statisztikába kerül
+- Bármely elemre tehető: `data-share="pecset"`, `data-feedback="Szakasz neve"`, `data-cookie`, `data-stat="preregs"`
+
+## Arculat 2026 (otpgroup.design)
+
+Az OTP Csoport 2026. október 1-jén bevezetett marketingkommunikációs arculata és a Digital Design System alapján, a `brand/` mappában:
+
+- Színek: világoszöld `#52AE30`, új sötétzöld `#004B1C`, másodlagos `#F04E4C`, `#7A021E`; DDS UI-színek CSS-változóként
+- Betűk: OTP Sharp Geo (headline ExtraBold, verzál, sortáv = betűméret; szöveg Regular/Bold), Reckless Standard Medium a subheadline-okhoz
+- Logó: OTP Ingatlanpont 2026 (színes, fehér, fekete SVG)
+- Gombok: teljesen lekerekítve, egysoros, mondatkezdő betűvel, 32 px oldalsó padding
+
+A betűfájlok az OTP brand portálról származnak, OTP-s anyagokhoz. Nyilvános élesítés előtt egyeztetni kell, hogy a webfont-licenc lefedi-e a kampánydomaint.
 
 ## A kampány, ahogy a látogató látja
 
@@ -118,6 +151,10 @@ Mindegyik közvetlenül megnyitva, április 20-i állapotban.
 | `hirdetes.html` | Hirdetésszerkesztő |
 | `bannerek/` | HTML5-bannerek: `sablon.html`, `epit.py`, kész mappák és ZIP-ek |
 | `banner.html`, `kalkulator.html`, `nezetek.html` | Bannerdemó, nyereménykalkulátor, útmutató |
+| `kozos.js` | Supabase-kapcsolat, toaster, süti, visszajelzés, megosztás, élő számok |
+| `brand/` | 2026-os OTP arculat: `brand2026.css`, fontok, logók |
+| `adatkezeles.html` | Adatkezelési és sütitájékoztató (demó) |
+| `supabase/schema.sql` | Adatbázisséma, RLS, RPC-k |
 
 A `jarat.*`, `kampany.js` és `irodak.js` hivatkozása verziószámot kap az `index.html`-ben (`?v=...`). Módosítás után ezt is át kell írni, különben a böngésző a régi fájlt tölti be.
 

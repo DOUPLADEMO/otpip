@@ -1,0 +1,126 @@
+/* OTP Csoport új marketingkommunikációs arculata (2026. október 1-től) + OTP Digital Design System
+   Forrás: otpgroup.design/hu (Színek, Tipográfia, Tervezés az új arculattal, DDS Websites)
+   - Arculati színek: világoszöld #52AE30 (Pantone 369), ÚJ sötétzöld #004B1C (Pantone 343)
+   - Másodlagos: #F04E4C, #7A021E (csak kiemelésre, mértékkel)
+   - Headline: OTP Sharp Geo ExtraBold, VERZÁL, sortáv = betűméret
+   - Subheadline: Reckless Standard Medium; bodycopy: OTP Sharp Geo Regular/Bold
+   - Gomb (DDS): teljesen lekerekített, egysoros, mondatkezdő betűs, min. 32 px oldalsó padding
+   - Toaster (DDS): fent középen, 8 oszlop széles, 5 mp után eltűnik, X-szel zárható */
+
+@font-face{font-family:"OTP Sharp Geo";src:url(fonts/OTPSharpGeo-Regular.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"OTP Sharp Geo";src:url(fonts/OTPSharpGeo-Medium.woff2) format("woff2");font-weight:500 600;font-style:normal;font-display:swap}
+@font-face{font-family:"OTP Sharp Geo";src:url(fonts/OTPSharpGeo-Bold.woff2) format("woff2");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"OTP Sharp Geo";src:url(fonts/OTPSharpGeo-ExtraBold.woff2) format("woff2");font-weight:800 950;font-style:normal;font-display:swap}
+@font-face{font-family:"Reckless";src:url(fonts/RecklessStandardS-Regular.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Reckless";src:url(fonts/RecklessStandardS-Medium.woff2) format("woff2");font-weight:500 600;font-style:normal;font-display:swap}
+
+:root{
+  --otp-green:#52ae30;--otp-dark:#004b1c;--otp-red:#f04e4c;--otp-wine:#7a021e;
+  /* DDS web UI */
+  --dds-text:#151617;--dds-text2:#7d828b;--dds-bg1:#d0d8e8;--dds-bg2:#e3e8f1;--dds-bg3:#eceff6;--dds-bg4:#f6f7fa;
+  --dds-border:#a6adba;--dds-shadow:0 8px 24px rgba(166,173,186,.24);--dds-shadow-s:0 2px 8px rgba(166,173,186,.24);
+  --dds-green-shadow:0 8px 24px rgba(66,139,38,.24);--dds-overlay:rgba(125,130,139,.5);
+  --dds-orange:#ff6600;--dds-red:#ff435a;--dds-blue:#328fe6;--dds-yellow:#ffcc00;
+  --font:"OTP Sharp Geo",Avenir,"Avenir Next",Mulish,system-ui,sans-serif;
+  --font-sub:"Reckless",Georgia,serif;
+}
+
+/* Tipográfia: headline verzál, sortáv = betűméret */
+body{font-family:var(--font)}
+h1,h2,.hl{font-family:var(--font);font-weight:800;text-transform:uppercase;line-height:1;letter-spacing:0}
+h1 em,h2 em{font-style:normal}
+.sub,.lead.reck,.kicker-sub{font-family:var(--font-sub);font-weight:500}
+.btn{text-transform:none}
+
+/* ---------- közös UX-komponensek (kozos.js) ---------- */
+.dds-hidden{display:none!important}
+html.dds-lock{overflow:hidden}
+.dds-btns{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.dds-btn{font:700 16px/1 var(--font);min-height:48px;padding:0 32px;border-radius:24px;border:0;background:var(--otp-green);color:#fff;cursor:pointer;white-space:nowrap;box-shadow:var(--dds-green-shadow);transition:background .15s,transform .1s}
+.dds-btn:hover{background:#4a9d2b}.dds-btn:active{transform:translateY(1px)}
+.dds-btn:disabled{background:#ddd;color:#ababab;box-shadow:none;cursor:not-allowed}
+.dds-btn.ghost{background:transparent;color:var(--otp-dark);box-shadow:inset 0 0 0 2px currentColor}
+.dds-link{background:none;border:0;padding:6px 2px;font:700 15px var(--font);color:var(--otp-dark);text-decoration:underline;cursor:pointer}
+.dds-btn:focus-visible,.dds-link:focus-visible,.dds-close:focus-visible,.share-b:focus-visible,.faces button:focus-visible,.dds-fb-tab:focus-visible,.dds-toast button:focus-visible{outline:3px solid var(--dds-blue);outline-offset:2px}
+
+/* toaster: fent középen, 8 oszlop (~760 px), 5 mp */
+.dds-toasts{position:fixed;top:16px;left:50%;transform:translateX(-50%);width:min(760px,calc(100vw - 24px));z-index:1000;display:flex;flex-direction:column;gap:8px;pointer-events:none}
+.dds-toast{all:unset;box-sizing:border-box;pointer-events:auto;display:flex;align-items:flex-start;gap:12px;background:#fff;color:var(--dds-text);border-radius:16px;padding:14px 12px 14px 16px;box-shadow:0 8px 24px rgba(166,173,186,.45);font:500 16px/1.4 var(--font);border-left:6px solid var(--otp-green);opacity:0;transform:translateY(-14px);transition:opacity .25s,transform .25s}
+.dds-toast.is-in{opacity:1;transform:none}.dds-toast.is-out{opacity:0;transform:translateY(-10px)}
+.dds-toast .dds-t-ic{flex:0 0 24px;width:24px;height:24px;color:var(--otp-green)}.dds-toast .dds-t-ic svg{display:block;width:24px;height:24px}
+.dds-toast.t-error{border-color:var(--dds-red)}.dds-toast.t-error .dds-t-ic{color:var(--dds-red)}
+.dds-toast.t-info{border-color:var(--dds-blue)}.dds-toast.t-info .dds-t-ic{color:var(--dds-blue)}
+.dds-toast.t-stamp{border-color:var(--otp-dark)}.dds-toast.t-stamp .dds-t-ic{color:var(--otp-dark)}
+.dds-toast .dds-t-tx{flex:1;padding-top:1px}
+.dds-toast .dds-t-lnk{background:none;border:0;padding:0;margin-left:4px;font:700 16px var(--font);color:var(--otp-dark);text-decoration:underline;cursor:pointer}
+.dds-toast .dds-x{flex:0 0 32px;height:32px;border:0;background:none;font-size:24px;line-height:1;color:var(--dds-text2);cursor:pointer;border-radius:50%;margin:-4px 0}
+.dds-toast .dds-x:hover{background:var(--dds-bg3)}
+
+/* modal */
+.dds-modal{position:fixed;inset:0;z-index:900;background:var(--dds-overlay);display:grid;place-items:center;padding:16px;opacity:0;transition:opacity .2s}
+.dds-modal.is-in{opacity:1}
+.dds-modal .box{position:relative;background:#fff;color:var(--dds-text);border-radius:24px;padding:32px;width:min(720px,100%);max-height:calc(100dvh - 32px);overflow:auto;box-shadow:0 16px 48px rgba(0,0,0,.18);transform:translateY(12px) scale(.98);transition:transform .2s;font-family:var(--font)}
+.dds-modal.is-in .box{transform:none}
+.dds-modal .box.narrow{width:min(520px,100%)}
+.dds-modal .mh{font-size:28px;margin:0 40px 10px 0;color:var(--otp-dark)}
+.dds-modal p{margin:0 0 14px;line-height:1.5}
+.dds-modal .small,.dds-cookie .small{font-size:14px;color:var(--dds-text2)}
+.dds-modal a{color:var(--otp-dark)}
+.dds-close{position:absolute;top:16px;right:16px;width:40px;height:40px;border-radius:50%;border:0;background:var(--dds-bg3);color:var(--dds-text);font-size:26px;line-height:1;cursor:pointer}
+.dds-close:hover{background:var(--dds-bg2)}
+
+/* süti */
+.dds-cookie{position:fixed;left:12px;right:12px;bottom:12px;z-index:800;display:flex;justify-content:center;transform:translateY(130%);transition:transform .35s cubic-bezier(.2,.9,.3,1)}
+.dds-cookie.is-in{transform:none}
+.dds-cookie .dds-ck-in{background:#fff;color:var(--dds-text);border-radius:24px;padding:20px 24px;box-shadow:0 12px 40px rgba(0,0,0,.22);width:min(1040px,100%);display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap;font-family:var(--font);border-top:6px solid var(--otp-green)}
+.dds-cookie .dds-ck-in>div:first-child{flex:1 1 420px}
+.dds-cookie b{font-size:18px}.dds-cookie p{margin:4px 0 0;font-size:15px;line-height:1.45}.dds-cookie a{color:var(--otp-dark)}
+.ck-row{display:flex;gap:16px;align-items:center;justify-content:space-between;padding:14px 0;border-top:1px solid var(--dds-bg2);cursor:pointer}
+.ck-row p{margin:2px 0 0;font-size:14px;color:var(--dds-text2)}
+.ck-row .sw-in{position:absolute;opacity:0;pointer-events:none}
+.sw{flex:0 0 48px;width:48px;height:28px;border-radius:14px;background:var(--dds-border);position:relative;transition:background .15s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:var(--dds-shadow-s);transition:transform .15s}
+.sw-in:checked+.sw,.sw.on{background:var(--otp-green)}.sw-in:checked+.sw::after,.sw.on::after{transform:translateX(20px)}
+.sw.lock{opacity:.55}
+.sw-in:focus-visible+.sw{outline:3px solid var(--dds-blue);outline-offset:2px}
+
+/* megosztás */
+.share-txt{background:var(--dds-bg4);border-radius:12px;padding:12px 14px;font-size:15px}
+.share-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin:6px 0 10px}
+.share-b{display:flex;align-items:center;gap:10px;min-height:52px;padding:0 14px;border-radius:26px;border:1px solid var(--dds-bg1);background:#fff;font:700 15px var(--font);color:var(--dds-text);cursor:pointer}
+.share-b svg{width:24px;height:24px;flex:0 0 24px;fill:currentColor}
+.share-b:hover{background:var(--dds-bg4)}
+.share-b.facebook svg{color:#1877f2}.share-b.messenger svg{color:#0084ff}.share-b.whatsapp svg{color:#25d366}.share-b.viber svg{color:#7360f2}.share-b.linkedin svg{color:#0a66c2}.share-b.x svg{color:#000}.share-b.email svg,.share-b.link svg{color:var(--otp-dark)}
+.dds-share-btn{display:inline-flex;align-items:center;gap:8px}
+.dds-share-btn svg{width:20px;height:20px}
+
+/* visszajelzés */
+.faces{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:10px 0 14px}
+.faces button{display:flex;flex-direction:column;align-items:center;gap:6px;border:2px solid transparent;background:var(--dds-bg4);border-radius:16px;padding:10px 4px;cursor:pointer;color:var(--dds-text2);font:600 12px/1.2 var(--font)}
+.faces button svg{width:34px;height:34px}
+.faces button:hover{color:var(--otp-dark);background:#eef7ea}
+.faces button[aria-checked=true]{border-color:var(--otp-green);color:var(--otp-dark);background:#eef7ea}
+.faces.sm{grid-template-columns:repeat(5,40px);gap:4px;margin:8px 0 0}.faces.sm button{padding:4px;border-radius:50%}.faces.sm svg{width:30px;height:30px}
+.kinds{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.kinds .chip{font:700 14px var(--font);min-height:40px;padding:0 16px;border-radius:20px;border:1px solid var(--dds-bg1);background:#fff;color:var(--dds-text);cursor:pointer}
+.kinds .chip[aria-pressed=true]{background:var(--otp-dark);border-color:var(--otp-dark);color:#fff}
+.dds-field{display:block;margin-bottom:8px}.dds-field span{display:block;font:700 14px var(--font);margin-bottom:6px}
+.dds-field textarea,.dds-field input{width:100%;border:1px solid var(--dds-border);border-radius:12px;padding:12px 14px;font:400 16px/1.4 var(--font);color:var(--dds-text);background:#fff;resize:vertical}
+.dds-field textarea:focus,.dds-field input:focus{outline:none;border-color:var(--otp-green);box-shadow:0 0 0 3px rgba(82,174,48,.2)}
+.dds-fb-tab{position:fixed;right:0;top:50%;z-index:700;transform:translateY(-50%) rotate(180deg);writing-mode:vertical-rl;display:flex;align-items:center;gap:8px;padding:16px 10px;border:0;border-radius:0 12px 12px 0;background:var(--otp-dark);color:#fff;font:700 14px var(--font);letter-spacing:.02em;cursor:pointer;box-shadow:-4px 0 16px rgba(0,0,0,.15)}
+.dds-fb-tab svg{width:20px;height:20px;transform:rotate(90deg)}
+.dds-fb-tab:hover{background:#00381a}
+@media (max-width:700px){.dds-fb-tab{top:auto;bottom:96px;padding:12px 8px}.dds-fb-tab span{display:none}}
+.dds-micro{position:fixed;right:16px;bottom:96px;z-index:750;background:#fff;color:var(--dds-text);border-radius:20px;padding:16px 18px;box-shadow:0 12px 36px rgba(0,0,0,.2);font-family:var(--font);max-width:300px;opacity:0;transform:translateY(14px);transition:opacity .25s,transform .25s;border-top:5px solid var(--otp-green)}
+.dds-micro.is-in{opacity:1;transform:none}
+.dds-micro .dds-x{position:absolute;top:6px;right:8px;border:0;background:none;font-size:22px;color:var(--dds-text2);cursor:pointer}
+.dds-micro b{display:block;padding-right:20px}.dds-micro p{margin:6px 0 0}
+
+/* valódi toplista */
+.ranks .real{font-size:12px;font-weight:700;color:var(--otp-green);text-transform:uppercase;letter-spacing:.06em}
+.dform{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px auto 0;max-width:460px}
+.dform input{flex:1 1 200px;min-height:48px;border-radius:24px;border:1px solid var(--dds-border);padding:0 18px;font:500 16px var(--font)}
+.live-num{font-variant-numeric:tabular-nums}
+
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .dds-toast,:root:not([data-theme=light]) .dds-modal .box,:root:not([data-theme=light]) .dds-cookie .in,:root:not([data-theme=light]) .dds-micro{color-scheme:light}}
+@media (prefers-reduced-motion:reduce){.dds-toast,.dds-modal,.dds-modal .box,.dds-cookie,.dds-micro{transition:none}}
