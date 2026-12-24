@@ -1,5 +1,5 @@
 // Jelszóval nyitja a titkosított csomagot, és a kért oldalt a böngésző memóriájából építi fel.
-(()=>{const CS='csomag-a13f2577.bin',KOR=600000,T='otpip3d:'+CS,$=i=>document.getElementById(i),oldal=(location.pathname.split('/').pop()||'index.html').replace(/^$/,'index.html'),b64=a=>btoa(String.fromCharCode(...new Uint8Array(a))),vissza=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+(()=>{const CS='csomag-69923c25.bin',KOR=600000,T='otpip3d:'+CS,$=i=>document.getElementById(i),oldal=(location.pathname.split('/').pop()||'index.html').replace(/^$/,'index.html'),b64=a=>btoa(String.fromCharCode(...new Uint8Array(a))),vissza=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 let adat;const tolt=()=>adat??=fetch(CS).then(r=>{if(!r.ok)throw Error('letöltés');return r.arrayBuffer()}).catch(e=>{adat=null;throw e});
 const nyit=(d,k)=>crypto.subtle.decrypt({name:'AES-GCM',iv:d.slice(16,28)},k,d.slice(28));
 function epit(buf){const n=new DataView(buf).getUint32(0,true),L=JSON.parse(new TextDecoder().decode(new Uint8Array(buf,4,n))),M={},TX={};let o=4+n;const MIME={jpg:'image/jpeg',webp:'image/webp',js:'text/javascript',css:'text/css',json:'application/json',html:'text/html'};
