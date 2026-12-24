@@ -169,3 +169,17 @@ Feltevések, nem mért adatok. A kalkulátorban mind átírható.
 
 ![A keret 70 százaléka játékost, 30 százaléka eladót és vevőt hoz](ppc.webp)
 
+
+## 3D lakásbejáró (`/3dlakas`)
+
+Négy valódi otpip.hu-hirdetés bejárható 3D-ben, ismertetővel és vezetett bemutatóval: https://otpip.douplademo.com/3dlakas/
+
+Az egész csomag jelszóval nyílik. A tartalom titkosítva van (AES-256-GCM), a böngésző fejti ki a jelszó beírása után.
+
+| Fájl | Mi van benne |
+|---|---|
+| `index.html`, `lakas.html`, `osszehasonlit.html` | Beléptető kapu, mindhárom cím ugyanazt a csomagot nyitja |
+| `kapu.js` | Kibontás és indítás |
+| `csomag-….bin` | A titkosított csomag |
+
+A forrás és a csomagoló nincs ebben a repóban, a DOUPLA-nál van. A titkosított fájlokat ne szerkeszd kézzel.
