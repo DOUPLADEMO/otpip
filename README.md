@@ -183,3 +183,10 @@ Az egész csomag jelszóval nyílik. A tartalom titkosítva van (AES-256-GCM), a
 | `csomag-….bin` | A titkosított csomag |
 
 A forrás és a csomagoló nincs ebben a repóban, a DOUPLA-nál van. A titkosított fájlokat ne szerkeszd kézzel.
+
+
+## Ráday42 lakásbejáró (`/raday42`)
+
+A 207-es mintalakás bejárható 3D-ben, méretekkel, anyagokkal, nappali és esti fénnyel, látványtervekkel: https://otpip.douplademo.com/raday42/
+
+Ugyanúgy jelszóval nyílik, mint a `/3dlakas`, de külön jelszóval és külön csomaggal. A forrás és a csomagoló a DOUPLA-nál van, a titkosított fájlt ne szerkeszd kézzel.
