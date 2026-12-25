@@ -197,3 +197,15 @@ A Ráday42 lakásai bejárhatóan, méretekkel, anyagokkal, nappali és esti fé
 | 701, 7. emelet | https://otpip.douplademo.com/raday42/?lakas=701 |
 
 Ugyanúgy jelszóval nyílik, mint a `/3dlakas`, de külön jelszóval. A `csomag-fo-….bin` a menü és a program, a lakások külön csomagban vannak, és csak megnyitáskor töltődnek le. A forrás és a csomagoló a DOUPLA-nál van, a titkosított fájlokat ne szerkeszd kézzel.
+
+## Zenga 3D-bejárás, koncepció (`/zenga`)
+
+**DOUPLA-koncepció, nem hivatalos Zenga-oldal.** Három zenga.hu hirdetés az alaprajza alapján bejárhatóan, a hirdetés saját képeivel: https://otpip.douplademo.com/zenga/
+
+| Ingatlan | Hirdetés | Közvetlen link |
+|---|---|---|
+| Győr, Nádorváros, 39 m² | 9194037 | https://otpip.douplademo.com/zenga/?lakas=z1 |
+| Budapest XI., Kelenföld, 48 m² | 9257240 | https://otpip.douplademo.com/zenga/?lakas=z2 |
+| Szombathely, 90 m²-es ház | 9198593 | https://otpip.douplademo.com/zenga/?lakas=z3 |
+
+Jelszóval nyílik, a képek és a modellek titkosított csomagokban vannak. A Ráday42-től független oldal, közös a programja.
