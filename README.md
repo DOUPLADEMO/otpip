@@ -193,5 +193,6 @@ A Ráday42 lakásai bejárhatóan, méretekkel, anyagokkal, nappali és esti fé
 |---|---|
 | 111, 1. emelet | https://otpip.douplademo.com/raday42/?lakas=111 |
 | 207, mintalakás, 2. emelet | https://otpip.douplademo.com/raday42/?lakas=207 |
+| 701, 7. emelet | https://otpip.douplademo.com/raday42/?lakas=701 |
 
 Ugyanúgy jelszóval nyílik, mint a `/3dlakas`, de külön jelszóval. A `csomag-fo-….bin` a menü és a program, a lakások külön csomagban vannak, és csak megnyitáskor töltődnek le. A forrás és a csomagoló a DOUPLA-nál van, a titkosított fájlokat ne szerkeszd kézzel.
