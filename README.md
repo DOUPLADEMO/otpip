@@ -191,6 +191,7 @@ A Ráday42 lakásai bejárhatóan, méretekkel, anyagokkal, nappali és esti fé
 
 | Lakás | Közvetlen link |
 |---|---|
+| 002, földszint, terasszal | https://otpip.douplademo.com/raday42/?lakas=002 |
 | 111, 1. emelet | https://otpip.douplademo.com/raday42/?lakas=111 |
 | 207, mintalakás, 2. emelet | https://otpip.douplademo.com/raday42/?lakas=207 |
 | 701, 7. emelet | https://otpip.douplademo.com/raday42/?lakas=701 |
