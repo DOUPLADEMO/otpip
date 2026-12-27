@@ -1,7 +1,7 @@
 
 (()=>{
 'use strict'
-const files=JSON.parse('{"salt":"cAG66/KEa9fKr6lBDrrpAQ==","chunks":["adat-3d6b4b469b-00.bin","adat-3d6b4b469b-01.bin","adat-3d6b4b469b-02.bin","adat-3d6b4b469b-03.bin","adat-3d6b4b469b-04.bin","adat-3d6b4b469b-05.bin","adat-3d6b4b469b-06.bin","adat-3d6b4b469b-07.bin","adat-3d6b4b469b-08.bin","adat-3d6b4b469b-09.bin","adat-3d6b4b469b-10.bin","adat-3d6b4b469b-11.bin","adat-3d6b4b469b-12.bin","adat-3d6b4b469b-13.bin","adat-3d6b4b469b-14.bin","adat-3d6b4b469b-15.bin","adat-3d6b4b469b-16.bin","adat-3d6b4b469b-17.bin"]}'),get=id=>document.getElementById(id)
+const files=JSON.parse('{"salt":"rUaeBr15lujHv2y1WCHddg==","chunks":["adat-2778317c92-00.bin","adat-2778317c92-01.bin","adat-2778317c92-02.bin","adat-2778317c92-03.bin","adat-2778317c92-04.bin","adat-2778317c92-05.bin","adat-2778317c92-06.bin","adat-2778317c92-07.bin","adat-2778317c92-08.bin","adat-2778317c92-09.bin","adat-2778317c92-10.bin","adat-2778317c92-11.bin","adat-2778317c92-12.bin","adat-2778317c92-13.bin","adat-2778317c92-14.bin","adat-2778317c92-15.bin","adat-2778317c92-16.bin","adat-2778317c92-17.bin"]}'),get=id=>document.getElementById(id)
 const load=async path=>{
  const res=await fetch('./'+path,{credentials:'omit',cache:'default'})
  if(!res.ok)throw Error('fetch')
@@ -24,10 +24,10 @@ get('gate').addEventListener('submit',async e=>{
  }
  const first=await open(files.chunks[0])
  let done=1
- err.textContent='Az ártérkép betöltése…'
+ err.textContent='A kalkulátor betöltése…'
  const more=await Promise.all(files.chunks.slice(1).map(async part=>{
    const out=await open(part)
-   err.textContent=`Az ártérkép betöltése… ${Math.round(++done/files.chunks.length*100)}%`
+   err.textContent=`A kalkulátor betöltése… ${Math.round(++done/files.chunks.length*100)}%`
    return out
  }))
  const decoded=new Blob([first,...more]).stream().pipeThrough(new DecompressionStream('gzip'))
