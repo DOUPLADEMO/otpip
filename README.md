@@ -209,3 +209,9 @@ Ugyanúgy jelszóval nyílik, mint a `/3dlakas`, de külön jelszóval. A `csoma
 | Szombathely, 90 m²-es ház | 9198593 | https://otpip.douplademo.com/zenga/?lakas=z3 |
 
 Jelszóval nyílik, a képek és a modellek titkosított csomagokban vannak. A Ráday42-től független oldal, közös a programja.
+
+## Uni Corso lakásbejáró (`/unicorso`)
+
+Az Uni Corso Residence (Balatonfüred) A-2.03. lakása bejárhatóan, a Ráday42 programjával: https://otpip.douplademo.com/unicorso/ (közvetlen link: `?lakas=a203`).
+
+A méretek az unicorso.hu alaprajzáról lemérve, a belmagasság és a kilátás becsült. Jelszóval nyílik, saját titkosított csomaggal. A forrás a DOUPLA-nál van, a titkosított fájlokat ne szerkeszd kézzel.
